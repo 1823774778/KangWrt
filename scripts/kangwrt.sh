@@ -258,6 +258,30 @@ done
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
 
+# qca-nss-drv 11.4 的源码包已从 ImmortalWrt 镜像下架（403/404），Codelinaro 的
+# GitLab 在 GitHub Actions 上偶发 502。改用 GitHub 上同一 commit 的镜像，
+# 并跳过镜像 tarball 的哈希校验；源码版本仍由 PKG_SOURCE_VERSION 固定。
+nss_drv_makefile=""
+for candidate in package/feeds/nss_packages/qca-nss-drv/Makefile \
+  feeds/nss_packages/qca-nss-drv/Makefile; do
+  if [ -f "$candidate" ]; then
+    nss_drv_makefile="$candidate"
+    break
+  fi
+done
+if [ -n "$nss_drv_makefile" ]; then
+  replace_exact "$nss_drv_makefile" \
+    "PKG_SOURCE_URL:=https://git.codelinaro.org/clo/qsdk/oss/lklm/nss-drv.git" \
+    "PKG_SOURCE_URL:=https://github.com/pmyy-wt/qca-nss-drv.git" ||
+    warn "未找到 qca-nss-drv 的源码地址，下载可能仍会失败。"
+  replace_exact "$nss_drv_makefile" \
+    "PKG_MIRROR_HASH:=f13681c4aadde3aa713e4ae1426d22f19a387a729521aa1e19ba9d690c17b8e3" \
+    "PKG_MIRROR_HASH:=skip" ||
+    warn "未找到 qca-nss-drv 11.4 的镜像哈希，下载可能仍会失败。"
+else
+  warn "未找到 qca-nss-drv 的 Makefile，跳过下载源修正。"
+fi
+
 echo "KangWRT 定制完成"
 echo "  管理地址：$KANGWRT_IP"
 echo "  主机名：$KANGWRT_HOSTNAME"

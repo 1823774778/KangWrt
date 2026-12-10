@@ -1,0 +1,6 @@
+# 统一使用 LF 换行，避免脚本和配置在 Windows 上被改成 CRLF
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.config text eol=lf
+*.yml text eol=lf

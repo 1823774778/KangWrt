@@ -1,0 +1,7 @@
+#!/bin/sh
+# 首次启动时把 LuCI 的默认界面切换到 maofan 主题。
+# 主题安装脚本只负责登记主题，不会自动启用，所以需要这一步。
+uci -q set luci.main.mediaurlbase='/luci-static/maofan'
+uci -q commit luci
+rm -f /tmp/luci-indexcache.*
+exit 0

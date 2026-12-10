@@ -1,0 +1,264 @@
+#!/usr/bin/env bash
+# KangWRT 固件定制脚本：在 OpenWrt 源码树的根目录下执行。
+# 用法：scripts/kangwrt.sh [机型配置文件] [通用配置文件]
+#
+# 改写自 laipeng668/openwrt-ci-roc 的 Roc-script.sh
+#（MIT License，Copyright (c) 2019-2020 P3TERX <https://p3terx.com>）。
+set -Eeuo pipefail
+
+trap 'echo "Error: KangWRT 定制脚本在第 $LINENO 行失败" >&2' ERR
+
+WORKSPACE="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+DEVICE_CONFIG_FILE="${1:-${CONFIG_FILE:-}}"
+GENERAL_CONFIG_FILE="${2:-${GENERAL_CONFIG_FILE:-configs/General.config}}"
+GIT_CLONE_RETRY_COUNT="${GIT_CLONE_RETRY_COUNT:-3}"
+THIRD_PARTY_SOURCES_FILE="${THIRD_PARTY_SOURCES_FILE:-$PWD/third-party-sources.txt}"
+
+# 以下默认值都可以用环境变量覆盖
+KANGWRT_IP="${KANGWRT_IP:-192.168.10.1}"
+KANGWRT_HOSTNAME="${KANGWRT_HOSTNAME:-KangWRT}"
+KANGWRT_SSID="${KANGWRT_SSID:-KangWRT}"
+KANGWRT_WIFI_KEY="${KANGWRT_WIFI_KEY:-12345678}"
+KANGWRT_RELEASES_URL="${KANGWRT_RELEASES_URL:-https://github.com/${GITHUB_REPOSITORY:-1823774778/KangWrt}/releases}"
+
+# 中继 AP 模式（luci-app-router-tool）和雅典娜指示灯控制（luci-app-athena-led）
+# 来自 VIKINGYFY/immortalwrt 的 package/emortal 目录，LiBwrt 源码本身不带这两个包。
+ROUTER_TOOL_REPO="${ROUTER_TOOL_REPO:-https://github.com/VIKINGYFY/immortalwrt.git}"
+ROUTER_TOOL_BRANCH="${ROUTER_TOOL_BRANCH:-owrt}"
+# maofan 主题与仪表盘
+MAOFAN_REPO="${MAOFAN_REPO:-https://github.com/huladabang/luci-theme-maofan.git}"
+MAOFAN_BRANCH="${MAOFAN_BRANCH:-main}"
+
+case "$GIT_CLONE_RETRY_COUNT" in
+  '' | *[!0-9]* | 0)
+    echo "Error: GIT_CLONE_RETRY_COUNT must be a positive integer" >&2
+    exit 1
+    ;;
+esac
+
+warn() {
+  printf '::warning::%s\n' "$*"
+}
+
+# 精确替换一段文本：旧文本必须恰好出现一次，避免上游改动后改错位置
+replace_exact() {
+  local file="$1"
+  local old="$2"
+  local new="$3"
+
+  python3 - "$file" "$old" "$new" <<'PY'
+import sys
+
+path, old, new = sys.argv[1:4]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+count = text.count(old)
+if count != 1:
+    sys.exit("text anchor matched %d times, expected exactly 1" % count)
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text.replace(old, new, 1))
+PY
+}
+
+clone_with_retry() {
+  local target_dir="$1"
+  local attempt
+  shift
+
+  for ((attempt = 1; attempt <= GIT_CLONE_RETRY_COUNT; attempt++)); do
+    rm -rf "$target_dir"
+    if git clone "$@" "$target_dir"; then
+      return 0
+    fi
+
+    if [ "$attempt" -lt "$GIT_CLONE_RETRY_COUNT" ]; then
+      echo "Git clone failed; retrying ($((attempt + 1))/$GIT_CLONE_RETRY_COUNT): ${*: -1}" >&2
+      sleep $((attempt * 2))
+    fi
+  done
+
+  echo "Error: git clone failed after $GIT_CLONE_RETRY_COUNT attempts: ${*: -1}" >&2
+  return 1
+}
+
+record_git_revision() {
+  local repo_url="$1"
+  local branch="$2"
+  local checkout_dir="$3"
+  local commit
+  local revision
+
+  commit="$(git -C "$checkout_dir" rev-parse HEAD)"
+  printf -v revision '%s\t%s\t%s' "$repo_url" "$branch" "$commit"
+  grep -Fqx -- "$revision" "$THIRD_PARTY_SOURCES_FILE" || printf '%s\n' "$revision" >> "$THIRD_PARTY_SOURCES_FILE"
+}
+
+clone_repository() {
+  local repo_url="$1"
+  local branch="$2"
+  local target_dir="$3"
+
+  clone_with_retry "$target_dir" \
+    --depth=1 \
+    --no-tags \
+    --branch "$branch" \
+    --single-branch \
+    "$repo_url"
+  record_git_revision "$repo_url" "$branch" "$target_dir"
+}
+
+# 稀疏克隆上游仓库中的几个目录，并复制到目标位置
+# 用法：sparse_copy <仓库> <分支> <目标父目录> <源路径>...
+sparse_copy() {
+  local repo_url="$1"
+  local branch="$2"
+  local dest_parent="$3"
+  local src_path
+  local repodir="$PWD/.kangwrt-sparse.$$"
+  shift 3
+
+  clone_with_retry "$repodir" \
+    --depth=1 \
+    --no-tags \
+    --branch "$branch" \
+    --single-branch \
+    --filter=blob:none \
+    --sparse \
+    "$repo_url"
+  record_git_revision "$repo_url" "$branch" "$repodir"
+  git -C "$repodir" sparse-checkout set "$@"
+
+  mkdir -p "$dest_parent"
+  for src_path in "$@"; do
+    rm -rf "$dest_parent/$(basename "$src_path")"
+    cp -R "$repodir/$src_path" "$dest_parent/"
+  done
+  rm -rf "$repodir"
+}
+
+[ -f package/base-files/files/bin/config_generate ] || {
+  echo "Error: 请在 OpenWrt 源码树的根目录下执行（当前目录：$PWD）" >&2
+  exit 1
+}
+[ -d feeds/luci/modules ] || {
+  echo "Error: 未找到 feeds/luci，请先执行 ./scripts/feeds update -a" >&2
+  exit 1
+}
+
+mkdir -p "$(dirname "$THIRD_PARTY_SOURCES_FILE")"
+printf 'Repository\tBranch\tCommit\n' > "$THIRD_PARTY_SOURCES_FILE"
+
+# 默认管理地址与主机名
+sed -i "s/192\.168\.1\.1/${KANGWRT_IP//./\\.}/g" package/base-files/files/bin/config_generate
+sed -i "s/hostname='.*'/hostname='${KANGWRT_HOSTNAME}'/g" package/base-files/files/bin/config_generate
+
+# 概览页的固件版本后面加上 KangWRT 标识和编译时间
+luci_system_js="feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js"
+firmware_version_anchor="_('Firmware Version'), (L.isObject(boardinfo.release) ? boardinfo.release.description + ' / ' : '') + (luciversion || ''),"
+build_time="$(date '+%Y-%m-%d %H:%M:%S')"
+firmware_version_new="$(cat <<EOF
+_('Firmware Version'),
+            E('span', {}, [
+                (L.isObject(boardinfo.release) ? boardinfo.release.description + ' / ' : '') + (luciversion || '') + ' / ',
+                E('a', {
+                    href: '${KANGWRT_RELEASES_URL}',
+                    target: '_blank',
+                    rel: 'noopener noreferrer'
+                }, [ 'KangWRT ${build_time}' ])
+            ]),
+EOF
+)"
+if ! replace_exact "$luci_system_js" "$firmware_version_anchor" "$firmware_version_new"; then
+  warn "未找到 LuCI 概览页的固件版本位置，跳过编译署名。"
+fi
+
+# 仓库 files 目录中的文件会原样并入固件根目录
+if [ -d "$WORKSPACE/files" ]; then
+  cp -R "$WORKSPACE/files/." package/base-files/files/
+fi
+
+# 默认 Wi-Fi：LiBwrt 出厂是开放网络 LibWrt，这里改为加密网络并设置名称和密码
+wifi_generator="package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
+if ! python3 - "$wifi_generator" "$KANGWRT_SSID" "$KANGWRT_WIFI_KEY" <<'PY'
+import sys
+
+path, ssid, key = sys.argv[1:4]
+replacements = [
+    ('set ${si}.ssid=\'${defaults?.ssid || "LibWrt"}\'',
+     'set ${si}.ssid=\'${defaults?.ssid || "%s"}\'' % ssid),
+    ("set ${si}.encryption='${defaults?.encryption || encryption}'",
+     "set ${si}.encryption='${defaults?.encryption || (band_name == '6g' ? encryption : \"psk2+ccmp\")}'"),
+    ('set ${si}.key=\'${defaults?.key || ""}\'',
+     'set ${si}.key=\'${defaults?.key || "%s"}\'' % key),
+]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+missing = [old for old, _ in replacements if text.count(old) != 1]
+if missing:
+    sys.exit("wifi default anchors not found exactly once: %r" % missing)
+for old, new in replacements:
+    text = text.replace(old, new, 1)
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text)
+PY
+then
+  warn "未找到 LiBwrt 的默认 Wi-Fi 设置位置，固件将使用源码自带的默认 Wi-Fi（名称 LibWrt、无密码）。"
+fi
+
+# 中继 AP 模式与雅典娜指示灯控制
+sparse_copy "$ROUTER_TOOL_REPO" "$ROUTER_TOOL_BRANCH" package/emortal \
+  package/emortal/luci-app-router-tool \
+  package/emortal/luci-app-athena-led
+[ -f package/emortal/luci-app-router-tool/Makefile ] || {
+  echo "Error: 未取得 luci-app-router-tool" >&2
+  exit 1
+}
+[ -f package/emortal/luci-app-athena-led/Makefile ] || {
+  echo "Error: 未取得 luci-app-athena-led" >&2
+  exit 1
+}
+
+# router-tool 出厂会给高通平台打开防火墙的流量卸载开关。
+# LiBwrt 的加速由 NSS ECM 负责，这里去掉这项预设，保持 LiBwrt 原有的加速方式。
+router_tool_presets="package/emortal/luci-app-router-tool/root/usr/share/router-tool/auto.json"
+if ! python3 - "$router_tool_presets" <<'PY'
+import json
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    data = json.load(handle)
+qualcommax = data.get("platform_defaults", {}).get("qualcommax")
+if qualcommax is None or "firewall" not in qualcommax:
+    sys.exit("expected platform_defaults.qualcommax.firewall was not found")
+del qualcommax["firewall"]
+with open(path, "w", encoding="utf-8") as handle:
+    json.dump(data, handle, ensure_ascii=False, indent="\t")
+    handle.write("\n")
+PY
+then
+  warn "未找到 router-tool 的高通平台防火墙预设，未做调整。"
+fi
+
+# maofan 主题与仪表盘：按主题作者的要求，把仓库 packages 目录放进 package/maofan
+maofan_dir="package/maofan"
+rm -rf "$maofan_dir"
+maofan_checkout="$PWD/.kangwrt-maofan.$$"
+clone_repository "$MAOFAN_REPO" "$MAOFAN_BRANCH" "$maofan_checkout"
+mkdir -p "$maofan_dir"
+cp -R "$maofan_checkout/packages/." "$maofan_dir/"
+rm -rf "$maofan_checkout"
+for maofan_package in luci-theme-maofan luci-app-maofan maofan-data maofan-stun; do
+  [ -f "$maofan_dir/$maofan_package/Makefile" ] || {
+    echo "Error: maofan 仓库中缺少 $maofan_package" >&2
+    exit 1
+  }
+done
+
+./scripts/feeds update -i -a
+./scripts/feeds install -a
+
+echo "KangWRT 定制完成"
+echo "  管理地址：$KANGWRT_IP"
+echo "  主机名：$KANGWRT_HOSTNAME"
+echo "  默认 Wi-Fi：$KANGWRT_SSID"

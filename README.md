@@ -1,1 +1,113 @@
-# KangWrt
+# KangWRT
+
+面向京东云亚瑟、雅典娜的 OpenWrt 云编译固件，重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持，并内置中继 AP 模式和 maofan 主题。插件默认只装这两个，其余保持干净。
+
+## 特点
+
+- **源码**：[LiBwrt/LibWrt](https://github.com/LiBwrt/LibWrt) 的 `25.12-nss` 分支，内核 6.12。
+- **无线驱动**：ath11k 开启 NSS 无线卸载。这套源码带有 WDS 卸载补丁，并开启了 mesh 卸载。
+- **NSS 固件 11.4**：11.4 是最后一个接受 802.11s mesh 接口的版本，更高的版本会拒绝创建 mesh 接口。
+- **硬件加速**：无线转发交给 NSS 处理，包括无线卸载和 ECM 转发加速，开机后自动启动。
+- **BBR**：默认的 TCP 拥塞控制算法是 BBR。它只对路由器自己收发的连接起作用，例如路由器上的下载和代理；经过路由器转发的连接由两端的设备决定。
+- **中继 AP 模式**：来自 `luci-app-router-tool`。登录后进入「状态 → 概览」，页面里有「中继AP模式」开关。
+- **maofan 主题**：默认界面主题，附带首页仪表盘。
+
+## 支持机型
+
+| 机型 | 设备名 | 说明 |
+| --- | --- | --- |
+| 京东云亚瑟 | `jdcloud_re-ss-01` | 无线全部由 SoC 内置，固件不含 PCI 无线驱动 |
+| 京东云雅典娜 | `jdcloud_re-cs-02` | 带 QCN9074 固件和指示灯控制 |
+
+两个机型在同一次编译中一起生成。
+
+## 默认设置
+
+| 项目 | 默认值 |
+| --- | --- |
+| 管理地址 | `192.168.10.1` |
+| 主机名 | `KangWRT` |
+| 登录密码 | 无，首次登录后请立即设置 |
+| Wi-Fi 名称 | `KangWRT` |
+| Wi-Fi 密码 | `12345678`（WPA2），请首次登录后修改 |
+| 界面语言 | 简体中文 |
+| 默认主题 | maofan |
+| 软件包格式 | apk |
+| 硬件加速（NSS） | 开启 |
+| TCP 拥塞控制 | BBR |
+| 防火墙的流量卸载开关 | 关闭，加速由 NSS 负责 |
+
+## 编译
+
+1. 进入仓库的 **Actions** 页面，选择左侧的 **KangWRT**。
+2. 点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
+3. 编译大约需要 1 到 2 小时。完成后在 **Releases** 的 `KangWRT-JDCloud` 标签下下载；未发布时在本次运行的 Artifact 中下载，保留 7 天。
+
+固件文件名中含 `jdcloud_re-ss-01` 的是亚瑟，含 `jdcloud_re-cs-02` 的是雅典娜。
+
+## 切换中继 AP 模式
+
+1. 用网线把路由器接到上级路由器的 LAN 口。
+2. 在「状态 → 概览」打开「中继AP模式」并应用。
+3. 路由器会从上级路由器获取一个新的管理地址，断开页面后请用新地址重新登录。
+
+## 确认加速和 BBR 已生效
+
+刷机后用 SSH 登录路由器，执行下面的命令。
+
+| 检查项 | 命令 | 生效时的输出 |
+| --- | --- | --- |
+| BBR | `sysctl net.ipv4.tcp_congestion_control` | `net.ipv4.tcp_congestion_control = bbr` |
+| 转发加速（ECM）已加载 | `ls /sys/module/ecm` | 列出 `parameters` 等目录，没有报错 |
+| 加速走的是 NSS | `ls /sys/kernel/debug/ecm/ecm_nss_ipv4` | 列出一批文件，没有报错 |
+
+## 自定义
+
+| 想改什么 | 改哪里 |
+| --- | --- |
+| 预装的插件 | `configs/General.config`，把对应的 `=n` 改成 `=y` |
+| 关闭 BBR | `configs/General.config`，把 `CONFIG_PACKAGE_kmod-tcp-bbr` 改成 `=n`，关闭后默认算法是 cubic |
+| 机型和无线相关的编译选项 | `configs/JDCloud.config` |
+| 管理地址、主机名、Wi-Fi 名称和密码 | `scripts/kangwrt.sh` 开头的默认值 |
+| 并入固件的配置文件 | `files/` 目录，目录结构对应路由器的根目录 |
+| 固件源码和分支 | `.github/workflows/KangWRT.yml` |
+
+`scripts/kangwrt.sh` 开头的默认值也可以用环境变量覆盖，变量名都以 `KANGWRT_` 开头。
+
+## 目录结构
+
+```
+KangWRT
+├── .github/workflows/
+│   ├── KangWRT.yml          # 构建入口，手动触发
+│   └── Build-OpenWrt.yml    # 公用编译流程：拉取源码、定制、编译、发布
+├── configs/
+│   ├── General.config       # 通用配置
+│   └── JDCloud.config       # 机型配置
+├── files/etc/uci-defaults/99-kangwrt-theme   # 首次启动时启用 maofan 主题
+├── scripts/kangwrt.sh       # 定制脚本
+├── LICENSE
+└── README.md
+```
+
+## 已知事项
+
+- **中继 AP 模式的插件来自另一套源码**：`luci-app-router-tool` 取自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)，编译时自动拉取。它针对 LuCI 的 4 个补丁已在 LuCI 25.12 上试打过，可以应用。
+- **防火墙的流量卸载开关是关闭的**：`luci-app-router-tool` 出厂时会为高通平台打开防火墙的流量卸载开关。LiBwrt 的加速由 NSS 负责，所以 KangWRT 去掉了这项预设。在「网络 → 防火墙」里看到流量卸载没有勾选是正常的。
+- **Wi-Fi 信道由系统自动选择**：两个机型都有两个或三个无线射频，KangWRT 没有固定各射频的信道。
+
+## 来源与许可
+
+本仓库的脚本基于以下项目整理：
+
+- 编译流程和脚本框架来自 [laipeng668/openwrt-ci-roc](https://github.com/laipeng668/openwrt-ci-roc)（MIT License，Copyright (c) 2019-2020 P3TERX）。
+- 固件源码为 [LiBwrt/LibWrt](https://github.com/LiBwrt/LibWrt)。
+- `luci-app-router-tool` 和 `luci-app-athena-led` 来自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)（GPL-2.0-only）。
+- 主题来自 [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)（Apache-2.0）。
+- 机型配置参考了 [ZqinKing/wrt_release](https://github.com/ZqinKing/wrt_release) 和 [breeze303/openwrt-ci](https://github.com/breeze303/openwrt-ci)。
+
+本仓库的脚本以 MIT License 发布，见 [LICENSE](LICENSE)。固件中的各个组件沿用它们各自的许可证。
+
+## 免责声明
+
+本固件仅供学习和个人使用，禁止用于商业用途。使用本固件造成的任何损失由使用者自行承担，请遵守当地法律法规。

@@ -1,6 +1,6 @@
 # KangWRT
 
-面向京东云亚瑟、雅典娜的 OpenWrt 云编译固件，重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持，并内置中继 AP 模式和 maofan 主题。插件默认只装这两个，其余保持干净。
+面向京东云亚瑟、雅典娜的 OpenWrt 云编译固件，重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持，并内置中继 AP 模式、maofan 主题和 eMMC 健康检测。插件默认只装这几个，其余保持干净。
 
 ## 特点
 
@@ -11,6 +11,7 @@
 - **BBR**：默认的 TCP 拥塞控制算法是 BBR。它只对路由器自己收发的连接起作用，例如路由器上的下载和代理；经过路由器转发的连接由两端的设备决定。
 - **中继 AP 模式**：来自 `luci-app-router-tool`。登录后进入「状态 → 概览」，页面里有「中继AP模式」开关。
 - **maofan 主题**：默认界面主题，附带首页仪表盘。
+- **eMMC 健康检测**：来自 `luci-app-emmc-health`，在「服务 → eMMC健康检测」查看品牌、容量、寿命估算和 Pre EOL 状态；已预装 `mmc-utils`。
 
 ## 支持机型
 
@@ -104,6 +105,7 @@ KangWRT
 - 固件源码为 [LiBwrt/LibWrt](https://github.com/LiBwrt/LibWrt)。
 - `luci-app-router-tool` 和 `luci-app-athena-led` 来自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)（GPL-2.0-only）。
 - 主题来自 [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)（Apache-2.0）。
+- `luci-app-emmc-health` 来自 [adminchenyu/eMMC-Health](https://github.com/adminchenyu/eMMC-Health)（GPL-3.0-only）。
 - 机型配置参考了 [ZqinKing/wrt_release](https://github.com/ZqinKing/wrt_release) 和 [breeze303/openwrt-ci](https://github.com/breeze303/openwrt-ci)。
 
 本仓库的脚本以 MIT License 发布，见 [LICENSE](LICENSE)。固件中的各个组件沿用它们各自的许可证。

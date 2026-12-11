@@ -28,6 +28,9 @@ ROUTER_TOOL_BRANCH="${ROUTER_TOOL_BRANCH:-owrt}"
 # maofan 主题与仪表盘
 MAOFAN_REPO="${MAOFAN_REPO:-https://github.com/huladabang/luci-theme-maofan.git}"
 MAOFAN_BRANCH="${MAOFAN_BRANCH:-main}"
+# eMMC 健康检测
+EMMC_HEALTH_REPO="${EMMC_HEALTH_REPO:-https://github.com/adminchenyu/eMMC-Health.git}"
+EMMC_HEALTH_BRANCH="${EMMC_HEALTH_BRANCH:-main}"
 
 case "$GIT_CLONE_RETRY_COUNT" in
   '' | *[!0-9]* | 0)
@@ -317,6 +320,38 @@ with open(path, "w", encoding="utf-8", newline="") as handle:
 PY
 then
   warn "未找到 maofan 的流量加速判断位置，跳过 NSS 识别。"
+fi
+
+# eMMC 健康检测：仓库根目录就是 LuCI 包本身
+emmc_health_dir="package/luci-app-emmc-health"
+rm -rf "$emmc_health_dir"
+clone_repository "$EMMC_HEALTH_REPO" "$EMMC_HEALTH_BRANCH" "$emmc_health_dir"
+rm -rf "$emmc_health_dir/.git" "$emmc_health_dir/dist" "$emmc_health_dir/tools" \
+  "$emmc_health_dir/Screenshot.png" "$emmc_health_dir/logo.png"
+[ -f "$emmc_health_dir/Makefile" ] || {
+  echo "Error: 未取得 luci-app-emmc-health" >&2
+  exit 1
+}
+# 上游给 iStoreOS 写了 luci-js-deps 依赖，LibWrt 的 LuCI 没有这个包；
+# 页面本身只用到 luci-base 提供的 view 和 fs，去掉即可。
+if grep -q "luci-js-deps" "$emmc_health_dir/Makefile"; then
+  if ! python3 - "$emmc_health_dir/Makefile" <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+text, count = re.subn(r"\s*\+luci-js-deps\b", "", text)
+if count == 0:
+    sys.exit("luci-js-deps dependency was not found")
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text)
+PY
+  then
+    echo "Error: 未能移除 luci-app-emmc-health 的 luci-js-deps 依赖" >&2
+    exit 1
+  fi
 fi
 
 ./scripts/feeds update -i -a

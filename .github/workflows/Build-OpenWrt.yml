@@ -345,21 +345,51 @@ jobs:
           name: ${{ needs.Build.outputs.artifact_name }}
           path: artifacts/firmware
 
+      - name: Prepare Release Assets(准备发布资产)
+        id: prepare
+        run: |
+          set -euo pipefail
+          STAMP="$(date +%Y%m%d%H%M%S)"
+          DISPLAY_TIME="$(date '+%Y-%m-%d %H:%M:%S')"
+          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
+          echo "display_time=$DISPLAY_TIME" >> "$GITHUB_OUTPUT"
+
+          rm -rf release
+          mkdir -p release
+          count=0
+          for f in artifacts/firmware/*-squashfs-factory.bin artifacts/firmware/*-squashfs-sysupgrade.bin; do
+            [ -f "$f" ] || continue
+            base="$(basename "$f")"
+            case "$base" in
+              libwrt-*) base="kangwrt-${base#libwrt-}" ;;
+              *) base="kangwrt-$base" ;;
+            esac
+            cp "$f" "release/${base%.bin}-${STAMP}.bin"
+            count=$((count + 1))
+          done
+
+          if [ "$count" -eq 0 ]; then
+            echo "Error: no squashfs factory/sysupgrade images found" >&2
+            exit 1
+          fi
+
+          echo "Prepared $count release assets:"
+          ls -lh release
+
       - name: Upload Firmware To Release(发布固件)
         uses: ncipollo/release-action@v1
         with:
-          name: ${{ inputs.firmware_tag }}
-          allowUpdates: true
-          replacesArtifacts: true
+          name: KangWRT JDCloud ${{ steps.prepare.outputs.display_time }}
+          tag: ${{ inputs.firmware_tag }}-${{ steps.prepare.outputs.stamp }}
           artifactErrorsFailBuild: true
-          tag: ${{ inputs.firmware_tag }}
           token: ${{ github.token }}
-          artifacts: artifacts/firmware/*
+          artifacts: release/*
           body: |
-            **KangWRT 固件：${{ inputs.firmware_tag }}**
+            **KangWRT 固件：${{ steps.prepare.outputs.display_time }}**
             ### 📒 固件信息
             - ${{ inputs.release_summary }}
             - 📦 软件包格式：${{ inputs.package_extension }}
+            - 发布资产只包含亚瑟 / 雅典娜的 factory 与 sysupgrade 固件
             - 适用机型、默认管理地址、默认 Wi-Fi 和已知事项见仓库 README
             ### 🧊 固件版本
             - 固件内核版本：**${{ needs.Build.outputs.version_kernel }}**

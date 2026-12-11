@@ -26,10 +26,11 @@ jobs:
       repo_url: https://github.com/LiBwrt/LibWrt.git
       repo_branch: 25.12-nss
       config_file: configs/JDCloud.config
+      # Release 标签前缀，实际标签为 KangWRT-JDCloud-<年月日时分秒>
       firmware_tag: KangWRT-JDCloud
       kernel_file: kernel-6.12
       artifact_prefix: KangWRT-JDCloud
       release_summary: >-
         基于 LiBwrt 25.12-nss 的 KangWRT 固件：开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），
-        内置中继 AP 模式（luci-app-router-tool）和 maofan 主题，未预装其它插件。
+        内置中继 AP 模式（luci-app-router-tool）、maofan 主题和 eMMC 健康检测，未预装其它插件。
       publish_release: ${{ inputs.publish_release }}

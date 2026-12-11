@@ -1,0 +1,57 @@
+# 自动清理旧发布：保留最新一次构建，其余超过 7 天的发布删除
+name: Cleanup Releases
+
+on:
+  schedule:
+    # 每周一 03:00 UTC（北京时间 11:00）
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  Cleanup:
+    name: 删除超过 7 天的发布
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Delete Old Releases(删除旧发布)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          KEEP_DAYS=7
+          TAG_PREFIX="KangWRT-JDCloud"
+
+          releases="$(
+            gh release list --repo "$GH_REPO" --limit 100 \
+              --json tagName,createdAt \
+              --jq '.[] | [.tagName, .createdAt] | @tsv' |
+              grep -E "^${TAG_PREFIX}" || true
+          )"
+          if [ -z "$releases" ]; then
+            echo "没有找到 ${TAG_PREFIX} 发布，跳过。"
+            exit 0
+          fi
+
+          # 最新一次构建始终保留
+          latest="$(printf '%s\n' "$releases" | sort -t$'\t' -k2,2r | head -n1 | cut -f1)"
+          cutoff="$(date -u -d "${KEEP_DAYS} days ago" +%s)"
+          echo "最新发布：$latest"
+          echo "清理阈值：${KEEP_DAYS} 天前（$cutoff）"
+
+          while IFS=$'\t' read -r tag created; do
+            [ -n "$tag" ] || continue
+            [ "$tag" = "$latest" ] && continue
+            created_epoch="$(date -u -d "$created" +%s)"
+            if [ "$created_epoch" -lt "$cutoff" ]; then
+              echo "删除发布 $tag（创建于 $created）"
+              gh release delete "$tag" --repo "$GH_REPO" --yes --cleanup-tag ||
+                echo "::warning::删除发布 $tag 失败"
+            fi
+          done <<< "$releases"

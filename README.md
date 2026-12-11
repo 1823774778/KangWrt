@@ -42,7 +42,16 @@
 
 1. 进入仓库的 **Actions** 页面，选择左侧的 **KangWRT**。
 2. 点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
-3. 编译大约需要 1 到 2 小时。完成后在 **Releases** 的 `KangWRT-JDCloud` 标签下下载；未发布时在本次运行的 Artifact 中下载，保留 7 天。
+3. 编译大约需要 1 到 2 小时。完成后在 **Releases** 下载最新一次构建（标签形如 `KangWRT-JDCloud-20261211134530`）；未发布时在本次运行的 Artifact 中下载，保留 7 天。
+
+每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）。发布资产只包含 4 个固件：
+
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-factory-<时间>.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-sysupgrade-<时间>.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-factory-<时间>.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade-<时间>.bin`
+
+超过 7 天的旧 Release 由 **Cleanup Releases** 工作流每周自动删除，最新一次构建始终保留。
 
 固件文件名中含 `jdcloud_re-ss-01` 的是亚瑟，含 `jdcloud_re-cs-02` 的是雅典娜。
 
@@ -81,11 +90,14 @@
 KangWRT
 ├── .github/workflows/
 │   ├── KangWRT.yml          # 构建入口，手动触发
-│   └── Build-OpenWrt.yml    # 公用编译流程：拉取源码、定制、编译、发布
+│   ├── Build-OpenWrt.yml    # 公用编译流程：拉取源码、定制、编译、发布
+│   └── Cleanup-Releases.yml # 每周清理超过 7 天的旧发布
 ├── configs/
 │   ├── General.config       # 通用配置
 │   └── JDCloud.config       # 机型配置
-├── files/etc/uci-defaults/99-kangwrt-theme   # 首次启动时启用 maofan 主题
+├── files/
+│   ├── etc/rc.d/S26qca-nss-ecm          # 开机启动 NSS ECM
+│   └── etc/uci-defaults/99-kangwrt-theme # 首次启动时启用 maofan 主题
 ├── scripts/kangwrt.sh       # 定制脚本
 ├── LICENSE
 └── README.md

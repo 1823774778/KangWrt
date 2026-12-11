@@ -1,24 +1,28 @@
 #!/bin/sh
 # 雅典娜 RE-CS-02 三频默认信道：
 # radio0 内置 5G -> 5.8G（信道 149 / 80MHz）
-# radio2 QCN9074 -> 5.2G（信道 36 / 80MHz，4x4 最高 2400Mbps）
+# radio2 QCN9074 -> 5.2G（信道 44 / 160MHz，4x4 最高 2400Mbps）
+# 信道和频宽取值参考 ZqinKing/wrt_relese 的 re-cs-02 默认无线设置
 [ -f /tmp/sysinfo/board_name ] || exit 0
 case "$(cat /tmp/sysinfo/board_name)" in
 	*re-cs-02*) ;;
 	*) exit 0 ;;
 esac
 
-uci -q get wireless.radio0 >/dev/null || exit 0
+# 无线配置还没生成时退出 1，让 uci-defaults 保留到下次启动重试
+uci -q get wireless.radio0 >/dev/null || exit 1
 uci set wireless.radio0.disabled='0'
 uci set wireless.radio0.band='5g'
 uci set wireless.radio0.channel='149'
 uci set wireless.radio0.htmode='HE80'
+uci set wireless.radio0.mu_beamformer='1'
 
 if uci -q get wireless.radio2 >/dev/null; then
 	uci set wireless.radio2.disabled='0'
 	uci set wireless.radio2.band='5g'
-	uci set wireless.radio2.channel='36'
-	uci set wireless.radio2.htmode='HE80'
+	uci set wireless.radio2.channel='44'
+	uci set wireless.radio2.htmode='HE160'
+	uci set wireless.radio2.mu_beamformer='1'
 fi
 
 uci commit wireless

@@ -218,6 +218,50 @@ then
   warn "未找到 LiBwrt 的默认 Wi-Fi 设置位置，固件将使用源码自带的默认 Wi-Fi（名称 LibWrt、无密码）。"
 fi
 
+# 生成器默认把 5G 频宽限制在 80MHz。雅典娜的 QCN9074 支持 160MHz，
+# 这里在生成默认无线配置时按机型给信道和频宽：QCN9074 用 5.2G 160MHz，
+# 内置 5G 用 5.8G 80MHz。射频一被识别就写入，不依赖启动时序。
+if ! python3 - "$wifi_generator" <<'PY'
+import sys
+
+path = sys.argv[1]
+old = (
+    '\t\tlet channel = rband.default_channel ?? "auto";\n'
+    '\n'
+    '\t\tlet width = band.max_width;\n'
+    '\t\tif (band_name == "2G")\n'
+    '\t\t\twidth = 20;\n'
+    '\t\telse if (width > 80)\n'
+    '\t\t\twidth = 80;\n'
+)
+new = (
+    '\t\tlet channel = rband.default_channel ?? "auto";\n'
+    '\n'
+    '\t\t// 雅典娜 RE-CS-02：QCN9074 用 5.2G 160MHz，内置 5G 用 5.8G 80MHz\n'
+    "\t\tlet athena = board.model?.id == 'jdcloud,re-cs-02' && band_name == '5G';\n"
+    '\t\tlet athena_5g160 = athena && band.max_width >= 160;\n'
+    '\t\tif (athena)\n'
+    '\t\t\tchannel = athena_5g160 ? 44 : 149;\n'
+    '\n'
+    '\t\tlet width = band.max_width;\n'
+    '\t\tif (band_name == "2G")\n'
+    '\t\t\twidth = 20;\n'
+    '\t\telse if (athena_5g160)\n'
+    '\t\t\twidth = 160;\n'
+    '\t\telse if (width > 80)\n'
+    '\t\t\twidth = 80;\n'
+)
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+if text.count(old) != 1:
+    sys.exit("wifi channel/width anchor matched %d times, expected exactly 1" % text.count(old))
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text.replace(old, new, 1))
+PY
+then
+  warn "未找到 Wi-Fi 默认信道生成逻辑，雅典娜将使用源码默认信道和频宽。"
+fi
+
 # 中继 AP 模式与雅典娜指示灯控制
 sparse_copy "$ROUTER_TOOL_REPO" "$ROUTER_TOOL_BRANCH" package/emortal \
   package/emortal/luci-app-router-tool \

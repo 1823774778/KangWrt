@@ -132,7 +132,7 @@ KangWrt
 - **中继 AP 模式的插件来自另一套源码**：`luci-app-router-tool` 取自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)，编译时自动拉取。它针对 LuCI 的 4 个补丁已在 LuCI 25.12 上试打过，可以应用。
 - **防火墙的流量卸载开关是关闭的（京东云机型）**：`luci-app-router-tool` 出厂时会为高通平台打开防火墙的流量卸载开关。LiBwrt 的加速由 NSS 负责，所以 KangWrt 去掉了这项预设。在「网络 → 防火墙」里看到流量卸载没有勾选是正常的。
 - **360T7 的 U-Boot 产物**：`bl31-uboot.fip` 和 `preloader.bin` 是 `qihoo_360t7`（非 `-ubi`）布局的引导文件，刷机前请确认分区布局，二者不能混刷；360T7 只有 `sysupgrade.itb`，没有 factory 固件。
-- **雅典娜的 Wi-Fi 固件**：使用 DD-WRT 版 `ath11k-firmware-ipq6018-ddwrt` 和 `ath11k-firmware-qcn9074-ddwrt`，用于修复 5.8G 不可用和 5.2G 达不到 2400Mbps 的问题。默认把内置 5G 设为 5.8G（信道 149 / 80MHz），QCN9074 设为 5.2G（信道 36 / 80MHz）；5.8G 是内置 2x2，最高 1200Mbps，2400Mbps 是 5.2G QCN9074 的 4x4 速率，需要 4x4/80MHz 客户端才能看到。界面里的「速率」是无客户端时的当前速率，不代表射频上限。
+- **雅典娜的 Wi-Fi 固件**：使用 DD-WRT 版 `ath11k-firmware-ipq6018-ddwrt` 和 `ath11k-firmware-qcn9074-ddwrt`，用于修复 5.8G 不可用和 5.2G 达不到 2400Mbps 的问题。默认把内置 5G 设为 5.8G（信道 149 / 80MHz），QCN9074 设为 5.2G（信道 44 / 160MHz）；5.8G 是内置 2x2，最高 1200Mbps，2400Mbps 是 5.2G QCN9074 的 4x4 速率，需要 4x4/160MHz 客户端才能看到。界面里的「速率」是无客户端时的当前速率，不代表射频上限。
 - **Wi-Fi 信道由系统自动选择**：京东云两个机型都有两个或三个无线射频，KangWrt 没有固定各射频的信道。
 
 ## 来源与许可

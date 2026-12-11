@@ -240,6 +240,47 @@ then
   warn "未找到 router-tool 的高通平台防火墙预设，未做调整。"
 fi
 
+# router-tool 的控制器接管了 LuCI 全局的 apply/confirm/revert 动作，但用了
+# ucode 2026.07.09 不支持的数组解构声明，导致所有「保存并应用」报语法错误。
+# 这里展开成等价的多条 const 声明，兼容 LibWrt 自带的 ucode。
+router_tool_ucode="package/emortal/luci-app-router-tool/root/usr/share/ucode/luci/controller/admin/router_tool.uc"
+if ! python3 - "$router_tool_ucode" <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+
+pattern = re.compile(
+    r"^(\s*)const\s*([\[\{])\s*kind\s*,\s*sid\s*,\s*key\s*,\s*value\s*[\]\}]\s*=\s*change;\s*$",
+    re.M,
+)
+matches = pattern.findall(text)
+if len(matches) != 1:
+    sys.exit("router-tool destructuring anchor matched %d times, expected exactly 1" % len(matches))
+
+
+def expand(match):
+    indent, opener = match.group(1), match.group(2)
+    if opener == "[":
+        values = ("change[0]", "change[1]", "change[2]", "change[3]")
+    else:
+        values = ("change.kind", "change.sid", "change.key", "change.value")
+    return "\n".join(
+        "%sconst %s = %s;" % (indent, name, value)
+        for name, value in zip(("kind", "sid", "key", "value"), values)
+    )
+
+
+text = pattern.sub(expand, text, count=1)
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text)
+PY
+then
+  warn "未找到 router-tool 的解构声明，跳过 ucode 兼容修正。"
+fi
+
 # maofan 主题与仪表盘：按主题作者的要求，把仓库 packages 目录放进 package/maofan
 maofan_dir="package/maofan"
 rm -rf "$maofan_dir"

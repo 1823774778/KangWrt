@@ -445,6 +445,11 @@ if ! grep -q '^src-git istore ' feeds.conf.default; then
   echo 'src-git istore https://github.com/istoreos/istore.git;main' >> feeds.conf.default
 fi
 
+# Wi-Fi 漫游组网插件（wifiroam + luci-app-wifiroam）
+if ! grep -q '^src-git wifiroam ' feeds.conf.default; then
+  echo 'src-git wifiroam https://github.com/1823774778/wifiroam-plugin.git;main' >> feeds.conf.default
+fi
+
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
 

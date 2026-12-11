@@ -1,0 +1,37 @@
+# KangWRT MTK 固件构建入口
+# 机型：360T7（MT7981B）
+name: KangWRT-MTK
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "编译成功后是否发布到 Releases（关闭后仅在 Artifact 中保留 7 天）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  Build-MTK:
+    name: MTK 360T7
+    uses: ./.github/workflows/Build-OpenWrt.yml
+    permissions:
+      contents: write
+      actions: write
+    with:
+      # 与京东云构建共用 LiBwrt 25.12-nss 源码
+      repo_url: https://github.com/LiBwrt/LibWrt.git
+      repo_branch: 25.12-nss
+      config_file: configs/360T7.config
+      # Release 标签前缀，实际标签为 KangWRT-360T7-<年月日时分秒>
+      firmware_tag: KangWRT-360T7
+      kernel_file: kernel-6.12
+      artifact_prefix: KangWRT-360T7
+      release_summary: >-
+        基于 LiBwrt 25.12-nss 的 KangWRT 360T7 固件：MT7981B，
+        同时构建 sysupgrade.itb、bl31-uboot.fip 和 preloader.bin，
+        内置中继 AP 模式和 maofan 主题。
+      publish_release: ${{ inputs.publish_release }}

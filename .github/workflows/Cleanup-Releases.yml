@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           KEEP_DAYS=7
-          TAG_PREFIX="KangWRT-JDCloud"
+          TAG_PREFIX="KangWRT"
 
           releases="$(
             gh release list --repo "$GH_REPO" --limit 100 \

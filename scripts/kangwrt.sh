@@ -178,6 +178,10 @@ fi
 # 仓库 files 目录中的文件会原样并入固件根目录
 if [ -d "$WORKSPACE/files" ]; then
   cp -R "$WORKSPACE/files/." package/base-files/files/
+  # NSS ECM 只存在于高通机型，MTK 构建不要留下无效的启动链接
+  if ! grep -q '^CONFIG_TARGET_qualcommax=y' "$DEVICE_CONFIG_FILE" 2>/dev/null; then
+    rm -f package/base-files/files/etc/rc.d/S26qca-nss-ecm
+  fi
 fi
 
 # 默认 Wi-Fi：LiBwrt 出厂是开放网络 LibWrt，这里改为加密网络并设置名称和密码

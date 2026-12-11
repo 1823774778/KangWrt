@@ -1,6 +1,6 @@
 # KangWRT
 
-面向京东云亚瑟、雅典娜的 OpenWrt 云编译固件，重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持，并内置中继 AP 模式、maofan 主题和 eMMC 健康检测。插件默认只装这几个，其余保持干净。
+面向京东云亚瑟、雅典娜和 360T7 的 OpenWrt 云编译固件。京东云机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；360T7 为 MTK Filogic 构建，同时产出 U-Boot FIP 和 preloader。三个机型都内置中继 AP 模式、maofan 主题等常用插件。
 
 ## 特点
 
@@ -12,6 +12,7 @@
 - **中继 AP 模式**：来自 `luci-app-router-tool`。登录后进入「状态 → 概览」，页面里有「中继AP模式」开关。
 - **maofan 主题**：默认界面主题，附带首页仪表盘。
 - **eMMC 健康检测**：来自 `luci-app-emmc-health`，在「服务 → eMMC健康检测」查看品牌、容量、寿命估算和 Pre EOL 状态；已预装 `mmc-utils`。
+- **MTK 360T7**：独立工作流 `KangWRT-MTK`，构建 `sysupgrade.itb`，并同时产出 `bl31-uboot.fip` 和 `preloader.bin`。
 
 ## 支持机型
 
@@ -19,8 +20,9 @@
 | --- | --- | --- |
 | 京东云亚瑟 | `jdcloud_re-ss-01` | 无线全部由 SoC 内置，固件不含 PCI 无线驱动 |
 | 京东云雅典娜 | `jdcloud_re-cs-02` | 带 QCN9074 固件和指示灯控制 |
+| 360T7 | `qihoo_360t7` | MT7981B，MTK Filogic，构建同时产出 U-Boot FIP 和 preloader |
 
-两个机型在同一次编译中一起生成。
+京东云两个机型在同一次编译中一起生成；360T7 由 `KangWRT-MTK` 工作流单独构建。
 
 ## 默认设置
 
@@ -38,18 +40,31 @@
 | TCP 拥塞控制 | BBR |
 | 防火墙的流量卸载开关 | 关闭，加速由 NSS 负责 |
 
+表中的「硬件加速（NSS）」和「防火墙的流量卸载开关」仅针对京东云机型，360T7 不适用。
+
 ## 编译
 
-1. 进入仓库的 **Actions** 页面，选择左侧的 **KangWRT**。
-2. 点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
-3. 编译大约需要 1 到 2 小时。完成后在 **Releases** 下载最新一次构建（标签形如 `KangWRT-JDCloud-20261211134530`）；未发布时在本次运行的 Artifact 中下载，保留 7 天。
+1. 京东云机型：进入 **Actions**，选择左侧的 **KangWRT**，点击 **Run workflow**。
+2. 360T7：选择左侧的 **KangWRT-MTK**，点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
+3. 编译大约需要 1 到 2 小时。完成后在 **Releases** 下载最新一次构建；未发布时在本次运行的 Artifact 中下载，保留 7 天。
 
-每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）。发布资产只包含 4 个固件：
+每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）：
+
+- 京东云：标签形如 `KangWRT-JDCloud-20261211134530`
+- 360T7：标签形如 `KangWRT-360T7-20261211134530`
+
+京东云发布资产（4 个）：
 
 - `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-factory-<时间>.bin`
 - `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-sysupgrade-<时间>.bin`
 - `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-factory-<时间>.bin`
 - `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade-<时间>.bin`
+
+360T7 发布资产（3 个）：
+
+- `kangwrt-mediatek-filogic-qihoo_360t7-squashfs-sysupgrade-<时间>.itb`
+- `kangwrt-mediatek-filogic-qihoo_360t7-bl31-uboot-<时间>.fip`
+- `kangwrt-mediatek-filogic-qihoo_360t7-preloader-<时间>.bin`
 
 超过 7 天的旧 Release 由 **Cleanup Releases** 工作流每周自动删除，最新一次构建始终保留。
 
@@ -89,12 +104,14 @@
 ```
 KangWRT
 ├── .github/workflows/
-│   ├── KangWRT.yml          # 构建入口，手动触发
+│   ├── KangWRT.yml          # 京东云构建入口，手动触发
+│   ├── KangWRT-MTK.yml      # 360T7 构建入口，手动触发
 │   ├── Build-OpenWrt.yml    # 公用编译流程：拉取源码、定制、编译、发布
 │   └── Cleanup-Releases.yml # 每周清理超过 7 天的旧发布
 ├── configs/
 │   ├── General.config       # 通用配置
-│   └── JDCloud.config       # 机型配置
+│   ├── JDCloud.config       # 京东云机型配置
+│   └── 360T7.config         # 360T7 机型配置
 ├── files/
 │   ├── etc/rc.d/S26qca-nss-ecm          # 开机启动 NSS ECM
 │   └── etc/uci-defaults/99-kangwrt-theme # 首次启动时启用 maofan 主题
@@ -106,8 +123,9 @@ KangWRT
 ## 已知事项
 
 - **中继 AP 模式的插件来自另一套源码**：`luci-app-router-tool` 取自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)，编译时自动拉取。它针对 LuCI 的 4 个补丁已在 LuCI 25.12 上试打过，可以应用。
-- **防火墙的流量卸载开关是关闭的**：`luci-app-router-tool` 出厂时会为高通平台打开防火墙的流量卸载开关。LiBwrt 的加速由 NSS 负责，所以 KangWRT 去掉了这项预设。在「网络 → 防火墙」里看到流量卸载没有勾选是正常的。
-- **Wi-Fi 信道由系统自动选择**：两个机型都有两个或三个无线射频，KangWRT 没有固定各射频的信道。
+- **防火墙的流量卸载开关是关闭的（京东云机型）**：`luci-app-router-tool` 出厂时会为高通平台打开防火墙的流量卸载开关。LiBwrt 的加速由 NSS 负责，所以 KangWRT 去掉了这项预设。在「网络 → 防火墙」里看到流量卸载没有勾选是正常的。
+- **360T7 的 U-Boot 产物**：`bl31-uboot.fip` 和 `preloader.bin` 是 `qihoo_360t7`（非 `-ubi`）布局的引导文件，刷机前请确认分区布局，二者不能混刷；360T7 只有 `sysupgrade.itb`，没有 factory 固件。
+- **Wi-Fi 信道由系统自动选择**：京东云两个机型都有两个或三个无线射频，KangWRT 没有固定各射频的信道。
 
 ## 来源与许可
 

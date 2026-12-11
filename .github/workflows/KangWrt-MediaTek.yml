@@ -33,5 +33,5 @@ jobs:
       release_summary: >-
         基于 LiBwrt 25.12-nss 的 KangWrt MediaTek 360T7 固件：MT7981B，
         同时构建 sysupgrade.itb、bl31-uboot.fip 和 preloader.bin，
-        内置中继 AP 模式、maofan 主题、iStore、文件传输和 Wi-Fi 漫游组网。
+        内置中继 AP 模式、maofan 主题、文件传输和 Wi-Fi 漫游组网。
       publish_release: ${{ inputs.publish_release }}

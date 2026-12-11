@@ -530,11 +530,6 @@ if grep -q 'DEVICE_jdcloud_re-cs-02=y' "$DEVICE_CONFIG_FILE" 2>/dev/null; then
   done
 fi
 
-# iStore 应用商店：按官方推荐方式加入 feed
-if ! grep -q '^src-git istore ' feeds.conf.default; then
-  echo 'src-git istore https://github.com/istoreos/istore.git;main' >> feeds.conf.default
-fi
-
 # Wi-Fi 漫游组网插件（wifiroam + luci-app-wifiroam）
 if ! grep -q '^src-git wifiroam ' feeds.conf.default; then
   echo 'src-git wifiroam https://github.com/1823774778/wifiroam-plugin.git;main' >> feeds.conf.default
@@ -546,7 +541,6 @@ fi
 # feed 包必须真正安装到 package/feeds 下，否则 make defconfig 会静默丢弃
 # 对应的 CONFIG_PACKAGE_*，最终固件里就没有这些插件。
 for package_dir in \
-  package/feeds/istore/luci-app-store \
   package/feeds/wifiroam/luci-app-wifiroam \
   package/feeds/wifiroam/wifiroam; do
   if [ ! -e "$package_dir" ]; then
@@ -571,33 +565,6 @@ if anchor not in text:
     sys.exit("wifiroam BuildPackage anchor not found")
 with open(path, "w", encoding="utf-8", newline="") as handle:
     handle.write(text.replace(anchor, insertion, 1))
-PY
-fi
-
-# 把 luci-app-store 的依赖收敛到 LiBwrt 源码树里确实存在的包。
-# iStore 上游依赖 libuci-lua 和 mount-utils，后者在 LiBwrt/ImmortalWrt
-# 不存在，make defconfig 会因此把整个 luci-app-store 静默丢弃。
-istore_store_makefile="package/feeds/istore/luci-app-store/Makefile"
-if [ -f "$istore_store_makefile" ]; then
-  python3 - "$istore_store_makefile" <<'PY'
-import re
-import sys
-
-path = sys.argv[1]
-with open(path, encoding="utf-8") as handle:
-    text = handle.read()
-new_text, count = re.subn(
-    r"(?m)^LUCI_DEPENDS:=.*$",
-    "LUCI_DEPENDS:=+luci-lib-taskd +curl +tar",
-    text,
-    count=1,
-)
-if count != 1:
-    sys.exit("luci-app-store 的 LUCI_DEPENDS 未找到")
-with open(path, "w", encoding="utf-8", newline="") as handle:
-    handle.write(new_text)
-match = re.search(r"(?m)^LUCI_DEPENDS:=.*$", new_text)
-print("luci-app-store %s" % match.group(0))
 PY
 fi
 

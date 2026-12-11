@@ -574,12 +574,31 @@ with open(path, "w", encoding="utf-8", newline="") as handle:
 PY
 fi
 
-# LiBwrt/ImmortalWrt 没有 iStoreOS 的 mount-utils / libuci-lua 包，
-# luci-app-store 会因依赖缺失被 make defconfig 静默丢弃。这两个依赖
-# 在 25.12 的 luci-compat 环境下不是必需的，去掉后商店本身仍可用。
+# 把 luci-app-store 的依赖收敛到 LiBwrt 源码树里确实存在的包。
+# iStore 上游依赖 libuci-lua 和 mount-utils，后者在 LiBwrt/ImmortalWrt
+# 不存在，make defconfig 会因此把整个 luci-app-store 静默丢弃。
 istore_store_makefile="package/feeds/istore/luci-app-store/Makefile"
 if [ -f "$istore_store_makefile" ]; then
-  sed -i 's/ +mount-utils//g; s/ +libuci-lua//g' "$istore_store_makefile"
+  python3 - "$istore_store_makefile" <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+new_text, count = re.subn(
+    r"(?m)^LUCI_DEPENDS:=.*$",
+    "LUCI_DEPENDS:=+luci-lib-taskd +curl +tar",
+    text,
+    count=1,
+)
+if count != 1:
+    sys.exit("luci-app-store 的 LUCI_DEPENDS 未找到")
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(new_text)
+match = re.search(r"(?m)^LUCI_DEPENDS:=.*$", new_text)
+print("luci-app-store %s" % match.group(0))
+PY
 fi
 
 # LuCI 软件包页面最终调用 package-manager-call。这里给 apk 的

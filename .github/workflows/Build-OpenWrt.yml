@@ -241,12 +241,29 @@ jobs:
           cat "$GITHUB_WORKSPACE/$GENERAL_CONFIG_FILE" "$GITHUB_WORKSPACE/$CONFIG_FILE" > "$OPENWRT_PATH/.config"
           cd "$OPENWRT_PATH"
           make defconfig
+          missing=""
           for pkg in luci-app-store luci-app-wifiroam luci-app-filetransfer; do
-            if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
-              echo "Error: $pkg 未进入最终 .config，通常是有依赖缺失；请检查该包的 DEPENDS。" >&2
-              exit 1
-            fi
+            grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config || missing="$missing $pkg"
           done
+          if [ -n "$missing" ]; then
+            for pkg in $missing; do
+              echo "=== 诊断：$pkg 未进入 .config ==="
+              ls -l "package/feeds/istore/$pkg" 2>/dev/null || true
+              find package/feeds -maxdepth 3 -name "$pkg" 2>/dev/null || true
+              sed -n '/^LUCI_DEPENDS/p' "package/feeds/istore/$pkg/Makefile" 2>/dev/null || true
+              if grep -q "^config PACKAGE_${pkg}$" tmp/.config-package.in; then
+                awk -v start="config PACKAGE_${pkg}" '
+                  $0 == start { print_flag = 1 }
+                  print_flag { print }
+                  print_flag && $0 == "" { exit }
+                ' tmp/.config-package.in
+              else
+                echo "Kconfig 中没有 PACKAGE_${pkg} 符号，说明该包未被扫描到"
+              fi
+            done
+            echo "Error: 以下软件包未进入最终 .config:$missing" >&2
+            exit 1
+          fi
           if [ -d staging_dir ]; then
             # Refresh component stamps before aggregate stamps so restored host tools and toolchains remain valid.
             tools_stamp="$(find staging_dir/host -maxdepth 2 -type f -name '.tools_compile*' -print -quit 2>/dev/null || true)"

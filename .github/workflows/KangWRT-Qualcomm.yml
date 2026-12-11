@@ -1,6 +1,6 @@
-# KangWRT 固件构建入口
+# KangWRT Qualcomm 固件构建入口
 # 机型：京东云亚瑟 RE-SS-01、京东云雅典娜 RE-CS-02
-name: KangWRT
+name: KangWRT-Qualcomm
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   Build:
-    name: 京东云 亚瑟 / 雅典娜
+    name: Qualcomm 亚瑟 / 雅典娜
     uses: ./.github/workflows/Build-OpenWrt.yml
     permissions:
       contents: write
@@ -26,10 +26,10 @@ jobs:
       repo_url: https://github.com/LiBwrt/LibWrt.git
       repo_branch: 25.12-nss
       config_file: configs/JDCloud.config
-      # Release 标签前缀，实际标签为 KangWRT-JDCloud-<年月日时分秒>
-      firmware_tag: KangWRT-JDCloud
+      # Release 标签前缀，实际标签为 KangWRT-Qualcomm-<年月日时分秒>
+      firmware_tag: KangWRT-Qualcomm
       kernel_file: kernel-6.12
-      artifact_prefix: KangWRT-JDCloud
+      artifact_prefix: KangWRT-Qualcomm
       release_summary: >-
         基于 LiBwrt 25.12-nss 的 KangWRT 固件：开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），
         内置中继 AP 模式（luci-app-router-tool）、maofan 主题和 eMMC 健康检测，未预装其它插件。

@@ -419,6 +419,27 @@ sparse_copy "$GWRT_FIRMWARE_REPO" "$GWRT_FIRMWARE_BRANCH" package \
   exit 1
 }
 
+# DD-WRT 固件自带通用 board-2.bin，会覆盖 ipq-wifi 的设备校准数据。
+# 把雅典娜的 board 文件放到根文件系统 overlay，最后覆盖回去。
+if grep -q 'DEVICE_jdcloud_re-cs-02=y' "$DEVICE_CONFIG_FILE" 2>/dev/null; then
+  ipq_wifi_commit="$(sed -n 's/^PKG_SOURCE_VERSION:=//p' package/firmware/ipq-wifi/Makefile | head -n1)"
+  board_base="https://raw.githubusercontent.com/openwrt/firmware_qca-wireless/${ipq_wifi_commit}"
+  for spec in \
+    "board-jdcloud_re-cs-02.qcn9074:files/lib/firmware/ath11k/QCN9074/hw1.0/board-2.bin" \
+    "board-jdcloud_re-cs-02.ipq6018:files/lib/firmware/ath11k/IPQ6018/hw1.0/board-2.bin" \
+    "board-jdcloud_re-cs-02.ipq6018:files/lib/firmware/IPQ6018/board-2.bin"; do
+    board_src="${spec%%:*}"
+    board_dest="${spec#*:}"
+    mkdir -p "$(dirname "$PWD/$board_dest")"
+    if curl -fsSL --retry 3 "$board_base/$board_src" -o "$PWD/$board_dest"; then
+      :
+    else
+      rm -f "$PWD/$board_dest"
+      warn "未能下载 $board_src，设备校准数据可能仍被通用 board-2.bin 覆盖。"
+    fi
+  done
+fi
+
 # iStore 应用商店：按官方推荐方式加入 feed
 if ! grep -q '^src-git istore ' feeds.conf.default; then
   echo 'src-git istore https://github.com/istoreos/istore.git;main' >> feeds.conf.default

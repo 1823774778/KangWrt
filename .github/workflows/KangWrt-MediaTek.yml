@@ -1,6 +1,6 @@
-# KangWRT MediaTek 固件构建入口
+# KangWrt MediaTek 固件构建入口
 # 机型：360T7（MT7981B）
-name: KangWRT-MediaTek
+name: KangWrt-MediaTek
 
 on:
   workflow_dispatch:
@@ -26,12 +26,12 @@ jobs:
       repo_url: https://github.com/LiBwrt/LibWrt.git
       repo_branch: 25.12-nss
       config_file: configs/360T7.config
-      # Release 标签前缀，实际标签为 KangWRT-MediaTek-<年月日时分秒>
-      firmware_tag: KangWRT-MediaTek
+      # Release 标签前缀，实际标签为 KangWrt-MediaTek-<年月日时分秒>
+      firmware_tag: KangWrt-MediaTek
       kernel_file: kernel-6.12
-      artifact_prefix: KangWRT-MediaTek
+      artifact_prefix: KangWrt-MediaTek
       release_summary: >-
-        基于 LiBwrt 25.12-nss 的 KangWRT MediaTek 360T7 固件：MT7981B，
+        基于 LiBwrt 25.12-nss 的 KangWrt MediaTek 360T7 固件：MT7981B，
         同时构建 sysupgrade.itb、bl31-uboot.fip 和 preloader.bin，
         内置中继 AP 模式和 maofan 主题。
       publish_release: ${{ inputs.publish_release }}

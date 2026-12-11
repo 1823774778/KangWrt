@@ -1,4 +1,4 @@
-# KangWRT 公用编译流程：拉取源码、套用定制、编译、发布
+# KangWrt 公用编译流程：拉取源码、套用定制、编译、发布
 # 改写自 laipeng668/openwrt-ci-roc 的 Build-OpenWrt.yml
 #（MIT License，Copyright (c) 2019-2020 P3TERX <https://p3terx.com>）
 name: Build-OpenWrt
@@ -217,7 +217,7 @@ jobs:
           cd "$OPENWRT_PATH"
           ./scripts/feeds update -a
 
-      - name: Load Custom Configuration(套用 KangWRT 定制)
+      - name: Load Custom Configuration(套用 KangWrt 定制)
         env:
           CONFIG_FILE: ${{ inputs.config_file }}
         run: |
@@ -392,7 +392,7 @@ jobs:
           token: ${{ github.token }}
           artifacts: release/*
           body: |
-            **KangWRT 固件：${{ inputs.firmware_tag }} ${{ steps.prepare.outputs.display_time }}**
+            **KangWrt 固件：${{ inputs.firmware_tag }} ${{ steps.prepare.outputs.display_time }}**
             ### 📒 固件信息
             - ${{ inputs.release_summary }}
             - 📦 软件包格式：${{ inputs.package_extension }}

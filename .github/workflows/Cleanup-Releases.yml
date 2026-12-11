@@ -26,13 +26,13 @@ jobs:
         run: |
           set -euo pipefail
           KEEP_DAYS=7
-          TAG_PREFIX="KangWRT"
+          TAG_PREFIX="KangWrt"
 
           releases="$(
             gh release list --repo "$GH_REPO" --limit 100 \
               --json tagName,createdAt \
               --jq '.[] | [.tagName, .createdAt] | @tsv' |
-              grep -E "^${TAG_PREFIX}" || true
+              grep -Ei "^${TAG_PREFIX}" || true
           )"
           if [ -z "$releases" ]; then
             echo "没有找到 ${TAG_PREFIX} 发布，跳过。"

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# KangWRT 固件定制脚本：在 OpenWrt 源码树的根目录下执行。
+# KangWrt 固件定制脚本：在 OpenWrt 源码树的根目录下执行。
 # 用法：scripts/kangwrt.sh [机型配置文件] [通用配置文件]
 #
 # 改写自 laipeng668/openwrt-ci-roc 的 Roc-script.sh
 #（MIT License，Copyright (c) 2019-2020 P3TERX <https://p3terx.com>）。
 set -Eeuo pipefail
 
-trap 'echo "Error: KangWRT 定制脚本在第 $LINENO 行失败" >&2' ERR
+trap 'echo "Error: KangWrt 定制脚本在第 $LINENO 行失败" >&2' ERR
 
 WORKSPACE="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 DEVICE_CONFIG_FILE="${1:-${CONFIG_FILE:-}}"
@@ -16,8 +16,8 @@ THIRD_PARTY_SOURCES_FILE="${THIRD_PARTY_SOURCES_FILE:-$PWD/third-party-sources.t
 
 # 以下默认值都可以用环境变量覆盖
 KANGWRT_IP="${KANGWRT_IP:-192.168.10.1}"
-KANGWRT_HOSTNAME="${KANGWRT_HOSTNAME:-KangWRT}"
-KANGWRT_SSID="${KANGWRT_SSID:-KangWRT}"
+KANGWRT_HOSTNAME="${KANGWRT_HOSTNAME:-KangWrt}"
+KANGWRT_SSID="${KANGWRT_SSID:-KangWrt}"
 KANGWRT_WIFI_KEY="${KANGWRT_WIFI_KEY:-12345678}"
 KANGWRT_RELEASES_URL="${KANGWRT_RELEASES_URL:-https://github.com/${GITHUB_REPOSITORY:-1823774778/KangWrt}/releases}"
 
@@ -155,7 +155,7 @@ printf 'Repository\tBranch\tCommit\n' > "$THIRD_PARTY_SOURCES_FILE"
 sed -i "s/192\.168\.1\.1/${KANGWRT_IP//./\\.}/g" package/base-files/files/bin/config_generate
 sed -i "s/hostname='.*'/hostname='${KANGWRT_HOSTNAME}'/g" package/base-files/files/bin/config_generate
 
-# 概览页的固件版本后面加上 KangWRT 标识和编译时间
+# 概览页的固件版本后面加上 KangWrt 标识和编译时间
 luci_system_js="feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js"
 firmware_version_anchor="_('Firmware Version'), (L.isObject(boardinfo.release) ? boardinfo.release.description + ' / ' : '') + (luciversion || ''),"
 build_time="$(date '+%Y-%m-%d %H:%M:%S')"
@@ -167,7 +167,7 @@ _('Firmware Version'),
                     href: '${KANGWRT_RELEASES_URL}',
                     target: '_blank',
                     rel: 'noopener noreferrer'
-                }, [ 'KangWRT ${build_time}' ])
+                }, [ 'KangWrt ${build_time}' ])
             ]),
 EOF
 )"
@@ -450,7 +450,7 @@ patch_nss_source qca-nss-ecm \
   "https://git.codelinaro.org/clo/qsdk/oss/lklm/qca-nss-ecm.git" \
   "https://github.com/CodeLinaro-mirror/qsdk_oss_lklm_qca-nss-ecm.git"
 
-echo "KangWRT 定制完成"
+echo "KangWrt 定制完成"
 echo "  管理地址：$KANGWRT_IP"
 echo "  主机名：$KANGWRT_HOSTNAME"
 echo "  默认 Wi-Fi：$KANGWRT_SSID"

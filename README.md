@@ -50,23 +50,25 @@
 
 每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）：
 
-- 京东云：标签形如 `KangWrt-Qualcomm-20261211134530`
-- 360T7：标签形如 `KangWrt-MediaTek-20261211134530`
+- 京东云：名称形如 `KangWrt-Qualcomm_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-2026-12-11_13-27-52`
+- 360T7：名称形如 `KangWrt-MediaTek_2026-12-11_13:27:52`，标签形如 `KangWrt-MediaTek-2026-12-11_13-27-52`
+
+git 标签不允许 `:`，所以标签里的时间用 `-` 连接；发布名称和资产文件名使用 `2026-12-11_13:27:52` 格式。
 
 后续新增平台沿用同样的命名规则，例如 x86 使用 `KangWrt-x86`。
 
 京东云发布资产（4 个）：
 
-- `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-factory-<时间>.bin`
-- `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-sysupgrade-<时间>.bin`
-- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-factory-<时间>.bin`
-- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade-<时间>.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-factory-2026-12-11_13:27:52.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-sysupgrade-2026-12-11_13:27:52.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-factory-2026-12-11_13:27:52.bin`
+- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade-2026-12-11_13:27:52.bin`
 
 360T7 发布资产（3 个）：
 
-- `kangwrt-mediatek-filogic-qihoo_360t7-squashfs-sysupgrade-<时间>.itb`
-- `kangwrt-mediatek-filogic-qihoo_360t7-bl31-uboot-<时间>.fip`
-- `kangwrt-mediatek-filogic-qihoo_360t7-preloader-<时间>.bin`
+- `kangwrt-mediatek-filogic-qihoo_360t7-squashfs-sysupgrade-2026-12-11_13:27:52.itb`
+- `kangwrt-mediatek-filogic-qihoo_360t7-bl31-uboot-2026-12-11_13:27:52.fip`
+- `kangwrt-mediatek-filogic-qihoo_360t7-preloader-2026-12-11_13:27:52.bin`
 
 超过 7 天的旧 Release 由 **Cleanup Releases** 工作流每周自动删除，最新一次构建始终保留。
 

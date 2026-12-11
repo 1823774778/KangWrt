@@ -349,10 +349,10 @@ jobs:
         id: prepare
         run: |
           set -euo pipefail
-          STAMP="$(date +%Y%m%d%H%M%S)"
-          DISPLAY_TIME="$(date '+%Y-%m-%d %H:%M:%S')"
+          STAMP="$(date '+%Y-%m-%d_%H:%M:%S')"
+          TAG_STAMP="${STAMP//:/-}"
           echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
-          echo "display_time=$DISPLAY_TIME" >> "$GITHUB_OUTPUT"
+          echo "tag_stamp=$TAG_STAMP" >> "$GITHUB_OUTPUT"
 
           rm -rf release
           mkdir -p release
@@ -386,13 +386,13 @@ jobs:
       - name: Upload Firmware To Release(发布固件)
         uses: ncipollo/release-action@v1
         with:
-          name: ${{ inputs.firmware_tag }} ${{ steps.prepare.outputs.display_time }}
-          tag: ${{ inputs.firmware_tag }}-${{ steps.prepare.outputs.stamp }}
+          name: ${{ inputs.firmware_tag }}_${{ steps.prepare.outputs.stamp }}
+          tag: ${{ inputs.firmware_tag }}-${{ steps.prepare.outputs.tag_stamp }}
           artifactErrorsFailBuild: true
           token: ${{ github.token }}
           artifacts: release/*
           body: |
-            **KangWrt 固件：${{ inputs.firmware_tag }} ${{ steps.prepare.outputs.display_time }}**
+            **KangWrt 固件：${{ inputs.firmware_tag }}_${{ steps.prepare.outputs.stamp }}**
             ### 📒 固件信息
             - ${{ inputs.release_summary }}
             - 📦 软件包格式：${{ inputs.package_extension }}

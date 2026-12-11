@@ -158,7 +158,7 @@ sed -i "s/hostname='.*'/hostname='${KANGWRT_HOSTNAME}'/g" package/base-files/fil
 # 概览页的固件版本后面加上 KangWrt 标识和编译时间
 luci_system_js="feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/10_system.js"
 firmware_version_anchor="_('Firmware Version'), (L.isObject(boardinfo.release) ? boardinfo.release.description + ' / ' : '') + (luciversion || ''),"
-build_time="$(date '+%Y-%m-%d %H:%M:%S')"
+build_time="$(date '+%Y-%m-%d_%H:%M:%S')"
 firmware_version_new="$(cat <<EOF
 _('Firmware Version'),
             E('span', {}, [
@@ -167,7 +167,7 @@ _('Firmware Version'),
                     href: '${KANGWRT_RELEASES_URL}',
                     target: '_blank',
                     rel: 'noopener noreferrer'
-                }, [ 'KangWrt ${build_time}' ])
+                }, [ 'KangWrt_${build_time}' ])
             ]),
 EOF
 )"

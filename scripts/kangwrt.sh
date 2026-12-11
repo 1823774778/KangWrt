@@ -404,6 +404,12 @@ then
   warn "未找到 maofan 的菜单图标位置，跳过组网图标。"
 fi
 
+# 给 theme.js 的版本串加后缀，避免浏览器继续使用缓存里的旧图标表。
+maofan_footer="$maofan_dir/luci-theme-maofan/ucode/template/themes/maofan/footer.ut"
+if [ -f "$maofan_footer" ] && ! grep -q 'theme\.js?v=[^"]*-mesh' "$maofan_footer"; then
+  sed -i -E 's#(theme\.js\?v=[^"]*)"#\1-mesh"#' "$maofan_footer"
+fi
+
 # eMMC 健康检测：仓库根目录就是 LuCI 包本身
 emmc_health_dir="package/luci-app-emmc-health"
 rm -rf "$emmc_health_dir"

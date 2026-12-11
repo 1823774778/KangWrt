@@ -255,6 +255,29 @@ for maofan_package in luci-theme-maofan luci-app-maofan maofan-data maofan-stun;
   }
 done
 
+# maofan 仪表盘的流量加速卡片只认防火墙卸载、SFE 和 turboacc，不认识 NSS。
+# 补一个 NSS ECM 判断，避免开着 NSS 硬件加速却显示「已关闭」。
+if ! python3 - "$maofan_dir/maofan-data/root/usr/share/maofan/snapshot.uc" <<'PY'
+import sys
+
+path = sys.argv[1]
+anchor = "\telse if (fw_hw || ta_fp == 'hw' || ta_fp == 'hnat' || ta_fp == 'flow_offloading_hw')"
+inserted = (
+    "\telse if (fs.access('/sys/module/ecm'))\n"
+    "\t\toffload = { enabled: true, mode: 'hw', label: 'NSS 硬件加速' };\n"
+) + anchor
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+count = text.count(anchor)
+if count != 1:
+    sys.exit("maofan acceleration anchor matched %d times, expected exactly 1" % count)
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text.replace(anchor, inserted, 1))
+PY
+then
+  warn "未找到 maofan 的流量加速判断位置，跳过 NSS 识别。"
+fi
+
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
 

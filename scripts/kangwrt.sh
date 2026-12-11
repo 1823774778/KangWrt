@@ -322,6 +322,38 @@ fi
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
 
+# LuCI 软件包页面最终调用 package-manager-call。这里给 apk 的
+# install/update/upgrade 加上 --allow-untrusted，使上传的第三方 apk
+# 不再因缺少签名而被拒绝。
+package_manager_call="package/feeds/luci/luci-app-package-manager/root/usr/libexec/package-manager-call"
+if ! python3 - "$package_manager_call" <<'PY'
+import sys
+
+path = sys.argv[1]
+anchor = '\t\t\tcmd="$ipkg_bin"\n'
+inserted = anchor + (
+    '\n'
+    '\t\t\t# 允许安装未签名的 apk 包\n'
+    '\t\t\tif [ "$ipkg_bin" = "apk" ]; then\n'
+    '\t\t\t\tcase "$action" in\n'
+    '\t\t\t\t\tinstall|update|upgrade)\n'
+    '\t\t\t\t\t\tcmd="$cmd --allow-untrusted"\n'
+    '\t\t\t\t\t;;\n'
+    '\t\t\t\tesac\n'
+    '\t\t\tfi\n'
+)
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+count = text.count(anchor)
+if count != 1:
+    sys.exit("package-manager-call anchor matched %d times, expected exactly 1" % count)
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text.replace(anchor, inserted, 1))
+PY
+then
+  warn "未找到 package-manager-call，跳过 apk 签名检查修正。"
+fi
+
 # NSS 源码包在 ImmortalWrt 镜像上已下架（403/404），Codelinaro 的 GitLab
 # 在 GitHub Actions 上又偶发 502。统一改从 CodeLinaro 的 GitHub 镜像取源码，
 # 并跳过镜像 tarball 哈希校验；版本仍由各 Makefile 的 PKG_SOURCE_VERSION 固定。

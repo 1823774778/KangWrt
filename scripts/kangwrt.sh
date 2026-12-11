@@ -358,6 +358,11 @@ PY
   fi
 fi
 
+# iStore 应用商店：按官方推荐方式加入 feed
+if ! grep -q '^src-git istore ' feeds.conf.default; then
+  echo 'src-git istore https://github.com/istoreos/istore.git;main' >> feeds.conf.default
+fi
+
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
 

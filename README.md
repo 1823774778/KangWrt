@@ -1,6 +1,6 @@
 # KangWrt
 
-面向京东云亚瑟、雅典娜和 360T7 的 OpenWrt 云编译固件。京东云机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；360T7 为 MTK Filogic 构建，同时产出 U-Boot FIP 和 preloader。三个机型都内置中继 AP 模式、maofan 主题等常用插件。
+面向京东云亚瑟、雅典娜和 360T7 的 OpenWrt 云编译固件。京东云机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；360T7 为 MTK Filogic 构建，同时产出 U-Boot FIP 和 preloader。三个机型都内置中继 AP 模式、maofan 主题、iStore 应用商店等常用插件。
 
 ## 特点
 
@@ -13,6 +13,7 @@
 - **maofan 主题**：默认界面主题，附带首页仪表盘。
 - **eMMC 健康检测**：来自 `luci-app-emmc-health`，在「服务 → eMMC健康检测」查看品牌、容量、寿命估算和 Pre EOL 状态；已预装 `mmc-utils`。
 - **MediaTek 360T7**：独立工作流 `KangWrt-MediaTek`，构建 `sysupgrade.itb`，并同时产出 `bl31-uboot.fip` 和 `preloader.bin`。
+- **iStore 应用商店**：内置 `luci-app-store`，登录后从「iStore」安装和更新插件。
 
 ## 支持机型
 
@@ -140,6 +141,7 @@ KangWrt
 - `luci-app-router-tool` 和 `luci-app-athena-led` 来自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)（GPL-2.0-only）。
 - 主题来自 [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)（Apache-2.0）。
 - `luci-app-emmc-health` 来自 [adminchenyu/eMMC-Health](https://github.com/adminchenyu/eMMC-Health)（GPL-3.0-only）。
+- iStore 应用商店及 taskd 组件来自 [istoreos/istore](https://github.com/istoreos/istore)（Apache-2.0 / MIT）。
 - 机型配置参考了 [ZqinKing/wrt_release](https://github.com/ZqinKing/wrt_release) 和 [breeze303/openwrt-ci](https://github.com/breeze303/openwrt-ci)。
 
 本仓库的脚本以 MIT License 发布，见 [LICENSE](LICENSE)。固件中的各个组件沿用它们各自的许可证。

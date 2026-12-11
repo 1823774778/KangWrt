@@ -14,6 +14,7 @@
 - **eMMC 健康检测**：来自 `luci-app-emmc-health`，在「服务 → eMMC健康检测」查看品牌、容量、寿命估算和 Pre EOL 状态；已预装 `mmc-utils`。
 - **MediaTek 360T7**：独立工作流 `KangWrt-MediaTek`，构建 `sysupgrade.itb`，并同时产出 `bl31-uboot.fip` 和 `preloader.bin`。
 - **iStore 应用商店**：内置 `luci-app-store`，登录后从「iStore」安装和更新插件。
+- **文件传输**：内置 `luci-app-filetransfer`，支持文件上传下载、浏览管理和 IPK 安装。
 
 ## 支持机型
 
@@ -130,6 +131,7 @@ KangWrt
 - **中继 AP 模式的插件来自另一套源码**：`luci-app-router-tool` 取自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)，编译时自动拉取。它针对 LuCI 的 4 个补丁已在 LuCI 25.12 上试打过，可以应用。
 - **防火墙的流量卸载开关是关闭的（京东云机型）**：`luci-app-router-tool` 出厂时会为高通平台打开防火墙的流量卸载开关。LiBwrt 的加速由 NSS 负责，所以 KangWrt 去掉了这项预设。在「网络 → 防火墙」里看到流量卸载没有勾选是正常的。
 - **360T7 的 U-Boot 产物**：`bl31-uboot.fip` 和 `preloader.bin` 是 `qihoo_360t7`（非 `-ubi`）布局的引导文件，刷机前请确认分区布局，二者不能混刷；360T7 只有 `sysupgrade.itb`，没有 factory 固件。
+- **雅典娜的 Wi-Fi 固件**：使用 DD-WRT 版 `ath11k-firmware-ipq6018-ddwrt` 和 `ath11k-firmware-qcn9074-ddwrt`，用于修复 5.8G 不可用和 5.2G 达不到 2400Mbps 的问题；重启后如仍异常，可在「网络 → 无线」确认各射频都已启用。
 - **Wi-Fi 信道由系统自动选择**：京东云两个机型都有两个或三个无线射频，KangWrt 没有固定各射频的信道。
 
 ## 来源与许可
@@ -142,6 +144,8 @@ KangWrt
 - 主题来自 [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)（Apache-2.0）。
 - `luci-app-emmc-health` 来自 [adminchenyu/eMMC-Health](https://github.com/adminchenyu/eMMC-Health)（GPL-3.0-only）。
 - iStore 应用商店及 taskd 组件来自 [istoreos/istore](https://github.com/istoreos/istore)（Apache-2.0 / MIT）。
+- `luci-app-filetransfer` 来自 [DustReliant/luci-app-filetransfer](https://github.com/DustReliant/luci-app-filetransfer)（MIT）。
+- 雅典娜的 DD-WRT 版 ath11k 固件来自 [rothdren-lion/gwrt-immortalwrt](https://github.com/rothdren-lion/gwrt-immortalwrt)。
 - 机型配置参考了 [ZqinKing/wrt_release](https://github.com/ZqinKing/wrt_release) 和 [breeze303/openwrt-ci](https://github.com/breeze303/openwrt-ci)。
 
 本仓库的脚本以 MIT License 发布，见 [LICENSE](LICENSE)。固件中的各个组件沿用它们各自的许可证。

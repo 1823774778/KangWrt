@@ -31,6 +31,12 @@ MAOFAN_BRANCH="${MAOFAN_BRANCH:-main}"
 # eMMC 健康检测
 EMMC_HEALTH_REPO="${EMMC_HEALTH_REPO:-https://github.com/adminchenyu/eMMC-Health.git}"
 EMMC_HEALTH_BRANCH="${EMMC_HEALTH_BRANCH:-main}"
+# 文件传输插件
+FILETRANSFER_REPO="${FILETRANSFER_REPO:-https://github.com/DustReliant/luci-app-filetransfer.git}"
+FILETRANSFER_BRANCH="${FILETRANSFER_BRANCH:-master}"
+# 雅典娜 RE-CS-02 使用的 DD-WRT 版 ath11k 固件
+GWRT_FIRMWARE_REPO="${GWRT_FIRMWARE_REPO:-https://github.com/rothdren-lion/gwrt-immortalwrt.git}"
+GWRT_FIRMWARE_BRANCH="${GWRT_FIRMWARE_BRANCH:-master}"
 
 case "$GIT_CLONE_RETRY_COUNT" in
   '' | *[!0-9]* | 0)
@@ -288,6 +294,38 @@ then
   warn "未找到 router-tool 的解构声明，跳过 ucode 兼容修正。"
 fi
 
+# LiBwrt 的 LuCI 没有提供 wifi.channels 模块，router-tool 的可选频道规划
+# 校验会抛错，导致无线「保存并应用」返回 500。模块缺失时直接跳过校验。
+if ! python3 - "$router_tool_ucode" <<'PY'
+import sys
+
+path = sys.argv[1]
+anchor = (
+    "\tconst radio_utils = import('wifi.utils');\n"
+    "\tconst channels = import('wifi.channels');\n"
+)
+replacement = (
+    "\tlet radio_utils, channels;\n"
+    "\ttry {\n"
+    "\t\tradio_utils = import('wifi.utils');\n"
+    "\t\tchannels = import('wifi.channels');\n"
+    "\t}\n"
+    "\tcatch (e) {\n"
+    "\t\treturn;\n"
+    "\t}\n"
+)
+with open(path, encoding="utf-8") as handle:
+    text = handle.read()
+count = text.count(anchor)
+if count != 1:
+    sys.exit("router-tool wifi module anchor matched %d times, expected exactly 1" % count)
+with open(path, "w", encoding="utf-8", newline="") as handle:
+    handle.write(text.replace(anchor, replacement, 1))
+PY
+then
+  warn "未找到 router-tool 的频道校验模块引用，跳过兼容修正。"
+fi
+
 # maofan 主题与仪表盘：按主题作者的要求，把仓库 packages 目录放进 package/maofan
 maofan_dir="package/maofan"
 rm -rf "$maofan_dir"
@@ -357,6 +395,29 @@ PY
     exit 1
   fi
 fi
+
+# 文件传输插件：仓库根目录就是 LuCI 包
+filetransfer_dir="package/luci-app-filetransfer"
+rm -rf "$filetransfer_dir"
+clone_repository "$FILETRANSFER_REPO" "$FILETRANSFER_BRANCH" "$filetransfer_dir"
+rm -rf "$filetransfer_dir/.git"
+[ -f "$filetransfer_dir/Makefile" ] || {
+  echo "Error: 未取得 luci-app-filetransfer" >&2
+  exit 1
+}
+
+# 雅典娜的 5.8G 内置射频和 5.2G QCN9074 需要 DD-WRT 版 ath11k 固件
+sparse_copy "$GWRT_FIRMWARE_REPO" "$GWRT_FIRMWARE_BRANCH" package \
+  package/ath11k-firmware-ipq6018-ddwrt \
+  package/ath11k-firmware-qcn9074-ddwrt
+[ -f package/ath11k-firmware-ipq6018-ddwrt/Makefile ] || {
+  echo "Error: 未取得 ath11k-firmware-ipq6018-ddwrt" >&2
+  exit 1
+}
+[ -f package/ath11k-firmware-qcn9074-ddwrt/Makefile ] || {
+  echo "Error: 未取得 ath11k-firmware-qcn9074-ddwrt" >&2
+  exit 1
+}
 
 # iStore 应用商店：按官方推荐方式加入 feed
 if ! grep -q '^src-git istore ' feeds.conf.default; then

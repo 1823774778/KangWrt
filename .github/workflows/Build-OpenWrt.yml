@@ -241,6 +241,12 @@ jobs:
           cat "$GITHUB_WORKSPACE/$GENERAL_CONFIG_FILE" "$GITHUB_WORKSPACE/$CONFIG_FILE" > "$OPENWRT_PATH/.config"
           cd "$OPENWRT_PATH"
           make defconfig
+          for pkg in luci-app-store luci-app-wifiroam luci-app-filetransfer; do
+            if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
+              echo "Error: $pkg 未进入最终 .config，通常是有依赖缺失；请检查该包的 DEPENDS。" >&2
+              exit 1
+            fi
+          done
           if [ -d staging_dir ]; then
             # Refresh component stamps before aggregate stamps so restored host tools and toolchains remain valid.
             tools_stamp="$(find staging_dir/host -maxdepth 2 -type f -name '.tools_compile*' -print -quit 2>/dev/null || true)"

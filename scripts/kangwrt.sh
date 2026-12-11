@@ -530,6 +530,13 @@ with open(path, "w", encoding="utf-8", newline="") as handle:
 PY
 fi
 
+# LiBwrt/ImmortalWrt 没有 iStoreOS 的 mount-utils 包，luci-app-store 会因
+# 依赖缺失被 make defconfig 静默丢弃；去掉这个可选依赖，商店本身仍可用。
+istore_store_makefile="package/feeds/istore/luci-app-store/Makefile"
+if [ -f "$istore_store_makefile" ] && grep -q '+mount-utils' "$istore_store_makefile"; then
+  sed -i 's/ +mount-utils//g' "$istore_store_makefile"
+fi
+
 # LuCI 软件包页面最终调用 package-manager-call。这里给 apk 的
 # install/update/upgrade 加上 --allow-untrusted，使上传的第三方 apk
 # 不再因缺少签名而被拒绝。

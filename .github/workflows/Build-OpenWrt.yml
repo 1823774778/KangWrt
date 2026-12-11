@@ -231,7 +231,7 @@ jobs:
         env:
           CONFIG_FILE: ${{ inputs.config_file }}
         run: |
-          cat "$GITHUB_WORKSPACE/$CONFIG_FILE" "$GITHUB_WORKSPACE/$GENERAL_CONFIG_FILE" > "$OPENWRT_PATH/.config"
+          cat "$GITHUB_WORKSPACE/$GENERAL_CONFIG_FILE" "$GITHUB_WORKSPACE/$CONFIG_FILE" > "$OPENWRT_PATH/.config"
           cd "$OPENWRT_PATH"
           make defconfig
           if [ -d staging_dir ]; then

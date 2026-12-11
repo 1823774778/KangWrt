@@ -32,5 +32,6 @@ jobs:
       artifact_prefix: KangWrt-Qualcomm
       release_summary: >-
         基于 LiBwrt 25.12-nss 的 KangWrt 固件：开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），
-        内置中继 AP 模式（luci-app-router-tool）、maofan 主题和 eMMC 健康检测，未预装其它插件。
+        内置中继 AP 模式（luci-app-router-tool）、maofan 主题、iStore、文件传输、
+        Wi-Fi 漫游组网和 eMMC 健康检测。
       publish_release: ${{ inputs.publish_release }}

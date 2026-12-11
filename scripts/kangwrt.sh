@@ -496,8 +496,20 @@ if ! grep -q '^src-git wifiroam ' feeds.conf.default; then
   echo 'src-git wifiroam https://github.com/1823774778/wifiroam-plugin.git;main' >> feeds.conf.default
 fi
 
-./scripts/feeds update -i -a
+./scripts/feeds update -a
 ./scripts/feeds install -a
+
+# feed 包必须真正安装到 package/feeds 下，否则 make defconfig 会静默丢弃
+# 对应的 CONFIG_PACKAGE_*，最终固件里就没有这些插件。
+for package_dir in \
+  package/feeds/istore/luci-app-store \
+  package/feeds/wifiroam/luci-app-wifiroam \
+  package/feeds/wifiroam/wifiroam; do
+  if [ ! -e "$package_dir" ]; then
+    echo "Error: feed 包未安装：$package_dir" >&2
+    exit 1
+  fi
+done
 
 # LuCI 软件包页面最终调用 package-manager-call。这里给 apk 的
 # install/update/upgrade 加上 --allow-untrusted，使上传的第三方 apk

@@ -215,7 +215,14 @@ jobs:
       - name: Update Feeds(更新feeds)
         run: |
           cd "$OPENWRT_PATH"
+          # 自定义 feed 必须在 update/install 之前写入，否则新 feed 的索引
+          # 不会生成，后面的 feeds install 会静默跳过，导致插件没进固件。
+          grep -q '^src-git istore ' feeds.conf.default || \
+            echo 'src-git istore https://github.com/istoreos/istore.git;main' >> feeds.conf.default
+          grep -q '^src-git wifiroam ' feeds.conf.default || \
+            echo 'src-git wifiroam https://github.com/1823774778/wifiroam-plugin.git;main' >> feeds.conf.default
           ./scripts/feeds update -a
+          ./scripts/feeds install -a
 
       - name: Load Custom Configuration(套用 KangWrt 定制)
         env:

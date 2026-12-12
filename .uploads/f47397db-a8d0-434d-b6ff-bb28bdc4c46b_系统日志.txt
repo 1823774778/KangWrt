@@ -1,0 +1,952 @@
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.457103] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.467078] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.477221] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.487289] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.497439] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.507506] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:41] kern.warn: [48325.517482] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.444921] net_ratelimit: 223 callbacks suppressed
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.444933] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.458135] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.469600] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.480715] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.492269] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.504085] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.515287] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.527103] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.539007] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] kern.warn: [48330.552049] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:46] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 11:29:46] daemon.info: ucode[3932]: wifiroam: event roam_move 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.477934] net_ratelimit: 79 callbacks suppressed
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.477949] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.482171] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.491806] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.503524] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.511935] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.545589] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.553895] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.558007] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F FA:36:C6:C1:45:5F KangWrt
+[2026年12月12日 GMT+8 11:29:51] daemon.info: ucode[3932]: wifiroam: event client_leave DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:29:51] daemon.info: ucode[3932]: wifiroam: event roam_move 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:29:51] daemon.info: ucode[3932]: wifiroam: event roam_move FA:36:C6:C1:45:5F FA:36:C6:C1:45:5F KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.572542] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:51] kern.warn: [48335.576041] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:54] daemon.info: ucode[3932]: wifiroam: event roam_ping FA:36:C6:C1:45:5F FA:36:C6:C1:45:5F timeout
+[2026年12月12日 GMT+8 11:29:54] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.490714] net_ratelimit: 536 callbacks suppressed
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.490725] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.497887] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.516354] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.519326] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.525620] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.536127] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.545813] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.556503] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.565834] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:56] kern.warn: [48340.575988] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:29:58] daemon.info: ucode[3932]: wifiroam: event client_join 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 11:29:58] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F FA:36:C6:C1:45:5F KangWrt
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.499034] net_ratelimit: 927 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.499049] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.502929] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.512979] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.523219] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.533548] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.543174] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.553347] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.563340] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.574284] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:01] kern.warn: [48345.583561] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:03] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.502455] net_ratelimit: 1317 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.502467] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.506609] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.516712] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.530027] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.589799] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.595750] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.602666] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.612207] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.622980] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:06] kern.warn: [48350.632426] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.513928] net_ratelimit: 1445 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.513942] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.518214] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.528189] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.538334] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.548722] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.558491] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.568336] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.578503] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.588599] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:11] kern.warn: [48355.598756] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:13] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.521108] net_ratelimit: 2128 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.521153] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.525245] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.535111] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.545227] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.555187] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.565393] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.575497] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.585374] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.595441] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:16] kern.warn: [48360.605518] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.531709] net_ratelimit: 2910 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.531723] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.535878] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.546277] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.555770] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.566398] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.575982] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.586619] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.596182] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.606603] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:21] kern.warn: [48365.616236] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:26] kern.warn: [48370.540903] net_ratelimit: 1713 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:26] kern.warn: [48370.540944] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:26] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.009163] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.011000] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.018703] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.028944] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.038922] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.048989] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.059224] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.069201] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:27] kern.warn: [48372.079529] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] daemon.info: ucode[3932]: wifiroam: event client_join DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.039961] net_ratelimit: 1676 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.039973] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.045127] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.054494] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.064905] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.074618] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.085121] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.094926] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.105612] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.114969] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:31] kern.warn: [48376.125470] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.142895] net_ratelimit: 1681 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.142907] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.148061] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.157777] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.168185] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.178078] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.187973] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.198297] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.208272] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.218249] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:36] kern.warn: [48381.228052] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.151740] net_ratelimit: 1356 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.151754] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.156818] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.166628] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.176691] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.185845] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.195885] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.205968] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.216021] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.226112] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:41] kern.warn: [48386.236174] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:43] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:30:43] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.10.181
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.167958] net_ratelimit: 2362 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.167972] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.172945] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.182836] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.192725] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.202966] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.212767] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.222744] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.232895] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.242964] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:47] kern.warn: [48392.253026] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.221100] net_ratelimit: 1504 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.221110] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.225811] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.235614] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.245678] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.255832] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.265896] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.276049] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.285940] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.296005] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:52] kern.warn: [48397.306157] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:53] daemon.info: ucode[3932]: wifiroam: event roam_move 7C:20:37:6C:FA:36 7C:20:37:6C:FA:36 KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:30:53] daemon.info: ucode[3932]: wifiroam: event roam_move 7C:54:4A:20:FA:36 7C:54:4A:20:FA:36 KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.234575] net_ratelimit: 2006 callbacks suppressed
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.234620] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.238727] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.248564] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.259157] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.268665] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.278803] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.289336] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.298929] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.308993] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:30:57] kern.warn: [48402.319626] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:00] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6C:FA:36 7C:20:37:6C:FA:36 KangWrt
+[2026年12月12日 GMT+8 11:31:00] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:54:4A:20:FA:36 7C:54:4A:20:FA:36 KangWrt
+[2026年12月12日 GMT+8 11:31:01] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:31:01] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:54:4A:20:FA:36 7C:54:4A:20:FA:36 KangWrt
+[2026年12月12日 GMT+8 11:31:01] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6C:FA:36 7C:20:37:6C:FA:36 KangWrt
+[2026年12月12日 GMT+8 11:31:01] daemon.info: ucode[3932]: wifiroam: event client_leave DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:31:03] daemon.info: ucode[3932]: wifiroam: event client_join FA:36:C6:C1:45:5F FA:36:C6:C1:45:5F KangWrt
+[2026年12月12日 GMT+8 11:31:03] daemon.info: ucode[3932]: wifiroam: event client_leave DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:31:03] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6C:FA:36 7C:20:37:6C:FA:36 KangWrt
+[2026年12月12日 GMT+8 11:31:05] kern.warn: [48410.398576] net_ratelimit: 215 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:05] kern.warn: [48410.398589] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:05] kern.warn: [48410.403385] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:05] kern.warn: [48410.413446] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:05] kern.warn: [48410.423511] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:06] kern.warn: [48410.433577] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:06] kern.warn: [48410.443638] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:06] kern.warn: [48410.453706] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:06] kern.warn: [48410.463680] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:06] kern.warn: [48410.473833] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:06] kern.warn: [48410.483900] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:10] kern.warn: [48415.400160] net_ratelimit: 1524 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:10] kern.warn: [48415.400173] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:10] kern.warn: [48415.404318] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:10] kern.warn: [48415.414164] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:10] kern.warn: [48415.424598] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] kern.warn: [48415.434397] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] kern.warn: [48415.444426] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] kern.warn: [48415.454498] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] kern.warn: [48415.464577] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] kern.warn: [48415.474636] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] kern.warn: [48415.484700] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:11] daemon.info: ucode[3932]: wifiroam: event client_join FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:31:11] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:31:11] daemon.notice: hostapd: phy0-ap1: AP-STA-POLL-OK da:d8:7c:5b:79:71
+[2026年12月12日 GMT+8 11:31:15] kern.warn: [48420.410571] net_ratelimit: 818 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:15] kern.warn: [48420.410614] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:15] kern.warn: [48420.415207] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:15] kern.warn: [48420.426324] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.435425] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.445493] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.455556] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.465620] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.475685] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.485750] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:16] kern.warn: [48420.495815] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:20] kern.warn: [48425.419876] net_ratelimit: 94 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:20] kern.warn: [48425.419891] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:20] kern.warn: [48425.424605] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.434578] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.444914] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.455679] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.464953] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.475008] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.484892] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.494952] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:21] kern.warn: [48425.505034] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.429928] net_ratelimit: 153 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.429939] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.434564] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.444810] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.454873] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.464936] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.475002] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.500829] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.501957] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.510620] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:26] kern.warn: [48430.520773] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.439934] net_ratelimit: 131 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.439949] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.444647] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.454732] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.465056] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.476331] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.485012] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.495078] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.505139] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.515285] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:31] kern.warn: [48435.525261] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.450073] net_ratelimit: 1137 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.450114] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.455059] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.464862] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.475015] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.485080] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.495145] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.505302] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.515371] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.526042] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:36] kern.warn: [48440.536545] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.100631] net_ratelimit: 1634 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.100643] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.105703] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.115771] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.125661] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.135286] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.145702] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.155593] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:41] kern.warn: [48446.167408] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:42] kern.warn: [48446.769467] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:42] kern.warn: [48446.771388] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:43] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:31:43] daemon.info: ucode[3932]: wifiroam: event client_join 10:C7:53:BF:37:5A 10:C7:53:BF:37:5A KangWrt
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.619911] net_ratelimit: 1878 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.619953] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.624623] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.634424] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.644489] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.654555] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.664620] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.674773] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.684751] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.694253] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:47] kern.warn: [48451.704331] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.831802] net_ratelimit: 4892 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.831844] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.836519] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.846321] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.856386] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.866538] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.876603] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.886756] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.896733] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.906160] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:52] kern.warn: [48456.916289] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:53] daemon.info: ucode[3932]: wifiroam: event client_leave 10:C7:53:BF:37:5A 10:C7:53:BF:37:5A KangWrt
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.026014] net_ratelimit: 2080 callbacks suppressed
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.026026] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.033803] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.042398] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.052025] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.061645] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.071623] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.081156] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.091314] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.102078] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:31:57] kern.warn: [48462.111177] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.219972] net_ratelimit: 372 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.219986] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.224342] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.234407] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.244561] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.254975] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.264687] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.274665] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.284730] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.294795] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:02] kern.warn: [48467.304951] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.229251] net_ratelimit: 1842 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.229296] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.234414] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.245266] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.254543] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.263908] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.274063] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.284038] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.294102] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.304167] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:07] kern.warn: [48472.314232] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.621978] net_ratelimit: 1227 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.621993] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.628451] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.637725] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.649806] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.658380] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.669320] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.678245] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.687874] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.698990] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:13] kern.warn: [48477.708619] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.820998] net_ratelimit: 617 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.821011] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.826338] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.837101] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.846641] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.857317] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.866859] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.877362] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.886550] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.896528] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:18] kern.warn: [48482.906506] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:21] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.828798] net_ratelimit: 1160 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.828811] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.832892] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.842757] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.852797] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.862930] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.872967] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.883043] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.893097] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.903231] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:23] kern.warn: [48487.913247] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.855586] net_ratelimit: 1591 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.855599] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.891822] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.899433] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.900822] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.911160] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.922714] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.935141] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.944771] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.953083] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:28] kern.warn: [48492.961268] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:31] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:32:33] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.861544] net_ratelimit: 1032 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.861556] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.886230] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.896470] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.906358] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.916599] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.927101] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.944080] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.961673] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.973486] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:33] kern.warn: [48497.983201] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.872404] net_ratelimit: 1530 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.872416] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.876623] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.940411] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.945744] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.961502] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.970075] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.982861] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.991256] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48502.999398] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:38] kern.warn: [48503.005870] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:41] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.878363] net_ratelimit: 577 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.878376] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.884485] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.893941] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.902955] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.913020] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.922997] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.933060] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.943125] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.953190] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:43] kern.warn: [48507.963783] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48512.992151] net_ratelimit: 1394 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48512.992164] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48512.999421] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.008004] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.017352] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.026892] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.036870] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.047021] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.057087] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.067151] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:48] kern.warn: [48513.077392] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:51] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.178678] net_ratelimit: 542 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.178720] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.183039] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.193101] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.203257] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.213320] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.223384] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.233539] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.243428] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.253580] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:53] kern.warn: [48518.263644] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.378572] net_ratelimit: 826 callbacks suppressed
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.378584] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.382942] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.393007] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.403080] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.413231] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:58] kern.warn: [48523.423304] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:59] kern.warn: [48523.433367] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:59] kern.warn: [48523.443429] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:59] kern.warn: [48523.453848] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:32:59] kern.warn: [48523.463561] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:01] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:33:03] kern.warn: [48528.388468] net_ratelimit: 953 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:03] kern.warn: [48528.388515] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:03] kern.warn: [48528.394419] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:03] kern.warn: [48528.405796] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:03] kern.warn: [48528.414811] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:03] kern.warn: [48528.424877] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:04] kern.warn: [48528.434767] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:04] kern.warn: [48528.446406] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:04] kern.warn: [48528.455860] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:04] kern.warn: [48528.464961] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:04] kern.warn: [48528.475814] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:08] kern.warn: [48533.400640] net_ratelimit: 1441 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:08] kern.warn: [48533.400652] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:08] kern.warn: [48533.405630] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:08] kern.warn: [48533.418323] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:08] kern.warn: [48533.425319] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:09] kern.warn: [48533.435387] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:09] kern.warn: [48533.445454] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:09] kern.warn: [48533.455518] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:09] kern.warn: [48533.465669] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:09] kern.warn: [48533.475753] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:09] kern.warn: [48533.486596] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:11] daemon.info: ucode[3932]: wifiroam: event client_leave 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 11:33:11] daemon.info: ucode[3932]: wifiroam: event client_leave CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 11:33:11] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:33:13] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:33:13] kern.warn: [48538.417978] net_ratelimit: 1112 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:13] kern.warn: [48538.417991] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:13] kern.warn: [48538.422117] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.435829] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.442569] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.453773] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.462186] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.472342] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.482828] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.493418] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:14] kern.warn: [48538.503134] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.427524] net_ratelimit: 1023 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.427537] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.431623] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.478202] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.480384] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.487236] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.497271] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.507453] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.517394] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.527513] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:19] kern.warn: [48543.537535] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:21] daemon.info: ucode[3932]: wifiroam: event client_join 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 11:33:21] daemon.info: ucode[3932]: wifiroam: event client_join CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 11:33:21] daemon.info: ucode[3932]: wifiroam: event client_join FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.444510] net_ratelimit: 1114 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.444523] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.504813] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.521354] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.529405] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.542096] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.551373] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.563100] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.576842] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.583054] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:24] kern.warn: [48548.589794] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.552169] net_ratelimit: 992 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.552181] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.556806] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.566696] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.576847] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.588227] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.596977] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.608183] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.617019] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.627085] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:29] kern.warn: [48553.637150] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.557164] net_ratelimit: 1912 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.557207] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.561889] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.571691] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.582458] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.591823] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.601977] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.611952] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.622015] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.632080] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:34] kern.warn: [48558.642146] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.937813] net_ratelimit: 1956 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.937824] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.942526] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.952330] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.962396] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.972547] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.982613] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48563.992677] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48564.002744] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48564.012809] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:39] kern.warn: [48564.022874] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.155917] net_ratelimit: 421 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.155929] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.160288] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.170264] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.180416] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.190481] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.200547] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.211226] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.220677] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.236169] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:44] kern.warn: [48569.246148] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.167212] net_ratelimit: 823 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.167226] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.170982] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.181527] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.191208] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.201655] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.211368] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.221805] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.231519] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.241925] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:49] kern.warn: [48574.251652] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:51] daemon.info: ucode[3932]: wifiroam: event client_leave 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 11:33:51] daemon.info: ucode[3932]: wifiroam: event client_leave CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 11:33:51] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.185249] net_ratelimit: 1490 callbacks suppressed
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.185262] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.189801] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.199178] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.209358] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.219312] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.229553] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.239750] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.249621] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.259580] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:33:54] kern.warn: [48579.269867] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.755721] net_ratelimit: 859 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.755734] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.760186] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.770254] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.780318] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.790382] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.800446] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.811209] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.820574] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.830638] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:00] kern.warn: [48584.840613] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:01] daemon.info: ucode[3932]: wifiroam: event client_join 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 11:34:01] daemon.info: ucode[3932]: wifiroam: event client_join CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 11:34:01] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:34:01] daemon.info: ucode[3932]: wifiroam: event client_join FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.938037] net_ratelimit: 677 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.938049] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.943985] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.954136] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.962888] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.974356] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.985644] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48589.994658] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48590.007087] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48590.013213] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:05] kern.warn: [48590.395088] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.137246] net_ratelimit: 1105 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.137288] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.142054] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.152032] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.162095] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.171985] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.182049] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.192026] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.202618] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.212331] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:10] kern.warn: [48595.222310] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.150201] net_ratelimit: 814 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.150213] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.163766] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.177683] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.191685] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.203237] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.216541] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.228619] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.239384] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.252339] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:15] kern.warn: [48600.263015] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:20] kern.warn: [48605.401489] net_ratelimit: 1535 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:20] kern.warn: [48605.401503] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:20] kern.warn: [48605.411382] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:20] kern.warn: [48605.420924] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:20] kern.warn: [48605.432831] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] kern.warn: [48605.449802] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] kern.warn: [48605.460826] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] kern.warn: [48605.465113] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] kern.warn: [48605.470286] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] kern.warn: [48605.480225] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] kern.warn: [48605.489993] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:21] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:34:25] kern.warn: [48610.406128] net_ratelimit: 2088 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:25] kern.warn: [48610.406142] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:25] kern.warn: [48610.410232] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:25] kern.warn: [48610.420041] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.430273] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.440244] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.450279] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.460343] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.470430] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.480479] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:26] kern.warn: [48610.490571] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:30] kern.warn: [48615.416825] net_ratelimit: 1412 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:30] kern.warn: [48615.416842] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:30] kern.warn: [48615.421914] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.431802] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.441777] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.451929] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.461904] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.472052] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.482122] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.492193] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] kern.warn: [48615.502256] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:31] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.428199] net_ratelimit: 1361 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.428212] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.432300] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.442109] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.452207] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.462417] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.472409] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.482395] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.492450] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.502595] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:36] kern.warn: [48620.512601] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.440639] net_ratelimit: 801 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.440652] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.450968] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.454496] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.464598] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.474870] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.484753] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.494817] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.504892] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.514993] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] kern.warn: [48625.525042] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:41] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:34:41] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:34:43] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.448345] net_ratelimit: 470 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.448357] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.453770] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.481342] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.487817] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.511010] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.517749] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.540856] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.548468] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.571750] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:46] kern.warn: [48630.578839] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.456983] net_ratelimit: 580 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.456997] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.463409] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.471006] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.481304] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.491447] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.501307] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.511481] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.521790] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.531521] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:51] kern.warn: [48635.541995] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:53] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.469889] net_ratelimit: 1021 callbacks suppressed
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.469902] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.473988] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.500522] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.506647] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.511899] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.519575] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.529656] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.540426] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.549867] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:34:56] kern.warn: [48640.560072] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.487057] net_ratelimit: 382 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.487073] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.502108] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.513665] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.527844] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.537911] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.554011] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] daemon.info: ucode[3932]: wifiroam: event client_join FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.567581] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.575973] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.586651] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:01] kern.warn: [48645.594525] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:03] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.465459] net_ratelimit: 393 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.465471] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.473774] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.481999] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.491804] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.502132] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.512551] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.522874] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.532763] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.542304] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:07] kern.warn: [48651.553246] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:11] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:35:13] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.672659] net_ratelimit: 612 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.672705] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.691295] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.705561] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.715801] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.727702] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.741267] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.751334] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.761399] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.772161] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:13] kern.warn: [48657.784330] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.817706] net_ratelimit: 918 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.817748] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.822073] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.832137] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.842290] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.852355] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.862418] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.872486] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.882549] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.892613] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:19] kern.warn: [48663.902680] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.829873] net_ratelimit: 1694 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.829888] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.834069] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.843835] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.854153] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.864058] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.874098] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.884232] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.918709] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.924307] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:24] kern.warn: [48668.930257] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.836704] net_ratelimit: 1552 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.836716] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.840868] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.850768] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.860809] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.870911] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.880970] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.891079] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.901126] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.937444] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:29] kern.warn: [48673.939451] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:31] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:35:35] kern.warn: [48680.403258] net_ratelimit: 1147 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:35] kern.warn: [48680.403270] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:35] kern.warn: [48680.413845] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.425576] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.433977] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.445793] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.454283] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.468198] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.478530] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.487714] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] kern.warn: [48680.497167] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:36] daemon.info: ucode[3932]: wifiroam: event roam_move 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:35:40] kern.warn: [48685.406781] net_ratelimit: 323 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:40] kern.warn: [48685.406796] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:40] kern.warn: [48685.410552] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:40] kern.warn: [48685.420852] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.431408] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.441014] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.450963] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.461132] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.471133] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.481303] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] kern.warn: [48685.491223] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:41] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 11:35:43] daemon.info: ucode[3932]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 11:35:45] kern.warn: [48690.414999] net_ratelimit: 1048 callbacks suppressed
+[2026年12月12日 GMT+8 11:35:45] kern.warn: [48690.415045] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:45] kern.warn: [48690.419723] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48690.429526] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48690.439679] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48690.449746] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48690.459809] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48690.469874] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48690.480028] br-lan: received packet on lan1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 11:35:46] daemon.notice: hostapd: phy0-ap1: AP-STA-DISCONNECTED da:d8:7c:5b:79:71
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48691.344741] ath11k c000000.wifi: peer securty config failed
+[2026年12月12日 GMT+8 11:35:46] kern.warn: [48691.344789] ath11k c000000.wifi: peer authorize config failed
+[2026年12月12日 GMT+8 11:35:46] kern.info: [48691.405110] ath11k c000000.wifi phy0-ap1.sta1: left allmulticast mode
+[2026年12月12日 GMT+8 11:35:46] kern.info: [48691.405164] ath11k c000000.wifi phy0-ap1.sta1: left promiscuous mode
+[2026年12月12日 GMT+8 11:35:46] kern.info: [48691.410662] br-lan: port 9(phy0-ap1.sta1) entered disabled state
+[2026年12月12日 GMT+8 11:35:47] daemon.notice: hostapd: phy0-ap1: WDS-STA-INTERFACE-REMOVED ifname=phy0-ap1.sta1 sta_addr=da:d8:7c:5b:79:71
+[2026年12月12日 GMT+8 11:35:47] daemon.notice: netifd: Network device 'phy0-ap1.sta1' link is down
+[2026年12月12日 GMT+8 11:35:47] kern.warn: [48691.654764] ath11k c000000.wifi: ath11k_nss: peer delete failed (peer_id: 54)
+[2026年12月12日 GMT+8 11:35:50] daemon.info: ucode[3932]: wifiroam: event client_join 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 11:35:50] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 11:35:50] daemon.info: ucode[3932]: wifiroam: event roam_move 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt → KangWrt
+[2026年12月12日 GMT+8 11:35:51] daemon.info: ucode[3932]: wifiroam: event client_leave 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 11:35:51] daemon.info: ucode[3932]: wifiroam: event client_leave CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 11:35:51] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 11:35:52] daemon.info: ucode[3932]: wifiroam: event roam_ping 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 1.655 ms
+[2026年12月12日 GMT+8 12:00:43] daemon.info: ucode[3932]: wifiroam: event client_join 7C:20:37:6C:FA:36 7C:20:37:6C:FA:36 KangWrt
+[2026年12月12日 GMT+8 12:01:33] daemon.info: ucode[3932]: wifiroam: event client_join DA:31:CD:73:13:87 DA:31:CD:73:13:87 KangWrt
+[2026年12月12日 GMT+8 12:06:33] daemon.info: ucode[3932]: wifiroam: event client_leave FA:36:C6:C1:45:5F FA:36:C6:C1:45:5F KangWrt
+[2026年12月12日 GMT+8 12:10:43] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6C:FA:36 7C:20:37:6C:FA:36 KangWrt
+[2026年12月12日 GMT+8 12:12:33] daemon.notice: hostapd: phy1-ap0: STA da:31:cd:73:13:87 IEEE 802.11: did not acknowledge authentication response
+[2026年12月12日 GMT+8 12:12:33] daemon.notice: hostapd: phy1-ap0: STA da:31:cd:73:13:87 IEEE 802.11: did not acknowledge authentication response
+[2026年12月12日 GMT+8 12:13:03] daemon.info: ucode[3932]: wifiroam: event client_join 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 12:23:53] daemon.info: ucode[3932]: wifiroam: event client_leave 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 12:37:13] daemon.info: ucode[3932]: wifiroam: event client_join 7C:20:37:6D:DA:31 7C:20:37:6D:DA:31 KangWrt
+[2026年12月12日 GMT+8 12:41:03] daemon.info: hostapd: phy1-ap0: STA da:31:cd:73:13:87 IEEE 802.11: associated (aid 3)
+[2026年12月12日 GMT+8 12:41:03] daemon.notice: hostapd: phy1-ap0: AP-STA-CONNECTED da:31:cd:73:13:87 auth_alg=ft
+[2026年12月12日 GMT+8 12:41:06] daemon.info: ucode[3932]: wifiroam: event roam_move DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt → KangWrt
+[2026年12月12日 GMT+8 12:41:08] daemon.info: ucode[3932]: wifiroam: event roam_ping DA:31:CD:73:13:87 Xiaomi-15-Pro 92.775 ms
+[2026年12月12日 GMT+8 12:41:11] daemon.info: ucode[3932]: wifiroam: event client_join DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 12:41:12] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 IEEE 802.11: authenticated
+[2026年12月12日 GMT+8 12:41:12] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 IEEE 802.11: associated (aid 1)
+[2026年12月12日 GMT+8 12:41:12] daemon.notice: hostapd: phy2-ap0: AP-STA-CONNECTED ac:36:1b:f3:15:d0 auth_alg=open
+[2026年12月12日 GMT+8 12:41:12] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 RADIUS: starting accounting session E17F7F7A72AA8AB6
+[2026年12月12日 GMT+8 12:41:12] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 WPA: pairwise key handshake completed (RSN)
+[2026年12月12日 GMT+8 12:41:12] daemon.notice: hostapd: phy2-ap0: EAPOL-4WAY-HS-COMPLETED ac:36:1b:f3:15:d0
+[2026年12月12日 GMT+8 12:41:13] daemon.info: ucode[3932]: wifiroam: event client_leave DA:31:CD:73:13:87 Xiaomi-15-Pro KangWrt
+[2026年12月12日 GMT+8 12:41:21] daemon.info: ucode[3932]: wifiroam: event client_join AC:36:1B:F3:15:D0 AC:36:1B:F3:15:D0 KangWrt
+[2026年12月12日 GMT+8 12:41:21] daemon.info: ucode[3932]: wifiroam: event client_join 7C:54:4A:20:AC:36 7C:54:4A:20:AC:36 KangWrt
+[2026年12月12日 GMT+8 12:41:26] daemon.info: ucode[3932]: wifiroam: event client_join 10:FF:E0:E5:11:9F 10:FF:E0:E5:11:9F KangWrt
+[2026年12月12日 GMT+8 12:42:30] daemon.notice: hostapd: phy2-ap0: AP-STA-DISCONNECTED ac:36:1b:f3:15:d0
+[2026年12月12日 GMT+8 12:42:33] daemon.info: ucode[3932]: wifiroam: event client_leave 08:BA:5F:9B:07:79 android-fd6b1da87ba8c724 KangWrt
+[2026年12月12日 GMT+8 12:47:03] authpriv.info: dispatcher.uc: luci: accepted login on / for root from 192.168.10.194
+[2026年12月12日 GMT+8 12:47:31] daemon.info: ucode[3932]: wifiroam: event client_leave AC:36:1B:F3:15:D0 AC:36:1B:F3:15:D0 KangWrt
+[2026年12月12日 GMT+8 12:47:43] daemon.info: ucode[32230]: wifiroam: self: DC:D8:7B:54:4A:1C 192.168.10.1 KangWrt
+[2026年12月12日 GMT+8 12:47:43] daemon.info: ucode[32230]: wifiroam: ban: 0 device(s) blocked
+[2026年12月12日 GMT+8 12:47:43] daemon.info: ucode[32230]: wifiroam: started role=cap
+[2026年12月12日 GMT+8 12:47:46] daemon.info: ucode[32230]: wifiroam: event ap_online DC:D8:7C:5B:79:6F - KangWrt
+[2026年12月12日 GMT+8 12:47:47] daemon.info: ucode[32230]: wifiroam: rrm_nr_set unavailable on phy0-ap0
+[2026年12月12日 GMT+8 12:47:47] daemon.info: ucode[32230]: wifiroam: rrm_nr_set unavailable on phy1-ap0
+[2026年12月12日 GMT+8 12:47:47] daemon.info: ucode[32230]: wifiroam: rrm_nr_set unavailable on phy2-ap0
+[2026年12月12日 GMT+8 12:47:53] daemon.info: ucode[32230]: wifiroam: backhaul: hairpin disabled on phy0-ap1
+[2026年12月12日 GMT+8 12:47:58] daemon.info: ucode[32230]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 12:48:54] daemon.info: ucode[32230]: wifiroam: event ap_online DC:D8:7C:5B:79:6F - KangWrt
+[2026年12月12日 GMT+8 12:49:51] daemon.info: ucode[32230]: wifiroam: event ap_online DC:D8:7C:20:37:6A - KangWrt
+[2026年12月12日 GMT+8 12:51:02] daemon.notice: netifd: Network device 'lan1' link is down
+[2026年12月12日 GMT+8 12:51:02] kern.info: [53206.802059] nss-dp 3a001000.dp1 lan1: PHY Link is down
+[2026年12月12日 GMT+8 12:51:02] kern.info: [53206.802283] br-lan: port 1(lan1) entered disabled state
+[2026年12月12日 GMT+8 12:51:33] daemon.info: ucode[32230]: wifiroam: event ap_offline DC:D8:7C:5B:79:6F - KangWrt
+[2026年12月12日 GMT+8 12:51:37] daemon.info: hostapd: phy0-ap1: STA de:d8:7c:5b:79:71 IEEE 802.11: authenticated
+[2026年12月12日 GMT+8 12:51:37] daemon.info: hostapd: phy0-ap1: STA de:d8:7c:5b:79:71 IEEE 802.11: associated (aid 1)
+[2026年12月12日 GMT+8 12:51:38] daemon.notice: hostapd: phy0-ap1: AP-STA-CONNECTED de:d8:7c:5b:79:71 auth_alg=open
+[2026年12月12日 GMT+8 12:51:38] daemon.info: hostapd: phy0-ap1: STA de:d8:7c:5b:79:71 RADIUS: starting accounting session 4DEE417333480DE5
+[2026年12月12日 GMT+8 12:51:38] daemon.info: hostapd: phy0-ap1: STA de:d8:7c:5b:79:71 WPA: pairwise key handshake completed (RSN)
+[2026年12月12日 GMT+8 12:51:38] daemon.notice: hostapd: phy0-ap1: EAPOL-4WAY-HS-COMPLETED de:d8:7c:5b:79:71
+[2026年12月12日 GMT+8 12:51:38] daemon.notice: hostapd: phy0-ap1: WDS-STA-INTERFACE-ADDED ifname=phy0-ap1.sta1 sta_addr=de:d8:7c:5b:79:71
+[2026年12月12日 GMT+8 12:51:38] kern.info: [53242.837890] br-lan: port 9(phy0-ap1.sta1) entered blocking state
+[2026年12月12日 GMT+8 12:51:38] kern.info: [53242.837936] br-lan: port 9(phy0-ap1.sta1) entered disabled state
+[2026年12月12日 GMT+8 12:51:38] kern.info: [53242.843246] ath11k c000000.wifi phy0-ap1.sta1: entered allmulticast mode
+[2026年12月12日 GMT+8 12:51:38] kern.info: [53242.849862] ath11k c000000.wifi phy0-ap1.sta1: entered promiscuous mode
+[2026年12月12日 GMT+8 12:51:38] kern.info: [53242.855949] br-lan: port 9(phy0-ap1.sta1) entered blocking state
+[2026年12月12日 GMT+8 12:51:38] kern.info: [53242.862028] br-lan: port 9(phy0-ap1.sta1) entered forwarding state
+[2026年12月12日 GMT+8 12:51:38] daemon.notice: netifd: Network device 'phy0-ap1.sta1' link is up
+[2026年12月12日 GMT+8 12:51:43] daemon.info: ucode[32230]: wifiroam: event client_join DE:D8:7C:5B:79:71 DE:D8:7C:5B:79:71 KangWrt
+[2026年12月12日 GMT+8 12:51:44] daemon.info: ucode[32230]: wifiroam: event ap_online DC:D8:7C:5B:79:6F - KangWrt
+[2026年12月12日 GMT+8 12:51:53] daemon.info: ucode[32230]: wifiroam: event client_leave DE:D8:7C:5B:79:71 DE:D8:7C:5B:79:71 KangWrt
+[2026年12月12日 GMT+8 12:51:54] daemon.info: ucode[32230]: wifiroam: event client_leave 10:FF:E0:E5:11:9F DESKTOP-9NUQH4K KangWrt
+[2026年12月12日 GMT+8 12:52:24] daemon.info: ucode[32230]: wifiroam: event client_join 10:FF:E0:E5:11:9F DESKTOP-9NUQH4K KangWrt
+[2026年12月12日 GMT+8 12:52:43] daemon.info: ucode[32230]: wifiroam: backhaul selfcheck failed: wds
+[2026年12月12日 GMT+8 12:52:43] daemon.info: ucode[32230]: wifiroam: event backhaul_fallback  - wds failed: 运行时自检失败（wds）
+[2026年12月12日 GMT+8 12:52:52] daemon.info: ucode[32230]: wifiroam: backhaul selfcheck failed: wds
+[2026年12月12日 GMT+8 12:52:52] daemon.info: ucode[32230]: wifiroam: event backhaul_fallback  - wds failed: 运行时自检失败（wds）
+[2026年12月12日 GMT+8 12:54:40] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 IEEE 802.11: authenticated
+[2026年12月12日 GMT+8 12:54:40] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 IEEE 802.11: associated (aid 1)
+[2026年12月12日 GMT+8 12:54:40] daemon.notice: hostapd: phy2-ap0: AP-STA-CONNECTED ac:36:1b:f3:15:d0 auth_alg=open
+[2026年12月12日 GMT+8 12:54:40] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 RADIUS: starting accounting session 035C1109339754A6
+[2026年12月12日 GMT+8 12:54:40] daemon.info: hostapd: phy2-ap0: STA ac:36:1b:f3:15:d0 WPA: pairwise key handshake completed (RSN)
+[2026年12月12日 GMT+8 12:54:40] daemon.notice: hostapd: phy2-ap0: EAPOL-4WAY-HS-COMPLETED ac:36:1b:f3:15:d0
+[2026年12月12日 GMT+8 12:54:41] kern.warn: [53426.027715] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:41] kern.warn: [53426.073141] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:41] kern.warn: [53426.080400] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:41] kern.warn: [53426.134133] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:41] kern.warn: [53426.192248] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:41] kern.warn: [53426.310935] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:42] kern.warn: [53426.349787] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:42] kern.warn: [53426.548673] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:42] kern.warn: [53426.615327] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:42] kern.warn: [53426.634067] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:43] daemon.info: ucode[32230]: wifiroam: event client_join AC:36:1B:F3:15:D0 DESKTOP-9NUQH4K KangWrt
+[2026年12月12日 GMT+8 12:54:43] daemon.info: ucode[32230]: wifiroam: event client_join 7C:54:4A:20:AC:36 7C:54:4A:20:AC:36 KangWrt
+[2026年12月12日 GMT+8 12:54:43] daemon.info: ucode[32230]: wifiroam: event client_join 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 12:54:43] daemon.info: ucode[32230]: wifiroam: event client_join CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 12:54:47] kern.warn: [53431.438547] net_ratelimit: 56 callbacks suppressed
+[2026年12月12日 GMT+8 12:54:47] kern.warn: [53431.438561] br-lan: received packet on phy0-ap1 with own address as source address (addr:dc:d8:7b:54:4a:1c, vlan:0)
+[2026年12月12日 GMT+8 12:54:53] daemon.info: ucode[32230]: wifiroam: event client_leave 64:31:72:42:4A:D2 64:31:72:42:4A:D2 KangWrt
+[2026年12月12日 GMT+8 12:54:53] daemon.info: ucode[32230]: wifiroam: event client_leave CC:4D:75:FD:E8:06 CC:4D:75:FD:E8:06 KangWrt
+[2026年12月12日 GMT+8 12:55:10] daemon.notice: hostapd: phy2-ap0: AP-STA-DISCONNECTED ac:36:1b:f3:15:d0
+[2026年12月12日 GMT+8 12:55:54] daemon.info: ucode[32230]: wifiroam: event client_leave 10:FF:E0:E5:11:9F DESKTOP-9NUQH4K KangWrt
+[2026年12月12日 GMT+8 12:56:34] daemon.info: ucode[32230]: wifiroam: event client_join 10:FF:E0:E5:11:9F DESKTOP-9NUQH4K KangWrt

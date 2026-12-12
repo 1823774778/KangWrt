@@ -1,0 +1,33 @@
+#!/bin/sh
+# KangWrt：固定 apk 软件源
+#
+# LiBwrt 的 default-settings 首次启动会把软件源改写成 mirrors.vsean.net。
+# 该站现在只返回 302 跳转（并会按 UA 跳到不同镜像），路由器上的 uclient-fetch
+# 拿不到 packages.adb，apk update 会报 "wget: exited with error 8" 和
+# "unexpected end of file"。这里改用可直连的北大镜像，并把旧固件升级后
+# 残留在 /etc/config/system 里的旧地址一并迁移。
+MIRROR='https://mirrors.pku.edu.cn/immortalwrt'
+DISTFEEDS='/etc/apk/repositories.d/distfeeds.list'
+
+[ -f "$DISTFEEDS" ] || exit 0
+
+uci -q get system.@imm_init[0] >/dev/null || uci -q add system imm_init >/dev/null
+
+current="$(uci -q get system.@imm_init[0].apk_mirror)"
+case "$current" in
+	'' | 'https://downloads.immortalwrt.org' | 'https://mirrors.vsean.net/openwrt' | 'https://mirrors.vsean.net/openwrt/')
+		uci -q set system.@imm_init[0].apk_mirror="$MIRROR"
+		uci -q commit system
+		;;
+	*)
+		# 用户自己改过镜像时按用户的选择同步，不覆盖
+		MIRROR="${current%/}"
+		;;
+esac
+
+sed -i \
+	-e "s,https://downloads.immortalwrt.org,$MIRROR,g" \
+	-e "s,https://mirrors.vsean.net/openwrt,$MIRROR,g" \
+	"$DISTFEEDS"
+
+exit 0

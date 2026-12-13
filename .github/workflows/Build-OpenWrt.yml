@@ -240,9 +240,14 @@ jobs:
           cd "$OPENWRT_PATH"
           make defconfig
           missing=""
-          for pkg in luci-app-wifiroam luci-app-filetransfer; do
+          for pkg in luci-app-wifiroam luci-app-filetransfer openssh-sftp-server; do
             grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config || missing="$missing $pkg"
           done
+          # dropbear 必须带 SFTP 子系统，否则客户端的文件通道会握手超时
+          grep -q '^CONFIG_DROPBEAR_SFTPSERVER=y$' .config || {
+            echo "Error: CONFIG_DROPBEAR_SFTPSERVER 未生效，dropbear 没有 SFTP 子系统" >&2
+            exit 1
+          }
           if [ -n "$missing" ]; then
             for pkg in $missing; do
               echo "=== 诊断：$pkg 未进入 .config ==="

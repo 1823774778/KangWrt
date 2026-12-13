@@ -218,9 +218,9 @@ then
   warn "未找到 LiBwrt 的默认 Wi-Fi 设置位置，固件将使用源码自带的默认 Wi-Fi（名称 LibWrt、无密码）。"
 fi
 
-# 生成器默认把 5G 频宽限制在 80MHz。雅典娜的 QCN9074 支持 160MHz，
-# 这里在生成默认无线配置时按机型给信道和频宽：QCN9074 用 5.2G 160MHz，
-# 内置 5G 用 5.8G 80MHz。射频一被识别就写入，不依赖启动时序。
+# 生成器默认把 5G 频宽限制在 80MHz。这里在生成默认无线配置时按机型
+# 给信道和频宽：雅典娜的 QCN9074 用 5.2G 160MHz，内置 5G 用 5.8G 80MHz；
+# 亚瑟的 5G 用 5.8G 信道 149。射频一被识别就写入，不依赖启动时序。
 if ! python3 - "$wifi_generator" <<'PY'
 import sys
 
@@ -237,11 +237,15 @@ old = (
 new = (
     '\t\tlet channel = rband.default_channel ?? "auto";\n'
     '\n'
-    '\t\t// 雅典娜 RE-CS-02：QCN9074 用 5.2G 160MHz，内置 5G 用 5.8G 80MHz\n'
+    '\t\t// 京东云机型固定 5.8G 信道：雅典娜内置 5G 用 149，亚瑟 5G 用 149；\n'
+    '\t\t// 雅典娜的 QCN9074 额外用 5.2G 160MHz（信道 44）\n'
     "\t\tlet athena = board.model?.id == 'jdcloud,re-cs-02' && band_name == '5G';\n"
     '\t\tlet athena_5g160 = athena && band.max_width >= 160;\n'
+    "\t\tlet arthur = board.model?.id == 'jdcloud,re-ss-01' && band_name == '5G';\n"
     '\t\tif (athena)\n'
     '\t\t\tchannel = athena_5g160 ? 44 : 149;\n'
+    '\t\telse if (arthur)\n'
+    '\t\t\tchannel = 149;\n'
     '\n'
     '\t\tlet width = band.max_width;\n'
     '\t\tif (band_name == "2G")\n'
@@ -259,7 +263,7 @@ with open(path, "w", encoding="utf-8", newline="") as handle:
     handle.write(text.replace(old, new, 1))
 PY
 then
-  warn "未找到 Wi-Fi 默认信道生成逻辑，雅典娜将使用源码默认信道和频宽。"
+  warn "未找到 Wi-Fi 默认信道生成逻辑，京东云机型将使用源码默认信道和频宽。"
 fi
 
 # 中继 AP 模式与雅典娜指示灯控制

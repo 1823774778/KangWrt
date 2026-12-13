@@ -1,0 +1,21 @@
+#!/bin/sh
+# 亚瑟 RE-SS-01 的 5G 默认用 5.8G 信道 149。
+# 亚瑟的 5G 射频编号不固定，按 band 找，不写死 radio 名。
+[ -f /tmp/sysinfo/board_name ] || exit 0
+case "$(cat /tmp/sysinfo/board_name)" in
+	*re-ss-01*) ;;
+	*) exit 0 ;;
+esac
+
+# 无线配置还没生成时退出 1，让 uci-defaults 保留到下次启动重试
+uci -q get wireless.radio0 >/dev/null || exit 1
+
+found=0
+for radio in $(uci show wireless | sed -n "s/^wireless\.\(radio[0-9][0-9]*\)\.band='5g'$/\1/p"); do
+	uci set "wireless.$radio.channel='149'"
+	found=1
+done
+[ "$found" -eq 1 ] || exit 1
+
+uci commit wireless
+exit 0

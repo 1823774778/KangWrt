@@ -14,7 +14,7 @@
 - **eMMC 健康检测**：来自 `luci-app-emmc-health`，在「服务 → eMMC健康检测」查看品牌、容量、寿命估算和 Pre EOL 状态；已预装 `mmc-utils`。
 - **MediaTek 360T7**：独立工作流 `KangWrt-MediaTek`，构建 `sysupgrade.itb`，并同时产出 `bl31-uboot.fip` 和 `preloader.bin`。
 - **文件传输**：内置 `luci-app-filetransfer`，支持文件上传下载、浏览管理和 IPK 安装。
-- **Wi-Fi 漫游组网**：内置 `wifiroam` 和 `luci-app-wifiroam`，支持 802.11k/v/r 漫游、拓扑可视化、无线回程和访客网络。
+- **Wi-Fi 漫游组网**：内置 `wifiroam` 和 `luci-app-wifiroam`（源码来自 [1823774778/zwmesh](https://github.com/1823774778/zwmesh)），支持 802.11k/v/r 漫游、拓扑可视化、无线回程和访客网络。
 
 ## 支持机型
 
@@ -144,7 +144,7 @@ KangWrt
 - 主题来自 [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)（Apache-2.0）。
 - `luci-app-emmc-health` 来自 [adminchenyu/eMMC-Health](https://github.com/adminchenyu/eMMC-Health)（GPL-3.0-only）。
 - `luci-app-filetransfer` 来自 [DustReliant/luci-app-filetransfer](https://github.com/DustReliant/luci-app-filetransfer)（MIT）。
-- `wifiroam` / `luci-app-wifiroam` 来自 [1823774778/wifiroam-plugin](https://github.com/1823774778/wifiroam-plugin)（GPL-2.0-or-later）。
+- `wifiroam` / `luci-app-wifiroam` 来自 [1823774778/zwmesh](https://github.com/1823774778/zwmesh)（GPL-2.0-or-later）。
 - 雅典娜的 DD-WRT 版 ath11k 固件来自 [rothdren-lion/gwrt-immortalwrt](https://github.com/rothdren-lion/gwrt-immortalwrt)。
 - 机型配置参考了 [ZqinKing/wrt_release](https://github.com/ZqinKing/wrt_release) 和 [breeze303/openwrt-ci](https://github.com/breeze303/openwrt-ci)。
 

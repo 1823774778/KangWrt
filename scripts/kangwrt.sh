@@ -534,9 +534,9 @@ if grep -q 'DEVICE_jdcloud_re-cs-02=y' "$DEVICE_CONFIG_FILE" 2>/dev/null; then
   done
 fi
 
-# Wi-Fi 漫游组网插件（wifiroam + luci-app-wifiroam）
-if ! grep -q '^src-git wifiroam ' feeds.conf.default; then
-  echo 'src-git wifiroam https://github.com/1823774778/wifiroam-plugin.git;main' >> feeds.conf.default
+# Wi-Fi 漫游组网插件（zwmesh 仓库，包名仍是 wifiroam / luci-app-wifiroam）
+if ! grep -q '^src-git zwmesh ' feeds.conf.default; then
+  echo 'src-git zwmesh https://github.com/1823774778/zwmesh.git;main' >> feeds.conf.default
 fi
 
 ./scripts/feeds update -a
@@ -545,32 +545,13 @@ fi
 # feed 包必须真正安装到 package/feeds 下，否则 make defconfig 会静默丢弃
 # 对应的 CONFIG_PACKAGE_*，最终固件里就没有这些插件。
 for package_dir in \
-  package/feeds/wifiroam/luci-app-wifiroam \
-  package/feeds/wifiroam/wifiroam; do
+  package/feeds/zwmesh/luci-app-wifiroam \
+  package/feeds/zwmesh/wifiroam; do
   if [ ! -e "$package_dir" ]; then
     echo "Error: feed 包未安装：$package_dir" >&2
     exit 1
   fi
 done
-
-# wifiroam 是纯 ucode 脚本包，没有 src/Makefile；上游 Makefile 没有覆盖
-# Build/Compile，默认会进入空目录执行 make 而失败。补一个空覆盖。
-wifiroam_makefile="package/feeds/wifiroam/wifiroam/Makefile"
-if [ -f "$wifiroam_makefile" ] && ! grep -q '^define Build/Compile' "$wifiroam_makefile"; then
-  python3 - "$wifiroam_makefile" <<'PY'
-import sys
-
-path = sys.argv[1]
-anchor = "$(eval $(call BuildPackage,wifiroam))"
-insertion = "define Build/Compile\nendef\n\n" + anchor
-with open(path, encoding="utf-8") as handle:
-    text = handle.read()
-if anchor not in text:
-    sys.exit("wifiroam BuildPackage anchor not found")
-with open(path, "w", encoding="utf-8", newline="") as handle:
-    handle.write(text.replace(anchor, insertion, 1))
-PY
-fi
 
 # LuCI 软件包页面最终调用 package-manager-call。这里给 apk 的
 # install/update/upgrade 加上 --allow-untrusted，使上传的第三方 apk

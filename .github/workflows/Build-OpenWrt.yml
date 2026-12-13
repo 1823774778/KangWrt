@@ -217,8 +217,8 @@ jobs:
           cd "$OPENWRT_PATH"
           # 自定义 feed 必须在 update/install 之前写入，否则新 feed 的索引
           # 不会生成，后面的 feeds install 会静默跳过，导致插件没进固件。
-          grep -q '^src-git wifiroam ' feeds.conf.default || \
-            echo 'src-git wifiroam https://github.com/1823774778/wifiroam-plugin.git;main' >> feeds.conf.default
+          grep -q '^src-git zwmesh ' feeds.conf.default || \
+            echo 'src-git zwmesh https://github.com/1823774778/zwmesh.git;main' >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
@@ -251,9 +251,9 @@ jobs:
           if [ -n "$missing" ]; then
             for pkg in $missing; do
               echo "=== 诊断：$pkg 未进入 .config ==="
-              ls -l "package/feeds/wifiroam/$pkg" 2>/dev/null || true
+              ls -l "package/feeds/zwmesh/$pkg" 2>/dev/null || true
               find package/feeds -maxdepth 3 -name "$pkg" 2>/dev/null || true
-              sed -n '/^LUCI_DEPENDS/p;/^  DEPENDS:=/p' "package/feeds/wifiroam/$pkg/Makefile" 2>/dev/null || true
+              sed -n '/^LUCI_DEPENDS/p;/^  DEPENDS:=/p' "package/feeds/zwmesh/$pkg/Makefile" 2>/dev/null || true
               if grep -q "^config PACKAGE_${pkg}$" tmp/.config-package.in; then
                 awk -v start="config PACKAGE_${pkg}" '
                   $0 == start { print_flag = 1 }

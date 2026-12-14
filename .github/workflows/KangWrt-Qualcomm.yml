@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+    secrets: inherit
     with:
       # LiBwrt 25.12-nss：内核 6.12，带 NSS 无线卸载（含 WDS 与 mesh 卸载补丁）
       repo_url: https://github.com/LiBwrt/LibWrt.git

@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+    secrets: inherit
     with:
       # 与 Qualcomm 构建共用 LiBwrt 25.12-nss 源码
       repo_url: https://github.com/LiBwrt/LibWrt.git

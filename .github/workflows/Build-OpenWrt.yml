@@ -5,6 +5,10 @@ name: Build-OpenWrt
 
 on:
   workflow_call:
+    secrets:
+      # 私有 feed 仓库 zwmesh 的只读 token（Contents: Read）
+      ZW_MESH_TOKEN:
+        required: false
     inputs:
       repo_url:
         required: true
@@ -213,8 +217,21 @@ jobs:
           path: ${{ env.OPENWRT_PATH }}/staging_dir
 
       - name: Update Feeds(更新feeds)
+        env:
+          ZW_MESH_TOKEN: ${{ secrets.ZW_MESH_TOKEN }}
         run: |
           cd "$OPENWRT_PATH"
+          # zwmesh 是私有仓库，匿名 clone 会要求输入用户名。用只读 token 克隆，
+          # 并只对这个仓库生效，不影响其他公开 feed。
+          if [ -z "${ZW_MESH_TOKEN:-}" ]; then
+            echo "Error: 缺少 ZW_MESH_TOKEN，无法克隆私有 feed zwmesh" >&2
+            echo "请在 KangWrt 仓库的 Settings -> Secrets and variables -> Actions 中添加 ZW_MESH_TOKEN（对 zwmesh 只读）" >&2
+            exit 1
+          fi
+          echo "::add-mask::$ZW_MESH_TOKEN"
+          git config --global \
+            url."https://x-access-token:${ZW_MESH_TOKEN}@github.com/1823774778/zwmesh.git".insteadOf \
+            "https://github.com/1823774778/zwmesh.git"
           # 自定义 feed 必须在 update/install 之前写入，否则新 feed 的索引
           # 不会生成，后面的 feeds install 会静默跳过，导致插件没进固件。
           grep -q '^src-git zwmesh ' feeds.conf.default || \

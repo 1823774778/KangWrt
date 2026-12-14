@@ -257,7 +257,7 @@ jobs:
           cd "$OPENWRT_PATH"
           make defconfig
           missing=""
-          for pkg in luci-app-wifiroam luci-app-filetransfer openssh-sftp-server; do
+          for pkg in luci-app-wifiroam luci-app-lucky openssh-sftp-server; do
             grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config || missing="$missing $pkg"
           done
           # dropbear 必须带 SFTP 子系统，否则客户端的文件通道会握手超时
@@ -268,9 +268,9 @@ jobs:
           if [ -n "$missing" ]; then
             for pkg in $missing; do
               echo "=== 诊断：$pkg 未进入 .config ==="
-              ls -l "package/feeds/zwmesh/$pkg" 2>/dev/null || true
-              find package/feeds -maxdepth 3 -name "$pkg" 2>/dev/null || true
-              sed -n '/^LUCI_DEPENDS/p;/^  DEPENDS:=/p' "package/feeds/zwmesh/$pkg/Makefile" 2>/dev/null || true
+              pkg_dir="$(find package -maxdepth 4 -type d -name "$pkg" | head -n 1)"
+              echo "路径：${pkg_dir:-未找到}"
+              [ -n "$pkg_dir" ] && sed -n '/^LUCI_DEPENDS/p;/^  DEPENDS:=/p' "$pkg_dir/Makefile" 2>/dev/null || true
               if grep -q "^config PACKAGE_${pkg}$" tmp/.config-package.in; then
                 awk -v start="config PACKAGE_${pkg}" '
                   $0 == start { print_flag = 1 }

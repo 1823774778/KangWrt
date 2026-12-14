@@ -31,9 +31,9 @@ MAOFAN_BRANCH="${MAOFAN_BRANCH:-main}"
 # eMMC 健康检测
 EMMC_HEALTH_REPO="${EMMC_HEALTH_REPO:-https://github.com/adminchenyu/eMMC-Health.git}"
 EMMC_HEALTH_BRANCH="${EMMC_HEALTH_BRANCH:-main}"
-# 文件传输插件
-FILETRANSFER_REPO="${FILETRANSFER_REPO:-https://github.com/DustReliant/luci-app-filetransfer.git}"
-FILETRANSFER_BRANCH="${FILETRANSFER_BRANCH:-master}"
+# Lucky：端口转发 / DDNS / 反向代理
+LUCKY_REPO="${LUCKY_REPO:-https://github.com/sirpdboy/luci-app-lucky.git}"
+LUCKY_BRANCH="${LUCKY_BRANCH:-main}"
 # 雅典娜 RE-CS-02 使用的 DD-WRT 版 ath11k 固件
 GWRT_FIRMWARE_REPO="${GWRT_FIRMWARE_REPO:-https://github.com/rothdren-lion/gwrt-immortalwrt.git}"
 GWRT_FIRMWARE_BRANCH="${GWRT_FIRMWARE_BRANCH:-master}"
@@ -490,13 +490,16 @@ PY
   fi
 fi
 
-# 文件传输插件：仓库根目录就是 LuCI 包
-filetransfer_dir="package/luci-app-filetransfer"
-rm -rf "$filetransfer_dir"
-clone_repository "$FILETRANSFER_REPO" "$FILETRANSFER_BRANCH" "$filetransfer_dir"
-rm -rf "$filetransfer_dir/.git"
-[ -f "$filetransfer_dir/Makefile" ] || {
-  echo "Error: 未取得 luci-app-filetransfer" >&2
+# Lucky：端口转发 / DDNS / 反向代理（后台包 + LuCI 页面）
+sparse_copy "$LUCKY_REPO" "$LUCKY_BRANCH" package \
+  lucky \
+  luci-app-lucky
+[ -f package/lucky/Makefile ] || {
+  echo "Error: 未取得 lucky" >&2
+  exit 1
+}
+[ -f package/luci-app-lucky/Makefile ] || {
+  echo "Error: 未取得 luci-app-lucky" >&2
   exit 1
 }
 

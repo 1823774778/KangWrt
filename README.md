@@ -13,7 +13,7 @@
 - **maofan 主题**：默认界面主题，附带首页仪表盘。
 - **eMMC 健康检测**：来自 `luci-app-emmc-health`，在「服务 → eMMC健康检测」查看品牌、容量、寿命估算和 Pre EOL 状态；已预装 `mmc-utils`。
 - **MediaTek 360T7**：独立工作流 `KangWrt-MediaTek`，构建 `sysupgrade.itb`，并同时产出 `bl31-uboot.fip` 和 `preloader.bin`。
-- **文件传输**：内置 `luci-app-filetransfer`，支持文件上传下载、浏览管理和 IPK 安装。
+- **Lucky**：内置 `lucky` 和 `luci-app-lucky`，提供端口转发、DDNS、反向代理和内网穿透。
 - **Wi-Fi 漫游组网**：内置 `wifiroam` 和 `luci-app-wifiroam`（源码来自 [1823774778/zwmesh](https://github.com/1823774778/zwmesh)），支持 802.11k/v/r 漫游、拓扑可视化、无线回程和访客网络。
 
 ## 支持机型
@@ -143,7 +143,7 @@ KangWrt
 - `luci-app-router-tool` 和 `luci-app-athena-led` 来自 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt)（GPL-2.0-only）。
 - 主题来自 [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)（Apache-2.0）。
 - `luci-app-emmc-health` 来自 [adminchenyu/eMMC-Health](https://github.com/adminchenyu/eMMC-Health)（GPL-3.0-only）。
-- `luci-app-filetransfer` 来自 [DustReliant/luci-app-filetransfer](https://github.com/DustReliant/luci-app-filetransfer)（MIT）。
+- `lucky` / `luci-app-lucky` 来自 [sirpdboy/luci-app-lucky](https://github.com/sirpdboy/luci-app-lucky)，Lucky 本体来自 [gdy666/lucky](https://github.com/gdy666/lucky)（GPL-3.0-only）。
 - `wifiroam` / `luci-app-wifiroam` 来自 [1823774778/zwmesh](https://github.com/1823774778/zwmesh)（GPL-2.0-or-later）。
 - 雅典娜的 DD-WRT 版 ath11k 固件来自 [rothdren-lion/gwrt-immortalwrt](https://github.com/rothdren-lion/gwrt-immortalwrt)。
 - 机型配置参考了 [ZqinKing/wrt_release](https://github.com/ZqinKing/wrt_release) 和 [breeze303/openwrt-ci](https://github.com/breeze303/openwrt-ci)。

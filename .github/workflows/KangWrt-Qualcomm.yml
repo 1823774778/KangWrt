@@ -10,12 +10,24 @@ on:
         description: "编译成功后是否发布到 Releases（关闭后仅在 Artifact 中保留 7 天）"
         type: boolean
         default: true
+      target:
+        description: "构建目标"
+        type: choice
+        options:
+          - all
+          - ipq60xx
+          - ipq807x
+        default: all
   workflow_call:
     inputs:
       publish_release:
         description: "编译成功后是否发布到 Releases"
         type: boolean
         default: true
+      target:
+        description: "构建目标：all / ipq60xx / ipq807x"
+        type: string
+        default: all
     secrets:
       ZW_MESH_TOKEN:
         required: false
@@ -27,6 +39,7 @@ permissions:
 jobs:
   IPQ60XX:
     name: 高通 IPQ60xx（亚瑟 / 雅典娜 等）
+    if: ${{ inputs.target == 'all' || inputs.target == 'ipq60xx' }}
     uses: ./.github/workflows/Build-OpenWrt.yml
     permissions:
       contents: write
@@ -49,6 +62,7 @@ jobs:
 
   IPQ807X:
     name: 高通 IPQ807x
+    if: ${{ inputs.target == 'all' || inputs.target == 'ipq807x' }}
     uses: ./.github/workflows/Build-OpenWrt.yml
     permissions:
       contents: write

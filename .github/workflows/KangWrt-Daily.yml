@@ -13,8 +13,8 @@ permissions:
   actions: read
 
 jobs:
-  Qualcomm:
-    name: 高通 IPQ60xx / IPQ807x
+  Qualcomm-IPQ60XX:
+    name: 高通 IPQ60xx
     uses: ./.github/workflows/KangWrt-Qualcomm.yml
     permissions:
       contents: write
@@ -22,6 +22,18 @@ jobs:
     secrets: inherit
     with:
       publish_release: true
+      target: ipq60xx
+
+  Qualcomm-IPQ807X:
+    name: 高通 IPQ807x
+    uses: ./.github/workflows/KangWrt-Qualcomm.yml
+    permissions:
+      contents: write
+      actions: write
+    secrets: inherit
+    with:
+      publish_release: true
+      target: ipq807x
 
   MediaTek:
     name: 联发科 Filogic

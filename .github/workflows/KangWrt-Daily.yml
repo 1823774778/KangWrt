@@ -1,0 +1,34 @@
+# 每天北京时间 04:00 自动构建全部机型
+# 高通（亚瑟 / 雅典娜）和 MTK（360T7）分别走各自的构建工作流
+name: KangWrt-Daily
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC；UTC 20:00 = 北京时间次日 04:00
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  Qualcomm:
+    name: 高通 亚瑟 / 雅典娜
+    uses: ./.github/workflows/KangWrt-Qualcomm.yml
+    permissions:
+      contents: write
+      actions: write
+    secrets: inherit
+    with:
+      publish_release: true
+
+  MediaTek:
+    name: 联发科 360T7
+    uses: ./.github/workflows/KangWrt-MediaTek.yml
+    permissions:
+      contents: write
+      actions: write
+    secrets: inherit
+    with:
+      publish_release: true

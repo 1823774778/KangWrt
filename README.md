@@ -1,6 +1,6 @@
 # KangWrt
 
-面向京东云亚瑟、雅典娜和 360T7 的 OpenWrt 云编译固件。京东云机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；360T7 为 MTK Filogic 构建，同时产出 U-Boot FIP 和 preloader。三个机型都内置中继 AP 模式、maofan 主题、文件传输和 Wi-Fi 漫游组网等常用插件。
+面向京东云亚瑟、雅典娜和 360T7 的 OpenWrt 云编译固件。京东云机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；360T7 为 MTK Filogic 构建，同时产出 U-Boot FIP 和 preloader。三个机型都内置中继 AP 模式、maofan 主题、Lucky 和 Wi-Fi 漫游组网等常用插件。
 
 ## 特点
 
@@ -48,7 +48,8 @@
 
 1. 京东云机型：进入 **Actions**，选择左侧的 **KangWrt-Qualcomm**，点击 **Run workflow**。
 2. 360T7：选择左侧的 **KangWrt-MediaTek**，点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
-3. 编译大约需要 1 到 2 小时。完成后在 **Releases** 下载最新一次构建；未发布时在本次运行的 Artifact 中下载，保留 7 天。
+3. 自动构建：**KangWrt-Daily** 每天北京时间 04:00（UTC 20:00）自动触发上面两个工作流，分别构建高通（亚瑟 / 雅典娜）和 MTK（360T7）的全部机型并发布；也可以在 Actions 里手动点击 Run workflow 立即执行。
+4. 编译大约需要 1 到 2 小时。完成后在 **Releases** 下载最新一次构建；未发布时在本次运行的 Artifact 中下载，保留 7 天。
 
 每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）：
 

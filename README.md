@@ -1,6 +1,6 @@
 # KangWrt
 
-面向京东云亚瑟、雅典娜和 360T7 的 OpenWrt 云编译固件。京东云机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；360T7 为 MTK Filogic 构建，同时产出 U-Boot FIP 和 preloader。三个机型都内置中继 AP 模式、maofan 主题、Lucky 和 Wi-Fi 漫游组网等常用插件。
+面向高通 IPQ60xx / IPQ807x（含京东云亚瑟、雅典娜）和 MediaTek Filogic（含 360T7、京东云百里）多款机型的 OpenWrt 云编译固件。高通机型重点保证无线回程（WDS 与 802.11s mesh）所需的驱动支持；MediaTek Filogic 构建时同时为需要的机型产出 U-Boot FIP、preloader 和 GPT 等引导产物。各机型都内置中继 AP 模式、maofan 主题、Lucky 和 Wi-Fi 漫游组网等常用插件。
 
 ## 特点
 
@@ -20,11 +20,15 @@
 
 | 机型 | 设备名 | 说明 |
 | --- | --- | --- |
-| 京东云亚瑟 | `jdcloud_re-ss-01` | 无线全部由 SoC 内置，固件不含 PCI 无线驱动 |
-| 京东云雅典娜 | `jdcloud_re-cs-02` | 带 QCN9074 固件和指示灯控制 |
-| 360T7 | `qihoo_360t7` | MT7981B，MTK Filogic，构建同时产出 U-Boot FIP 和 preloader |
+| 平台 | 机型数 | 配置 | 说明 |
+| --- | --- | --- | --- |
+| 高通 IPQ60xx | 18 | `configs/Qualcomm-IPQ60XX.config` | 含京东云亚瑟 `jdcloud_re-ss-01`、雅典娜 `jdcloud_re-cs-02`，另有 `jdcloud_re-cs-07`、红米 AX5 京东云版、小米 AX1800、GL.iNet AX1800 等 |
+| 高通 IPQ807x | 16 | `configs/Qualcomm-IPQ807X.config` | 红米 AX6、小米 AX3600/AX9000、Linksys MX4200/5300/8500、QNAP 301w 等 |
+| MediaTek Filogic | 50 | `configs/MediaTek-Filogic.config` | 含 360T7 `qihoo_360t7`、`qihoo_360t7-ubi`、京东云百里 `jdcloud_re-cp-03`、小米/红米、TP-Link、GL.iNet、Cudy 等 |
 
-京东云两个机型在同一次编译中一起生成；360T7 由 `KangWrt-MediaTek` 工作流单独构建。
+京东云亚瑟、雅典娜和 IPQ60xx 其它机型在同一次编译中一起生成；IPQ807x 由 `KangWrt-Qualcomm` 的第二个任务单独构建；MediaTek Filogic 由 `KangWrt-MediaTek` 一次构建全部 50 款机型。
+
+注：VIKINGYFY/OpenWRT-CI 里有 28 款设备在当前 LiBwrt 25.12-nss 源码中没有定义，暂时无法加入构建：IPQ60xx 2 款（arista_c-200、dptech_ap3000-2c）、IPQ807x 3 款（arista c-230/260/360）、IPQ53xx 整个子平台 5 款（含京东云 RE-CS-06/RE-CS-08）、IPQ95xx 7 款、Filogic 11 款。
 
 ## 默认设置
 
@@ -42,38 +46,35 @@
 | TCP 拥塞控制 | BBR |
 | 防火墙的流量卸载开关 | 关闭，加速由 NSS 负责 |
 
-表中的「硬件加速（NSS）」和「防火墙的流量卸载开关」仅针对京东云机型，360T7 不适用。
+表中的「硬件加速（NSS）」和「防火墙的流量卸载开关」仅针对高通机型（IPQ60xx / IPQ807x），MediaTek 机型不适用。
 
 ## 编译
 
-1. 京东云机型：进入 **Actions**，选择左侧的 **KangWrt-Qualcomm**，点击 **Run workflow**。
-2. 360T7：选择左侧的 **KangWrt-MediaTek**，点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
-3. 自动构建：**KangWrt-Daily** 每天北京时间 04:00（UTC 20:00）自动触发上面两个工作流，分别构建高通（亚瑟 / 雅典娜）和 MTK（360T7）的全部机型并发布；也可以在 Actions 里手动点击 Run workflow 立即执行。
-4. 编译大约需要 1 到 2 小时。完成后在 **Releases** 下载最新一次构建；未发布时在本次运行的 Artifact 中下载，保留 7 天。
+1. 高通机型：进入 **Actions**，选择左侧的 **KangWrt-Qualcomm**，点击 **Run workflow**。它会并行构建 IPQ60xx 和 IPQ807x 两个平台。
+2. MTK 机型：选择左侧的 **KangWrt-MediaTek**，点击 **Run workflow**。是否发布到 Releases 可以在运行前选择。
+3. 自动构建：**KangWrt-Daily** 每天北京时间 04:00（UTC 20:00）自动触发上面两个工作流，构建全部高通和 MTK 机型并发布；也可以在 Actions 里手动点击 Run workflow 立即执行。
+4. 编译时间随机型数量增加，完成后在 **Releases** 下载最新一次构建；未发布时在本次运行的 Artifact 中下载，保留 7 天。
 
 每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）：
 
-- 京东云：名称形如 `KangWrt-Qualcomm_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-2026-12-11_13-27-52`
-- 360T7：名称形如 `KangWrt-MediaTek_2026-12-11_13:27:52`，标签形如 `KangWrt-MediaTek-2026-12-11_13-27-52`
+- 高通 IPQ60xx：名称形如 `KangWrt-Qualcomm_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-2026-12-11_13-27-52`
+- 高通 IPQ807x：名称形如 `KangWrt-Qualcomm-IPQ807X_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-IPQ807X-2026-12-11_13-27-52`
+- MediaTek Filogic：名称形如 `KangWrt-MediaTek_2026-12-11_13:27:52`，标签形如 `KangWrt-MediaTek-2026-12-11_13-27-52`
 
 git 标签不允许 `:`，所以标签里的时间用 `-` 连接；发布名称和资产文件名使用 `2026-12-11_13:27:52` 格式。
 
 后续新增平台沿用同样的命名规则，例如 x86 使用 `KangWrt-x86`。
 
-京东云发布资产（4 个）：
+每次发布包含该平台全部机型的镜像，文件名里的机型部分区分设备，例如：
 
 - `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-factory-2026-12-11_13:27:52.bin`
 - `kangwrt-qualcommax-ipq60xx-jdcloud_re-ss-01-squashfs-sysupgrade-2026-12-11_13:27:52.bin`
-- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-factory-2026-12-11_13:27:52.bin`
-- `kangwrt-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade-2026-12-11_13:27:52.bin`
-
-360T7 发布资产（3 个）：
-
+- `kangwrt-qualcommax-ipq807x-xiaomi_ax3600-squashfs-sysupgrade-2026-12-11_13:27:52.bin`
 - `kangwrt-mediatek-filogic-qihoo_360t7-squashfs-sysupgrade-2026-12-11_13:27:52.itb`
 - `kangwrt-mediatek-filogic-qihoo_360t7-bl31-uboot-2026-12-11_13:27:52.fip`
 - `kangwrt-mediatek-filogic-qihoo_360t7-preloader-2026-12-11_13:27:52.bin`
 
-超过 7 天的旧 Release 由 **Cleanup Releases** 工作流每周自动删除，最新一次构建始终保留。
+**Cleanup Releases** 工作流每天北京时间 16:00（UTC 08:00）自动运行，每个平台（按发布标签前缀区分）默认只保留当前最新的一次构建，其余旧发布和对应 tag 一并删除。
 
 固件文件名中含 `jdcloud_re-ss-01` 的是亚瑟，含 `jdcloud_re-cs-02` 的是雅典娜。
 
@@ -99,7 +100,7 @@ git 标签不允许 `:`，所以标签里的时间用 `-` 连接；发布名称�
 | --- | --- |
 | 预装的插件 | `configs/General.config`，把对应的 `=n` 改成 `=y` |
 | 关闭 BBR | `configs/General.config`，把 `CONFIG_PACKAGE_kmod-tcp-bbr` 改成 `=n`，关闭后默认算法是 cubic |
-| 机型和无线相关的编译选项 | `configs/JDCloud.config` |
+| 机型和无线相关的编译选项 | `configs/Qualcomm-IPQ60XX.config`、`configs/Qualcomm-IPQ807X.config`、`configs/MediaTek-Filogic.config` |
 | 管理地址、主机名、Wi-Fi 名称和密码 | `scripts/kangwrt.sh` 开头的默认值 |
 | 并入固件的配置文件 | `files/` 目录，目录结构对应路由器的根目录 |
 | 固件源码和分支 | `.github/workflows/KangWrt-Qualcomm.yml` |
@@ -111,14 +112,16 @@ git 标签不允许 `:`，所以标签里的时间用 `-` 连接；发布名称�
 ```
 KangWrt
 ├── .github/workflows/
-│   ├── KangWrt-Qualcomm.yml # 京东云（Qualcomm）构建入口，手动触发
-│   ├── KangWrt-MediaTek.yml # 360T7（MediaTek）构建入口，手动触发
+│   ├── KangWrt-Qualcomm.yml # 高通构建入口（IPQ60xx + IPQ807x）
+│   ├── KangWrt-MediaTek.yml # 联发科构建入口（Filogic 全系）
+│   ├── KangWrt-Daily.yml    # 每天 04:00 自动触发上面两个入口
 │   ├── Build-OpenWrt.yml    # 公用编译流程：拉取源码、定制、编译、发布
-│   └── Cleanup-Releases.yml # 每周清理超过 7 天的旧发布
+│   └── Cleanup-Releases.yml # 每天 16:00 清理旧发布，每个平台保留最新
 ├── configs/
-│   ├── General.config       # 通用配置
-│   ├── JDCloud.config       # 京东云机型配置
-│   └── 360T7.config         # 360T7 机型配置
+│   ├── General.config             # 通用配置
+│   ├── Qualcomm-IPQ60XX.config    # 高通 IPQ60xx 机型
+│   ├── Qualcomm-IPQ807X.config    # 高通 IPQ807x 机型
+│   └── MediaTek-Filogic.config    # MediaTek Filogic 机型
 ├── files/
 │   ├── etc/rc.d/S26qca-nss-ecm          # 开机启动 NSS ECM
 │   └── etc/uci-defaults/99-kangwrt-theme # 首次启动时启用 maofan 主题

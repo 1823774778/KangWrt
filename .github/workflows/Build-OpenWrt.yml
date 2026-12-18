@@ -408,10 +408,13 @@ jobs:
           mkdir -p release
           count=0
           for f in artifacts/firmware/*-factory.bin \
+                   artifacts/firmware/*-factory.ubi \
+                   artifacts/firmware/*-factory.ubin \
                    artifacts/firmware/*-sysupgrade.bin \
                    artifacts/firmware/*-sysupgrade.itb \
                    artifacts/firmware/*-bl31-uboot.fip \
-                   artifacts/firmware/*-preloader.bin; do
+                   artifacts/firmware/*-preloader.bin \
+                   artifacts/firmware/*-gpt.bin; do
             [ -f "$f" ] || continue
             base="$(basename "$f")"
             case "$base" in

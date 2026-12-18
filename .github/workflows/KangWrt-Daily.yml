@@ -1,5 +1,5 @@
 # 每天北京时间 04:00 自动构建全部机型
-# 高通（亚瑟 / 雅典娜）和 MTK（360T7）分别走各自的构建工作流
+# 高通（IPQ60xx / IPQ807x）和 MTK（Filogic 全系）分别走各自的构建工作流
 name: KangWrt-Daily
 
 on:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   Qualcomm:
-    name: 高通 亚瑟 / 雅典娜
+    name: 高通 IPQ60xx / IPQ807x
     uses: ./.github/workflows/KangWrt-Qualcomm.yml
     permissions:
       contents: write
@@ -24,7 +24,7 @@ jobs:
       publish_release: true
 
   MediaTek:
-    name: 联发科 360T7
+    name: 联发科 Filogic
     uses: ./.github/workflows/KangWrt-MediaTek.yml
     permissions:
       contents: write

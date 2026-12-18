@@ -1,5 +1,6 @@
 # KangWrt Qualcomm 固件构建入口
-# 机型：京东云亚瑟 RE-SS-01、京东云雅典娜 RE-CS-02
+# 机型：高通 IPQ60xx（京东云亚瑟 RE-SS-01、雅典娜 RE-CS-02 等 18 款）
+#       高通 IPQ807x（16 款）
 name: KangWrt-Qualcomm
 
 on:
@@ -24,8 +25,8 @@ permissions:
   actions: read
 
 jobs:
-  Build:
-    name: Qualcomm 亚瑟 / 雅典娜
+  IPQ60XX:
+    name: 高通 IPQ60xx（亚瑟 / 雅典娜 等）
     uses: ./.github/workflows/Build-OpenWrt.yml
     permissions:
       contents: write
@@ -35,13 +36,34 @@ jobs:
       # LiBwrt 25.12-nss：内核 6.12，带 NSS 无线卸载（含 WDS 与 mesh 卸载补丁）
       repo_url: https://github.com/LiBwrt/LibWrt.git
       repo_branch: 25.12-nss
-      config_file: configs/JDCloud.config
+      config_file: configs/Qualcomm-IPQ60XX.config
       # Release 标签前缀，实际标签为 KangWrt-Qualcomm-<年月日时分秒>
       firmware_tag: KangWrt-Qualcomm
       kernel_file: kernel-6.12
       artifact_prefix: KangWrt-Qualcomm
       release_summary: >-
-        基于 LiBwrt 25.12-nss 的 KangWrt 固件：开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），
-        内置中继 AP 模式（luci-app-router-tool）、maofan 主题、Lucky、
-        Wi-Fi 漫游组网和 eMMC 健康检测。
+        基于 LiBwrt 25.12-nss 的 KangWrt 高通 IPQ60xx 固件：含京东云亚瑟 RE-SS-01、雅典娜 RE-CS-02
+        等 18 款机型；开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），内置中继 AP 模式
+        （luci-app-router-tool）、maofan 主题、Lucky、Wi-Fi 漫游组网和 eMMC 健康检测。
+      publish_release: ${{ inputs.publish_release }}
+
+  IPQ807X:
+    name: 高通 IPQ807x
+    uses: ./.github/workflows/Build-OpenWrt.yml
+    permissions:
+      contents: write
+      actions: write
+    secrets: inherit
+    with:
+      repo_url: https://github.com/LiBwrt/LibWrt.git
+      repo_branch: 25.12-nss
+      config_file: configs/Qualcomm-IPQ807X.config
+      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-IPQ807X-<年月日时分秒>
+      firmware_tag: KangWrt-Qualcomm-IPQ807X
+      kernel_file: kernel-6.12
+      artifact_prefix: KangWrt-Qualcomm-IPQ807X
+      release_summary: >-
+        基于 LiBwrt 25.12-nss 的 KangWrt 高通 IPQ807x 固件：16 款 IPQ807x 机型；
+        开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），内置中继 AP 模式、
+        maofan 主题、Lucky、Wi-Fi 漫游组网和 eMMC 健康检测。
       publish_release: ${{ inputs.publish_release }}

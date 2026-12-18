@@ -57,8 +57,8 @@
 
 每次构建都会创建一个新的 Release，名称和标签带构建时间（精确到秒）：
 
-- 高通 IPQ60xx：名称形如 `KangWrt-Qualcomm_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-2026-12-11_13-27-52`
-- 高通 IPQ807x：名称形如 `KangWrt-Qualcomm-IPQ807X_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-IPQ807X-2026-12-11_13-27-52`
+- 高通 IPQ60xx：名称形如 `KangWrt-Qualcomm-IPQ60xx_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-IPQ60xx-2026-12-11_13-27-52`
+- 高通 IPQ807x：名称形如 `KangWrt-Qualcomm-IPQ807x_2026-12-11_13:27:52`，标签形如 `KangWrt-Qualcomm-IPQ807x-2026-12-11_13-27-52`
 - MediaTek Filogic：名称形如 `KangWrt-MediaTek_2026-12-11_13:27:52`，标签形如 `KangWrt-MediaTek-2026-12-11_13-27-52`
 
 git 标签不允许 `:`，所以标签里的时间用 `-` 连接；发布名称和资产文件名使用 `2026-12-11_13:27:52` 格式。

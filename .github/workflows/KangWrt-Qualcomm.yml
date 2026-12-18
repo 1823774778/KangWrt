@@ -50,10 +50,10 @@ jobs:
       repo_url: https://github.com/LiBwrt/LibWrt.git
       repo_branch: 25.12-nss
       config_file: configs/Qualcomm-IPQ60XX.config
-      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-<年月日时分秒>
-      firmware_tag: KangWrt-Qualcomm
+      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-IPQ60xx-<年月日时分秒>
+      firmware_tag: KangWrt-Qualcomm-IPQ60xx
       kernel_file: kernel-6.12
-      artifact_prefix: KangWrt-Qualcomm
+      artifact_prefix: KangWrt-Qualcomm-IPQ60xx
       release_summary: >-
         基于 LiBwrt 25.12-nss 的 KangWrt 高通 IPQ60xx 固件：含京东云亚瑟 RE-SS-01、雅典娜 RE-CS-02
         等 18 款机型；开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），内置中继 AP 模式
@@ -72,10 +72,10 @@ jobs:
       repo_url: https://github.com/LiBwrt/LibWrt.git
       repo_branch: 25.12-nss
       config_file: configs/Qualcomm-IPQ807X.config
-      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-IPQ807X-<年月日时分秒>
-      firmware_tag: KangWrt-Qualcomm-IPQ807X
+      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-IPQ807x-<年月日时分秒>
+      firmware_tag: KangWrt-Qualcomm-IPQ807x
       kernel_file: kernel-6.12
-      artifact_prefix: KangWrt-Qualcomm-IPQ807X
+      artifact_prefix: KangWrt-Qualcomm-IPQ807x
       release_summary: >-
         基于 LiBwrt 25.12-nss 的 KangWrt 高通 IPQ807x 固件：16 款 IPQ807x 机型；
         开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），内置中继 AP 模式、

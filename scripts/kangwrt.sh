@@ -542,7 +542,25 @@ if ! grep -q '^src-git zwmesh ' feeds.conf.default; then
   echo 'src-git zwmesh https://github.com/1823774778/zwmesh.git;main' >> feeds.conf.default
 fi
 
-./scripts/feeds update -a
+# feeds update 偶尔会遇到 GitHub SSL 超时，失败时清掉未完成的目录再重试
+feeds_retry() {
+  local attempt d
+  for attempt in 1 2 3; do
+    if "$@"; then
+      return 0
+    fi
+    if [ "$attempt" -eq 3 ]; then
+      echo "Error: $* 连续 3 次失败" >&2
+      return 1
+    fi
+    echo "::warning::$* 第 $attempt 次失败，清理未完成的 feed 后重试。" >&2
+    for d in feeds/*/; do
+      [ -d "$d/.git" ] || rm -rf "$d"
+    done
+    sleep $((attempt * 15))
+  done
+}
+feeds_retry ./scripts/feeds update -a
 ./scripts/feeds install -a
 
 # feed 包必须真正安装到 package/feeds 下，否则 make defconfig 会静默丢弃

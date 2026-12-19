@@ -236,7 +236,26 @@ jobs:
           # 不会生成，后面的 feeds install 会静默跳过，导致插件没进固件。
           grep -q '^src-git zwmesh ' feeds.conf.default || \
             echo 'src-git zwmesh https://github.com/1823774778/zwmesh.git;main' >> feeds.conf.default
-          ./scripts/feeds update -a
+          # 克隆 immortalwrt/packages 等大仓库时偶尔会遇到 GitHub SSL 超时，
+          # 失败时清掉未完成的目录再重试，避免后面的索引直接报错。
+          feed_retry() {
+            local attempt d
+            for attempt in 1 2 3; do
+              if "$@"; then
+                return 0
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Error: $* 连续 3 次失败" >&2
+                return 1
+              fi
+              echo "::warning::$* 第 $attempt 次失败，清理未完成的 feed 后重试。"
+              for d in feeds/*/; do
+                [ -d "$d/.git" ] || rm -rf "$d"
+              done
+              sleep $((attempt * 15))
+            done
+          }
+          feed_retry ./scripts/feeds update -a
           ./scripts/feeds install -a
 
       - name: Load Custom Configuration(套用 KangWrt 定制)

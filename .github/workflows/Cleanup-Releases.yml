@@ -1,14 +1,20 @@
-# 自动清理旧发布：每天北京时间 16:00 清理，每个平台默认只保留当前最新的一次构建
+# 自动清理旧发布：KangWrt-Daily 自动构建成功后等待 2 小时再清理，每个平台默认只保留当前最新的一次构建
 name: Cleanup Releases
 
 on:
-  schedule:
-    # GitHub Actions 使用 UTC；UTC 08:00 = 北京时间 16:00
-    - cron: '0 8 * * *'
+  workflow_run:
+    workflows:
+      - KangWrt-Daily
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: cleanup-releases
+  cancel-in-progress: true
 
 defaults:
   run:
@@ -17,8 +23,15 @@ defaults:
 jobs:
   Cleanup:
     name: 清理旧发布（每个平台保留最新）
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Wait 2 Hours(等待构建完成两小时)
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          echo "KangWrt-Daily 已成功完成，等待 2 小时后清理旧发布..."
+          sleep 7200
+
       - name: Delete Old Releases(删除旧发布)
         env:
           GH_TOKEN: ${{ github.token }}

@@ -74,7 +74,7 @@ git 标签不允许 `:`，所以标签里的时间用 `-` 连接；发布名称�
 - `kangwrt-mediatek-filogic-qihoo_360t7-bl31-uboot-2026-12-11_13:27:52.fip`
 - `kangwrt-mediatek-filogic-qihoo_360t7-preloader-2026-12-11_13:27:52.bin`
 
-**Cleanup Releases** 工作流每天北京时间 16:00（UTC 08:00）自动运行，每个平台（按发布标签前缀区分）默认只保留当前最新的一次构建，其余旧发布和对应 tag 一并删除。
+**Cleanup Releases** 工作流在 **KangWrt-Daily** 自动构建成功后等待 2 小时自动运行，按发布标签末尾的构建时间判断新旧，每个平台（按发布标签前缀区分）默认只保留当前最新的一次构建，其余旧发布和对应 tag 一并删除；也可以在 Actions 里手动点击 Run workflow 立即清理。
 
 固件文件名中含 `jdcloud_re-ss-01` 的是亚瑟，含 `jdcloud_re-cs-02` 的是雅典娜。
 
@@ -116,7 +116,7 @@ KangWrt
 │   ├── KangWrt-MediaTek.yml # 联发科构建入口（Filogic 全系）
 │   ├── KangWrt-Daily.yml    # 每天 04:00 自动触发上面两个入口
 │   ├── Build-OpenWrt.yml    # 公用编译流程：拉取源码、定制、编译、发布
-│   └── Cleanup-Releases.yml # 每天 16:00 清理旧发布，每个平台保留最新
+│   └── Cleanup-Releases.yml # 构建成功后等待 2 小时清理旧发布，每个平台保留最新
 ├── configs/
 │   ├── General.config             # 通用配置
 │   ├── Qualcomm-IPQ60XX.config    # 高通 IPQ60xx 机型

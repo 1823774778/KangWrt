@@ -365,6 +365,51 @@ then
   warn "未找到可兼容的 router-tool overview 补丁，跳过模板补丁适配。"
 fi
 
+# router-tool 的无线页面补丁按旧版 LuCI 的 ui.itemlist 写法匹配源码，
+# 当前 immortalwrt/luci 25.12 的 wireless.js 已改为 L.itemlist。
+# 按实际源码转换补丁旧内容一侧的写法，新增代码保持上游原样。
+router_tool_patches_dir="package/emortal/luci-app-router-tool/patches"
+luci_wireless_js="feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js"
+if ! python3 - "$router_tool_patches_dir" "$luci_wireless_js" <<'PY'
+import glob
+import os
+import sys
+
+patches_dir, wireless_path = sys.argv[1:3]
+with open(wireless_path, encoding="utf-8") as handle:
+    wireless = handle.read()
+
+if "L.itemlist(" in wireless:
+    old_style, new_style = "ui.itemlist(", "L.itemlist("
+elif "ui.itemlist(" in wireless:
+    old_style, new_style = "L.itemlist(", "ui.itemlist("
+else:
+    sys.exit(0)
+
+changed = False
+for path in sorted(glob.glob(os.path.join(patches_dir, "*.patch"))):
+    with open(path, encoding="utf-8") as handle:
+        lines = handle.readlines()
+    updated = []
+    file_changed = False
+    for line in lines:
+        # 只调整补丁旧内容（上下文或删除行），新增行保持上游原样
+        if (line.startswith(" ") or line.startswith("-")) and old_style in line:
+            line = line.replace(old_style, new_style)
+            file_changed = True
+        updated.append(line)
+    if file_changed:
+        with open(path, "w", encoding="utf-8", newline="") as handle:
+            handle.writelines(updated)
+        changed = True
+
+if not changed:
+    sys.exit(0)
+PY
+then
+  warn "未找到可兼容的 router-tool 无线补丁，跳过 itemlist 适配。"
+fi
+
 # router-tool 出厂会给高通平台打开防火墙的流量卸载开关。
 # LiBwrt 的加速由 NSS ECM 负责，这里去掉这项预设，保持 LiBwrt 原有的加速方式。
 router_tool_presets="package/emortal/luci-app-router-tool/root/usr/share/router-tool/auto.json"

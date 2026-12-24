@@ -279,6 +279,92 @@ sparse_copy "$ROUTER_TOOL_REPO" "$ROUTER_TOOL_BRANCH" package/emortal \
   exit 1
 }
 
+# router-tool 的 overview 补丁假设 LuCI 模板里还有 statusUI = ui;，
+# 但 immortalwrt/luci 25.12 已移除该行。根据实际模板调整补丁上下文，
+# 避免上游模板或 router-tool 更新后编译失败。
+router_tool_overview_patch="package/emortal/luci-app-router-tool/patches/003-align-overview-port-traffic-counters.patch"
+luci_overview_template="feeds/luci/modules/luci-mod-status/ucode/template/admin_status/index.ut"
+if ! python3 - "$router_tool_overview_patch" "$luci_overview_template" <<'PY'
+import re
+import sys
+
+patch_path, template_path = sys.argv[1:3]
+with open(template_path, encoding="utf-8") as handle:
+    template = handle.read()
+
+legacy_view = (
+    "<script>\n"
+    "\tL.require('ui').then(function(ui) {\n"
+    "\t\tstatusUI = ui;\n"
+    "\t\tui.instantiateView('status/index');"
+)
+new_view = (
+    "<script>\n"
+    "\tL.require('ui').then(function(ui) {\n"
+    "\t\tui.instantiateView('status/index');"
+)
+
+if legacy_view in template:
+    sys.exit(0)
+
+if new_view not in template:
+    sys.exit("overview template anchor not found")
+
+with open(patch_path, encoding="utf-8") as handle:
+    patch = handle.read()
+
+if "statusUI = ui;" not in patch:
+    sys.exit(0)
+
+lines = patch.splitlines(keepends=True)
+out = []
+changed = False
+i = 0
+while i < len(lines):
+    line = lines[i]
+    if line.startswith("@@ -") and i + 1 < len(lines):
+        j = i + 1
+        hunk = []
+        while j < len(lines) and not (
+            lines[j].startswith("@@ ")
+            or lines[j].startswith("--- ")
+            or lines[j].startswith("+++ ")
+            or lines[j].startswith("diff --git ")
+        ):
+            hunk.append(lines[j])
+            j += 1
+        if (
+            any(l.startswith(" ") and l.strip() == "statusUI = ui;" for l in hunk)
+            and any("instantiateView('status/index')" in l for l in hunk)
+        ):
+            new_hunk = [
+                l for l in hunk
+                if not (l.startswith(" ") and l.strip() == "statusUI = ui;")
+            ]
+            match = re.match(r"^@@ -(\d+),(\d+) \+(\d+),(\d+) @@(.*)$", line.splitlines()[0])
+            if not match:
+                sys.exit("unexpected hunk header")
+            _, old_count, _, new_count, tail = match.groups()
+            template_line = template[: template.index(new_view)].count("\n") + 1
+            header = f"@@ -{template_line},{int(old_count) - 1} +{template_line},{int(new_count) - 1} @@{tail}\n"
+            out.append(header)
+            out.extend(new_hunk)
+            changed = True
+            i = j
+            continue
+    out.append(line)
+    i += 1
+
+if not changed:
+    sys.exit("matching overview hunk not found")
+
+with open(patch_path, "w", encoding="utf-8", newline="") as handle:
+    handle.writelines(out)
+PY
+then
+  warn "未找到可兼容的 router-tool overview 补丁，跳过模板补丁适配。"
+fi
+
 # router-tool 出厂会给高通平台打开防火墙的流量卸载开关。
 # LiBwrt 的加速由 NSS ECM 负责，这里去掉这项预设，保持 LiBwrt 原有的加速方式。
 router_tool_presets="package/emortal/luci-app-router-tool/root/usr/share/router-tool/auto.json"

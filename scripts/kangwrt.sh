@@ -279,12 +279,20 @@ sparse_copy "$ROUTER_TOOL_REPO" "$ROUTER_TOOL_BRANCH" package/emortal \
   exit 1
 }
 
-# router-tool 的 overview 补丁假设 LuCI 模板里还有 statusUI = ui;，
-# 但 immortalwrt/luci 25.12 已移除该行。根据实际模板调整补丁上下文，
-# 避免上游模板或 router-tool 更新后编译失败。
-router_tool_overview_patch="package/emortal/luci-app-router-tool/patches/003-align-overview-port-traffic-counters.patch"
 luci_overview_template="feeds/luci/modules/luci-mod-status/ucode/template/admin_status/index.ut"
-if ! python3 - "$router_tool_overview_patch" "$luci_overview_template" <<'PY'
+luci_wireless_js="feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js"
+luci_interfaces_js="feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js"
+luci_status_index_js="feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js"
+luci_ports_js="feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js"
+
+# 上游 router-tool 的补丁按 LuCI master 编写，而 LiBwrt 使用 immortalwrt/luci 25.12，
+# 部分上下文和写法不同。这里根据当前 LuCI 源码自动调整补丁旧内容一侧，
+# 新增代码保持上游原样。
+adapt_router_tool_patches() {
+  local patches_dir="$1"
+  local router_tool_overview_patch="$patches_dir/003-align-overview-port-traffic-counters.patch"
+  if [ -f "$router_tool_overview_patch" ]; then
+    if ! python3 - "$router_tool_overview_patch" "$luci_overview_template" <<'PY'
 import re
 import sys
 
@@ -361,16 +369,15 @@ if not changed:
 with open(patch_path, "w", encoding="utf-8", newline="") as handle:
     handle.writelines(out)
 PY
-then
-  warn "未找到可兼容的 router-tool overview 补丁，跳过模板补丁适配。"
-fi
+    then
+      warn "未找到可兼容的 router-tool overview 补丁，跳过模板补丁适配。"
+    fi
+  fi
 
-# router-tool 的无线页面补丁按旧版 LuCI 写法匹配源码，而当前
-# immortalwrt/luci 25.12 的 wireless.js 已改为 L.itemlist，并且删除了
-# 旧版里的 btns.length 保护行。按实际源码转换补丁旧内容一侧，新增代码保持上游原样。
-router_tool_patches_dir="package/emortal/luci-app-router-tool/patches"
-luci_wireless_js="feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js"
-if ! python3 - "$router_tool_patches_dir" "$luci_wireless_js" <<'PY'
+  # router-tool 的无线页面补丁按旧版 LuCI 写法匹配源码，而当前
+  # immortalwrt/luci 25.12 的 wireless.js 已改为 L.itemlist，并且删除了
+  # 旧版里的 btns.length 保护行。按实际源码转换补丁旧内容一侧，新增代码保持上游原样。
+  if ! python3 - "$patches_dir" "$luci_wireless_js" <<'PY'
 import glob
 import os
 import re
@@ -445,8 +452,86 @@ for path in sorted(glob.glob(os.path.join(patches_dir, "*.patch"))):
 if not changed:
     sys.exit(0)
 PY
-then
-  warn "未找到可兼容的 router-tool 无线补丁，跳过无线补丁适配。"
+  then
+    warn "未找到可兼容的 router-tool 无线补丁，跳过无线补丁适配。"
+  fi
+}
+
+# 模拟 luci.mk 的 Build/Prepare：复制包内文件与当前 LuCI 页面，再按顺序应用补丁。
+# 用于确认上游 router-tool 是否与当前 LiBwrt 的 LuCI 兼容。
+router_tool_patches_apply() {
+  local pkg_dir
+  local tmp_dir
+  local d
+  local p
+  local rc=0
+
+  pkg_dir="$(cd "$1" && pwd)"
+  tmp_dir="$(mktemp -d)"
+  for d in luasrc ucode htdocs root src; do
+    if [ -d "$pkg_dir/$d" ]; then
+      mkdir -p "$tmp_dir/$d"
+      cp -R "$pkg_dir/$d/." "$tmp_dir/$d/"
+    fi
+  done
+  mkdir -p "$tmp_dir/htdocs/luci-static/resources/view/network" \
+    "$tmp_dir/htdocs/luci-static/resources/view/status" \
+    "$tmp_dir/root/usr/share/ucode/luci/template/admin_status"
+  cp -f "$luci_interfaces_js" "$tmp_dir/htdocs/luci-static/resources/view/network/interfaces-router-tool.js"
+  cp -f "$luci_wireless_js" "$tmp_dir/htdocs/luci-static/resources/view/network/wireless-router-tool.js"
+  cp -f "$luci_status_index_js" "$tmp_dir/htdocs/luci-static/resources/view/status/index-router-tool.js"
+  cp -f "$luci_ports_js" "$tmp_dir/htdocs/luci-static/resources/view/status/ports-router-tool.js"
+  cp -f "$luci_overview_template" "$tmp_dir/root/usr/share/ucode/luci/template/admin_status/overview-router-tool.ut"
+
+  for p in "$pkg_dir"/patches/*.patch; do
+    [ -f "$p" ] || continue
+    if ! (cd "$tmp_dir" && patch -p1 --batch --forward -s < "$p"); then
+      rc=1
+      break
+    fi
+  done
+  rm -rf "$tmp_dir"
+  return "$rc"
+}
+
+if ! adapt_router_tool_patches "package/emortal/luci-app-router-tool/patches"; then
+  warn "router-tool 补丁自动适配失败，将尝试自动回退。"
+fi
+
+if router_tool_patches_apply "package/emortal/luci-app-router-tool"; then
+  echo "router-tool 补丁校验通过，使用上游最新版本。"
+else
+  echo "::warning::上游 router-tool 补丁与当前 LuCI 不兼容，自动回退到最近可用提交。"
+  router_tool_history_dir="$PWD/.kangwrt-router-tool-history.$$"
+  rm -rf "$router_tool_history_dir"
+  mkdir -p "$router_tool_history_dir"
+  if git init -q "$router_tool_history_dir" &&
+    git -C "$router_tool_history_dir" remote add origin "$ROUTER_TOOL_REPO" &&
+    git -C "$router_tool_history_dir" fetch -q --depth=100 --filter=blob:none origin "$ROUTER_TOOL_BRANCH" &&
+    git -C "$router_tool_history_dir" sparse-checkout init --cone &&
+    git -C "$router_tool_history_dir" sparse-checkout set \
+      package/emortal/luci-app-router-tool package/emortal/luci-app-athena-led; then
+    router_tool_commits="$(git -C "$router_tool_history_dir" log --format=%H FETCH_HEAD -- package/emortal/luci-app-router-tool 2>/dev/null || true)"
+    for router_tool_sha in $router_tool_commits; do
+      git -C "$router_tool_history_dir" checkout -q -f "$router_tool_sha" 2>/dev/null || continue
+      candidate_pkg="$router_tool_history_dir/package/emortal/luci-app-router-tool"
+      candidate_led="$router_tool_history_dir/package/emortal/luci-app-athena-led"
+      [ -f "$candidate_pkg/Makefile" ] && [ -f "$candidate_led/Makefile" ] || continue
+      adapt_router_tool_patches "$candidate_pkg/patches" >/dev/null 2>&1 || continue
+      if router_tool_patches_apply "$candidate_pkg" >/dev/null 2>&1; then
+        rm -rf package/emortal/luci-app-router-tool package/emortal/luci-app-athena-led
+        cp -R "$candidate_pkg" package/emortal/
+        cp -R "$candidate_led" package/emortal/
+        echo "已自动回退到 router-tool 提交 ${router_tool_sha:0:12}。"
+        break
+      fi
+    done
+  fi
+  rm -rf "$router_tool_history_dir"
+  if ! router_tool_patches_apply "package/emortal/luci-app-router-tool"; then
+    echo "Error: 未找到与当前 LuCI 兼容的 router-tool 版本" >&2
+    exit 1
+  fi
 fi
 
 # router-tool 出厂会给高通平台打开防火墙的流量卸载开关。

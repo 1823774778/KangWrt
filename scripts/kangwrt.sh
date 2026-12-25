@@ -365,14 +365,15 @@ then
   warn "未找到可兼容的 router-tool overview 补丁，跳过模板补丁适配。"
 fi
 
-# router-tool 的无线页面补丁按旧版 LuCI 的 ui.itemlist 写法匹配源码，
-# 当前 immortalwrt/luci 25.12 的 wireless.js 已改为 L.itemlist。
-# 按实际源码转换补丁旧内容一侧的写法，新增代码保持上游原样。
+# router-tool 的无线页面补丁按旧版 LuCI 写法匹配源码，而当前
+# immortalwrt/luci 25.12 的 wireless.js 已改为 L.itemlist，并且删除了
+# 旧版里的 btns.length 保护行。按实际源码转换补丁旧内容一侧，新增代码保持上游原样。
 router_tool_patches_dir="package/emortal/luci-app-router-tool/patches"
 luci_wireless_js="feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js"
 if ! python3 - "$router_tool_patches_dir" "$luci_wireless_js" <<'PY'
 import glob
 import os
+import re
 import sys
 
 patches_dir, wireless_path = sys.argv[1:3]
@@ -384,7 +385,9 @@ if "L.itemlist(" in wireless:
 elif "ui.itemlist(" in wireless:
     old_style, new_style = "L.itemlist(", "ui.itemlist("
 else:
-    sys.exit(0)
+    old_style = new_style = None
+
+has_btns_guard = "if (btns.length < 3) return;" in wireless
 
 changed = False
 for path in sorted(glob.glob(os.path.join(patches_dir, "*.patch"))):
@@ -392,12 +395,48 @@ for path in sorted(glob.glob(os.path.join(patches_dir, "*.patch"))):
         lines = handle.readlines()
     updated = []
     file_changed = False
-    for line in lines:
-        # 只调整补丁旧内容（上下文或删除行），新增行保持上游原样
-        if (line.startswith(" ") or line.startswith("-")) and old_style in line:
-            line = line.replace(old_style, new_style)
-            file_changed = True
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("@@ -") and i + 1 < len(lines):
+            j = i + 1
+            hunk = []
+            while j < len(lines) and not (
+                lines[j].startswith("@@ ")
+                or lines[j].startswith("--- ")
+                or lines[j].startswith("+++ ")
+                or lines[j].startswith("diff --git ")
+            ):
+                hunk.append(lines[j])
+                j += 1
+            if not has_btns_guard:
+                new_hunk = []
+                for hl in hunk:
+                    if hl.startswith("-") and hl[1:].strip() == "if (btns.length < 3) return;":
+                        match = re.match(r"^@@ -(\d+),(\d+) \+(\d+),(\d+) @@(.*)$", line.splitlines()[0])
+                        if not match:
+                            sys.exit("unexpected hunk header")
+                        a, b, c, d, tail = match.groups()
+                        line = f"@@ -{a},{int(b) - 1} +{c},{d} @@{tail}\n"
+                        file_changed = True
+                        continue
+                    new_hunk.append(hl)
+                hunk = new_hunk
+            if old_style:
+                new_hunk = []
+                for hl in hunk:
+                    # 只调整补丁旧内容（上下文或删除行），新增行保持上游原样
+                    if (hl.startswith(" ") or hl.startswith("-")) and old_style in hl:
+                        hl = hl.replace(old_style, new_style)
+                        file_changed = True
+                    new_hunk.append(hl)
+                hunk = new_hunk
+            updated.append(line)
+            updated.extend(hunk)
+            i = j
+            continue
         updated.append(line)
+        i += 1
     if file_changed:
         with open(path, "w", encoding="utf-8", newline="") as handle:
             handle.writelines(updated)
@@ -407,7 +446,7 @@ if not changed:
     sys.exit(0)
 PY
 then
-  warn "未找到可兼容的 router-tool 无线补丁，跳过 itemlist 适配。"
+  warn "未找到可兼容的 router-tool 无线补丁，跳过无线补丁适配。"
 fi
 
 # router-tool 出厂会给高通平台打开防火墙的流量卸载开关。

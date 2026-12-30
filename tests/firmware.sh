@@ -9,6 +9,7 @@ export WRT_REPO=https://github.com/VIKINGYFY/immortalwrt.git WRT_HASH=abc123
 export WRT_IP=192.168.10.1 WRT_SSID=KangWrt WRT_WORD=12345678
 export WRT_DATE=26.12.30-04.45.52 CONFIG_ONLY=false
 export WRT_CONFIG WRT_TARGET WRT_SUBTARGET RELEASE_TAG
+export WITH_ZWMESH=false
 cd "$tmp"
 for profile in "$root"/configs/*.config; do
   WRT_CONFIG=$(basename "$profile" .config)
@@ -31,7 +32,19 @@ for profile in "$root"/configs/*.config; do
     touch third-party-sources.txt "$target/profiles.json" "$target/packages/test.apk"
     prefix="$target/immortalwrt-$WRT_TARGET-$WRT_SUBTARGET"
     printf 'kernel - 6.18.1\nluci-app-lucky - 1\n' > "$prefix.manifest"
+    sed -n 's/^CONFIG_PACKAGE_\([^=]*\)=y$/\1 - 1/p' .config >> "$prefix.manifest"
     cp "$prefix.manifest" "$prefix-extra.manifest"
+    if [[ "$WRT_CONFIG" == IPQ50XX ]]; then
+      sed 's/^CONFIG_PACKAGE_iw=y$/CONFIG_PACKAGE_iw=m/' .config > module.config
+      if bash "$root/scripts/check-config.sh" "$profile" module.config > result; then exit 1; fi
+      grep -qw iw result
+      sed -i '/^kmod-nft-netdev -/d; /^tc-tiny -/d' "$prefix-extra.manifest"
+      if bash "$root/scripts/package-firmware.sh" > result; then exit 1; fi
+      grep -q 'kmod-nft-netdev.*tc-tiny' result
+      rm "upload/Config-$RELEASE_TAG.txt"
+      rmdir upload
+      cp "$prefix.manifest" "$prefix-extra.manifest"
+    fi
     case "$WRT_TARGET" in
       x86) ext=combined-efi.img.gz; touch "$prefix-combined.vmdk" ;;
       rockchip) ext=sysupgrade.img.gz ;;

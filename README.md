@@ -23,12 +23,13 @@ IPQ50XX 对应上游的 TEST 配置，仅编译 CMCC MR3000D-CI。IPQ60XX、IPQ8
 
 ## 构建和下载
 
-- **KangWrt-Daily** 每天北京时间 04:00 运行。手动运行时，选择 all 编译日常九组，或选择单个平台。IPQ50XX 需要单独选择。
+- **KangWrt-Daily** 每周日北京时间 04:00 运行。手动运行时，选择 all 编译全部九个常规分组，或选择单个平台。IPQ50XX 需要单独选择。
 - **KangWrt-Qualcomm** 可单选或一起编译 IPQ53XX、IPQ60XX、IPQ807X、IPQ95XX。**KangWrt-MediaTek** 单独编译 Filogic。
 - 选中 `config_only` 后只生成并检查最终配置。关闭 `publish_release` 后仅上传 Actions Artifact，保留 7 天。
 - [Releases](https://github.com/1823774778/KangWrt/releases) 按平台分组，标题与标签相同，例如 `MEDIATEK-WIFI-YES-VIKINGYFY-owrt-26.12.30-04.46.02`。时间取北京时间的构建开始时间，各组独立完成，页面顺序可能不同。
 - 附件包括固件、源码产生的引导文件、配置、软件包清单和 `SHA256SUMS.txt`。上传到草稿后逐个核对 SHA256，确认完整再发布。请按设备 ID、硬件版本和分区布局选择镜像。360T7 和 360T7 UBI 的引导文件不能混用。
-- **Cleanup Releases** 在定时构建成功两小时后清理，也可以手动运行。每个已知分组按标签时间保留最新正式版，旧版 KangWrt 标签独立分组，跳过草稿、预发布及不匹配的标签。
+- **Cleanup Releases** 每周跟随定时构建运行。首次定时运行的全部平台构建和发布成功后再等 3 小时，若仍有构建排队或运行则跳过清理。失败、取消、重跑和手动构建均不触发自动删除。手动清理仅限 main，默认仅预览，取消勾选 `dry_run` 才会删除。每个已知分组按标签时间保留最新正式版，旧版 KangWrt 标签独立分组，跳过草稿、预发布及不匹配的标签。
+- [历史记录清理脚本](scripts/cleanup.py) 仅清理 main 上本项目构建与清理工作流已结束的旧运行记录（含相应日志和附件），不删除工作流文件。按工作流和触发方式各保留最新一次及最近一次成功记录，另外保护本次清理和触发它的构建。Artifact 仍按原设置保留最多 7 天。
 
 ## 默认设置和迁移说明
 

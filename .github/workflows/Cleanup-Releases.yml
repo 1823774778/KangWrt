@@ -1,49 +1,48 @@
-# 自动清理旧发布：KangWrt-Daily 自动构建成功后等待 2 小时再清理，每个平台默认只保留当前最新的一次构建
 name: Cleanup Releases
 
 on:
   workflow_run:
-    workflows:
-      - KangWrt-Daily
-    types:
-      - completed
+    workflows: [KangWrt-Daily]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 仅预览旧发布及工作流记录，不执行删除
+        type: boolean
+        default: true
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: cleanup-releases
-  cancel-in-progress: true
-
-defaults:
-  run:
-    shell: bash
+  cancel-in-progress: false
 
 jobs:
   Cleanup:
-    name: 清理旧发布（每个平台保留最新）
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success') }}
+    name: 清理旧固件与 Actions 运行记录
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.event == 'schedule' && github.run_attempt == 1 &&
+       github.event.workflow_run.run_attempt == 1 &&
+       github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
     steps:
-      - name: Wait 2 Hours(等待构建完成两小时)
-        if: ${{ github.event_name == 'workflow_run' }}
-        run: |
-          echo "KangWrt-Daily 已成功完成，等待 2 小时后清理旧发布..."
-          sleep 7200
+      - name: 全部平台发布完成后再等待三小时
+        if: github.event_name == 'workflow_run'
+        run: sleep 10800
 
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Delete Old Releases(删除旧发布)
+
+      - name: 检查构建状态并清理历史记录
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
-            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' |
-            bash scripts/old-releases.sh > "$RUNNER_TEMP/old-releases"
-          while IFS= read -r tag; do
-            gh release delete "$tag" --repo "$GH_REPO" --yes --cleanup-tag
-          done < "$RUNNER_TEMP/old-releases"
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
+          APPLY: ${{ github.event_name == 'workflow_run' || !inputs.dry_run }}
+        run: python3 scripts/cleanup.py

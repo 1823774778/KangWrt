@@ -2,7 +2,7 @@ name: KangWrt-Daily
 
 on:
   schedule:
-    - cron: '0 20 * * *'  # 北京时间 04:00
+    - cron: '0 20 * * 6'  # 每周日北京时间 04:00
   workflow_dispatch:
     inputs:
       target:

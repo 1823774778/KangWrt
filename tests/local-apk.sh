@@ -9,14 +9,17 @@ mkdir -p "$tmp/$(dirname "$src")"
 cp "${1:?请提供 LuCI 源码目录}/$src" "$tmp/$src"
 cd "$tmp"
 patch --batch --forward --fuzz=0 -p1 < "$root/patches/luci-local-apk.patch"
-sh -n "$src"
+# 与 Ubuntu 构建机使用相同的解析器，避免 Git Bash 的 sh 掩盖语法差异。
+dash -n "$src"
 # 使用私有临时目录替代路由器的 /tmp，并模拟 jshn、文件锁及包管理器。
 sed -e 's@^\. /usr/share/libubox/jshn.sh@. ./mock.sh@' \
     -e 's@/usr/bin/apk@./has-apk@g; s@/tmp/@./@g' "$src" > call.sh
 cat > mock.sh <<'EOF'
 apk() { echo "apk $*" > invoked; }
 opkg() { echo "opkg $*" > invoked; }
-flock() { :; }
+flock() {
+  [ "$1" = -x ] && [ "$2" = 9 ] && printf locked >&9
+}
 json_init() { :; }
 json_add_int() { :; }
 json_add_string() { :; }
@@ -26,7 +29,7 @@ check() {
   local expected=$1
   shift
   : > invoked
-  bash call.sh "$@"
+  dash call.sh "$@"
   [[ $(cat invoked) == "$expected" ]] || { echo "Expected $expected, got $(cat invoked)"; exit 1; }
 }
 touch has-apk upload.apk

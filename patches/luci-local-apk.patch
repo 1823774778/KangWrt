@@ -10,5 +10,8 @@
 +				cmd="$cmd --allow-untrusted"
 +			fi
 +
-+			if flock -x 200; then
++			if flock -x 9; then
 +				pkmcmd="$cmd $action $@"
+@@ -109 +116 @@
+-		) 200>/tmp/ipkg.lock
++		) 9>/tmp/ipkg.lock

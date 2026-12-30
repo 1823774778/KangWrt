@@ -1,0 +1,14 @@
+--- a/applications/luci-app-package-manager/root/usr/libexec/package-manager-call
++++ b/applications/luci-app-package-manager/root/usr/libexec/package-manager-call
+@@ -92,2 +92,9 @@
+-			if flock -x 200; then
+-				pkmcmd="$cmd $action $@"
++			# Only LuCI's single local APK upload may be unsigned.
++			if [ "$ipkg_bin" = apk ] && [ "$action" = add ] &&
++			   [ "$#" -eq 1 ] && [ "$1" = /tmp/upload.apk ] &&
++			   [ -f "$1" ] && [ ! -L "$1" ]; then
++				cmd="$cmd --allow-untrusted"
++			fi
++
++			if flock -x 200; then
++				pkmcmd="$cmd $action $@"

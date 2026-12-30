@@ -4,6 +4,10 @@
 
 set -eo pipefail
 
+# LuCI 上传使用固定路径。补丁不匹配时中止，防止上游改动后静默失效。
+patch --batch --forward --fuzz=0 -d feeds/luci -p1 < "$GITHUB_WORKSPACE/patches/luci-local-apk.patch"
+sh -n feeds/luci/applications/luci-app-package-manager/root/usr/libexec/package-manager-call
+
 #移除luci-app-attendedsysupgrade
 find ./feeds/luci/collections/ -type f -name "Makefile" -exec sed -i "/attendedsysupgrade/d" {} +
 #修改默认主题

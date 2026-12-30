@@ -9,7 +9,7 @@ shopt -s nullglob
 manifests=("$target"/*.manifest)
 (( ${#manifests[@]} )) || { echo "::error::缺少固件清单"; exit 1; }
 for manifest in "${manifests[@]}"; do
-  awk -v mode=manifest -f "$(dirname "$0")/check-zwmesh.awk" "$manifest"
+  awk -v mode=manifest -f "$(dirname "$0")/check-packages.awk" "$manifest"
 done
 kernel=$(awk '$1=="kernel" {print $3; exit}' "${manifests[@]}")
 plugins=$(awk '/^luci-(app|theme)/ {print $1}' "${manifests[@]}" | sort -u | paste -sd ' ')

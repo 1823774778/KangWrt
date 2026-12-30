@@ -25,6 +25,12 @@ for profile in "$root"/configs/*.config; do
     cat "$profile" > .config
     if [[ "$WRT_CONFIG" != IPQ50XX ]]; then cat "$root/configs/General.config" >> .config; fi
     echo CONFIG_PACKAGE_luci-theme-maofan=y >> .config
+    if [[ "$WRT_CONFIG" == IPQ50XX ]]; then
+      for pkg in luci-app-samba4 samba4-server luci-app-wolultra luci-app-gecoosac gecoosac; do
+        if printf '%s\n' "CONFIG_PACKAGE_$pkg=y" | awk -v mode=config -f "$root/scripts/check-packages.awk" .config - > result; then exit 1; fi
+        grep -Fq "$pkg" result
+      done
+    fi
     bash "$root/scripts/check-config.sh" "$profile" .config
     if bash "$root/scripts/check-config.sh" "$profile" /dev/null >/dev/null; then exit 1; fi
     target=bin/targets/$WRT_TARGET/$WRT_SUBTARGET

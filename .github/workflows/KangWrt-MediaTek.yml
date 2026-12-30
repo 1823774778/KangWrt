@@ -1,48 +1,28 @@
-# KangWrt MediaTek 固件构建入口
-# 机型：MediaTek Filogic 平台（360T7、360T7 UBI、京东云 RE-CP-03 等 50 款）
 name: KangWrt-MediaTek
 
 on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: "编译成功后是否发布到 Releases（关闭后仅在 Artifact 中保留 7 天）"
+        description: 发布到 Releases（关闭时仅保留 7 天 Artifact）
         type: boolean
         default: true
-  workflow_call:
-    inputs:
-      publish_release:
-        description: "编译成功后是否发布到 Releases"
+      config_only:
+        description: 仅生成并检查配置，不编译或发布
         type: boolean
-        default: true
-    secrets:
-      ZW_MESH_TOKEN:
-        required: false
+        default: false
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
-  Build-MTK:
-    name: MediaTek 360T7
+  firmware:
+    name: MEDIATEK-WIFI-YES
     uses: ./.github/workflows/Build-OpenWrt.yml
-    permissions:
-      contents: write
-      actions: write
-    secrets: inherit
+    secrets:
+      ZW_MESH_TOKEN: ${{ secrets.ZW_MESH_TOKEN }}
     with:
-      # 与 Qualcomm 构建共用 LiBwrt 25.12-nss 源码
-      repo_url: https://github.com/LiBwrt/LibWrt.git
-      repo_branch: 25.12-nss
-      config_file: configs/MediaTek-Filogic.config
-      # Release 标签前缀，实际标签为 KangWrt-MediaTek-<年月日时分秒>
-      firmware_tag: KangWrt-MediaTek
-      kernel_file: kernel-6.12
-      artifact_prefix: KangWrt-MediaTek
-      release_summary: >-
-        基于 LiBwrt 25.12-nss 的 KangWrt MediaTek Filogic 固件：含 360T7、360T7 UBI、
-        京东云百里 RE-CP-03 等 50 款机型；同时为需要的机型产出 bl31-uboot.fip、
-        preloader.bin、gpt.bin 等引导产物，内置中继 AP 模式、maofan 主题、
-        Lucky 和 Wi-Fi 漫游组网。
+      platform: MEDIATEK-WIFI-YES
       publish_release: ${{ inputs.publish_release }}
+      config_only: ${{ inputs.config_only }}

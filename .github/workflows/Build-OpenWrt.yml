@@ -1,524 +1,270 @@
-# KangWrt 公用编译流程：拉取源码、套用定制、编译、发布
-# 改写自 laipeng668/openwrt-ci-roc 的 Build-OpenWrt.yml
-#（MIT License，Copyright (c) 2019-2020 P3TERX <https://p3terx.com>）
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 VIKINGYFY
+# Adapted from OpenWRT-CI WRT-CORE for KangWrt.
 name: Build-OpenWrt
 
 on:
   workflow_call:
     secrets:
-      # 私有 feed 仓库 zwmesh 的只读 token（Contents: Read）
       ZW_MESH_TOKEN:
         required: false
     inputs:
-      repo_url:
-        required: true
+      platform:
         type: string
-      repo_branch:
         required: true
-        type: string
-      config_file:
-        required: true
-        type: string
-      firmware_tag:
-        required: true
-        type: string
-      kernel_file:
-        required: true
-        type: string
-      artifact_prefix:
-        required: true
-        type: string
-      release_summary:
-        required: true
-        type: string
       publish_release:
-        required: false
         type: boolean
         default: true
-      package_extension:
-        required: false
-        type: string
-        default: apk
-
-permissions:
-  contents: read
-  actions: read
-
-defaults:
-  run:
-    shell: bash
+      config_only:
+        type: boolean
+        default: false
 
 env:
-  GENERAL_CONFIG_FILE: configs/General.config
-  DIY_SCRIPT: scripts/kangwrt.sh
-  OPENWRT_PATH: /mnt/openwrt
+  WRT_CONFIG: ${{ inputs.platform }}
+  WRT_THEME: maofan
+  WRT_NAME: KangWrt
+  WRT_SSID: KangWrt
+  WRT_WORD: '12345678'
+  WRT_IP: 192.168.10.1
+  WRT_SOURCE: VIKINGYFY/immortalwrt
+  WRT_BRANCH: owrt
   TZ: Asia/Shanghai
 
+concurrency:
+  group: kangwrt-${{ inputs.platform }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  Build:
+  core:
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
     permissions:
       contents: read
       actions: read
-    concurrency:
-      group: openwrt-${{ inputs.artifact_prefix }}-${{ github.ref }}
-      cancel-in-progress: false
     outputs:
-      artifact_name: ${{ steps.variables.outputs.artifact_name }}
-      ccache_key: ${{ steps.variables.outputs.ccache_key }}
-      staging_key: ${{ steps.variables.outputs.staging_key }}
-      version_info: ${{ steps.source.outputs.version_info }}
-      version_kernel: ${{ steps.source.outputs.version_kernel }}
-
+      tag: ${{ steps.initialize-values.outputs.tag }}
     steps:
-      - name: Check Server Performance(检查服务器性能)
-        run: |
-          df -hT
-          echo "CPU 核心数：$(nproc)"
-
-      - name: Initialization Environment(初始化环境)
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          sudo -E apt-get -y update
-          sudo -E apt-get -y install ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
-            bzip2 ccache cmake cpio curl device-tree-compiler fastjar flex gawk gettext gcc-multilib g++-multilib \
-            git gperf haveged help2man intltool jq libc6-dev-i386 libelf-dev libglib2.0-dev libgmp3-dev libltdl-dev \
-            libmpc-dev libmpfr-dev libncurses5-dev libncursesw5-dev libreadline-dev libfuse-dev libssl-dev libtool lrzsz \
-            genisoimage msmtp nano ninja-build p7zip p7zip-full patch pkgconf python3 python3-pip libpython3-dev qemu-utils \
-            rsync scons squashfs-tools subversion swig texinfo uglifyjs upx-ucl unzip vim wget xxd zlib1g-dev
-          sudo -E systemctl daemon-reload
-          sudo timedatectl set-timezone "$TZ"
-
-      - name: Checkout(检出代码)
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Clone Source Code(克隆源代码)
-        id: source
+      - name: Initialization Environment
         env:
-          REPO_URL: ${{ inputs.repo_url }}
-          REPO_BRANCH: ${{ inputs.repo_branch }}
-          KERNEL_FILE: ${{ inputs.kernel_file }}
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo mkdir -p "$OPENWRT_PATH"
-          sudo chown -R "$(id -u):$(id -g)" "$OPENWRT_PATH"
-          for attempt in 1 2 3; do
-            if git clone --depth 1 -b "$REPO_BRANCH" --single-branch "$REPO_URL" "$OPENWRT_PATH"; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Error: source clone failed after $attempt attempts" >&2
-              exit 1
-            fi
-            echo "::warning::Source clone failed (attempt $attempt/3); retrying."
-            sudo rm -rf "$OPENWRT_PATH"
-            sudo mkdir -p "$OPENWRT_PATH"
-            sudo chown -R "$(id -u):$(id -g)" "$OPENWRT_PATH"
-            sleep $((attempt * 5))
-          done
-          cd "$OPENWRT_PATH"
-          VERSION_INFO="$(git show -s --date=short --format="作者: %an<br/>时间: %cd<br/>内容: %s<br/>hash: %H")"
-          {
-            echo "version_info<<EOF"
-            echo "$VERSION_INFO"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-          VERSION_KERNEL="$(grep -oP 'LINUX_KERNEL_HASH-\K[0-9]+\.[0-9]+\.[0-9]+' "target/linux/generic/$KERNEL_FILE" | head -n 1 || true)"
-          echo "version_kernel=${VERSION_KERNEL:-unknown}" >> "$GITHUB_OUTPUT"
+          # Install build dependencies without upgrading unrelated runner services.
+          sudo apt-get -yqq update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential bzip2 ca-certificates ccache clang \
+            cmake cpio curl device-tree-compiler dos2unix file flex \
+            g++-multilib gawk gcc-multilib genisoimage gettext git jq \
+            libbpf-dev libclang-dev libdw-dev libelf-dev libncurses-dev libssl-dev lld \
+            llvm ninja-build patch perl pkgconf python3 python3-cryptography \
+            python3-dev python3-packaging python3-pyelftools python3-setuptools qemu-utils rsync swig \
+            unzip wget xz-utils zlib1g-dev zstd
+          sudo apt-get clean
 
-      - name: Disable Mainland Mirrors(屏蔽大陆下载源)
-        run: |
-          cd "$OPENWRT_PATH"
-          mirror_file="scripts/projectsmirrors.json"
-          if [ -f "$mirror_file" ]; then
-            jq '
-              with_entries(
-                .value |= map(select(
-                  test("^https?://(mirrors\\.tencent\\.com|mirrors\\.aliyun\\.com|mirrors\\.tuna\\.tsinghua\\.edu\\.cn|mirrors\\.ustc\\.edu\\.cn|mirror\\.iscas\\.ac\\.cn|mirror\\.nju\\.edu\\.cn)(/|$)")
-                    | not
-                  ))
-              )
-            ' "$mirror_file" > "$mirror_file.tmp"
-            mv "$mirror_file.tmp" "$mirror_file"
-          fi
-          if [ -f scripts/download.pl ]; then
-            sed -i '/raw\.gitmirror\.com/d' scripts/download.pl
-          fi
+          sudo timedatectl set-timezone "Asia/Shanghai"
 
-      - name: Generate Variables(生成变量)
-        id: variables
-        env:
-          ARTIFACT_PREFIX: ${{ inputs.artifact_prefix }}
-          CUSTOMIZATION_HASH: ${{ hashFiles('scripts/kangwrt.sh', 'configs/General.config', 'files/etc/uci-defaults/99-kangwrt-theme', inputs.config_file) }}
-          REPO_URL: ${{ inputs.repo_url }}
-          REPO_BRANCH: ${{ inputs.repo_branch }}
-          CONFIG_FILE: ${{ inputs.config_file }}
+          sudo mkdir -p /mnt/build_wrt
+          sudo chown "$USER:$USER" /mnt/build_wrt
+          sudo ln -s /mnt/build_wrt "$GITHUB_WORKSPACE/wrt"
+
+      - name: Initialization Values
+        id: initialize-values
         run: |
-          cp "$GITHUB_WORKSPACE/$CONFIG_FILE" "$OPENWRT_PATH/.config"
-          cd "$OPENWRT_PATH"
-          make defconfig > /dev/null 2>&1
-          SOURCE_REPO="${REPO_URL##*/}"
-          SOURCE_REPO="${SOURCE_REPO%.git}"
-          DEVICE_TARGET="$(awk -F '"' '/CONFIG_TARGET_BOARD/ {print $2; exit}' .config)"
-          DEVICE_SUBTARGET="$(awk -F '"' '/CONFIG_TARGET_SUBTARGET/ {print $2; exit}' .config)"
-          HASH="$(git rev-parse HEAD)"
-          CACHE_SCOPE="${CONFIG_FILE##*/}"
-          CACHE_SCOPE="${CACHE_SCOPE%.config}"
-          CUSTOMIZATION_HASH="${CUSTOMIZATION_HASH:0:7}"
-          HASH="${HASH:0:7}"
-          CACHE_PREFIX="openwrt-${RUNNER_OS}-${SOURCE_REPO}-${REPO_BRANCH}-${DEVICE_TARGET}-${DEVICE_SUBTARGET}"
-          CCACHE_KEY="${CACHE_PREFIX}-ccache-${CACHE_SCOPE}-${CUSTOMIZATION_HASH}-${HASH}"
-          CCACHE_RESTORE_PREFIX="${CACHE_PREFIX}-ccache-${CACHE_SCOPE}-${CUSTOMIZATION_HASH}-"
-          CCACHE_SCOPE_PREFIX="${CACHE_PREFIX}-ccache-${CACHE_SCOPE}-"
-          CCACHE_FALLBACK_PREFIX="${CACHE_PREFIX}-ccache-"
-          STAGING_KEY="${CACHE_PREFIX}-staging-${CACHE_SCOPE}-${CUSTOMIZATION_HASH}-${HASH}"
-          STAGING_RESTORE_PREFIX="${CACHE_PREFIX}-staging-${CACHE_SCOPE}-${CUSTOMIZATION_HASH}-"
-          STAGING_SCOPE_PREFIX="${CACHE_PREFIX}-staging-${CACHE_SCOPE}-"
-          STAGING_FALLBACK_PREFIX="${CACHE_PREFIX}-staging-"
-          ARTIFACT_NAME="firmware-${ARTIFACT_PREFIX}"
+          WRT_TARGET=$(grep -m 1 -oP '^CONFIG_TARGET_\K[^=_]+(?=\=y)' "./configs/$WRT_CONFIG.config")
+          WRT_SUBTARGET=$(grep -m 1 -oP "^CONFIG_TARGET_${WRT_TARGET}_\K[^=_]+(?=\=y)" "./configs/$WRT_CONFIG.config")
+          WRT_CACHE_SOURCE=${WRT_SOURCE//\//-}
+          WRT_CACHE_BRANCH=${WRT_BRANCH//\//-}
+          WRT_CACHE_TARGET="$WRT_TARGET-$WRT_SUBTARGET"
+          WRT_CACHE_PREFIX="wrt-$WRT_CACHE_SOURCE-$WRT_CACHE_BRANCH-$WRT_CACHE_TARGET"
+          WRT_DATE=$(date '+%y.%m.%d-%H.%M.%S')
           {
-            echo "CCACHE_KEY=$CCACHE_KEY"
-            echo "CCACHE_RESTORE_PREFIX=$CCACHE_RESTORE_PREFIX"
-            echo "CCACHE_SCOPE_PREFIX=$CCACHE_SCOPE_PREFIX"
-            echo "CCACHE_FALLBACK_PREFIX=$CCACHE_FALLBACK_PREFIX"
-            echo "STAGING_KEY=$STAGING_KEY"
-            echo "STAGING_RESTORE_PREFIX=$STAGING_RESTORE_PREFIX"
-            echo "STAGING_SCOPE_PREFIX=$STAGING_SCOPE_PREFIX"
-            echo "STAGING_FALLBACK_PREFIX=$STAGING_FALLBACK_PREFIX"
-            echo "ARTIFACT_NAME=$ARTIFACT_NAME"
+            echo "WRT_INFO=${WRT_SOURCE%%/*}"
+            echo "WRT_MARK=${GITHUB_REPOSITORY%%/*}"
+            echo "WRT_DATE=$WRT_DATE"
+            echo "WRT_CACHE_PREFIX=$WRT_CACHE_PREFIX"
+            echo "WRT_SUBTARGET=$WRT_SUBTARGET"
+            echo "WRT_TARGET=$WRT_TARGET"
+            echo "WRT_REPO=https://github.com/$WRT_SOURCE.git"
           } >> "$GITHUB_ENV"
-          {
-            echo "artifact_name=$ARTIFACT_NAME"
-            echo "ccache_key=$CCACHE_KEY"
-            echo "staging_key=$STAGING_KEY"
-          } >> "$GITHUB_OUTPUT"
+          echo "tag=$WRT_CONFIG-${WRT_SOURCE%%/*}-$WRT_BRANCH-$WRT_DATE" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Ccache(缓存编译结果)
-        uses: actions/cache@v4
+      - name: Clone Code
+        id: clone-code
+        run: |
+          git clone --depth=1 --single-branch --branch "$WRT_BRANCH" "$WRT_REPO" ./wrt/
+
+          cd ./wrt/
+          WRT_HASH=$(git rev-parse HEAD)
+          echo "WRT_HASH=$WRT_HASH" >> "$GITHUB_ENV"
+          echo "WRT_CACHE_KEY=$WRT_CACHE_PREFIX-$WRT_HASH" >> "$GITHUB_ENV"
+
+          # GitHub Action 移除国内下载源
+          PROJECT_MIRRORS_FILE="./scripts/projectsmirrors.json"
+          if [ -f "$PROJECT_MIRRORS_FILE" ]; then
+            jq -e --tab 'del(.[][] | select(test(".cn/|tencent|aliyun")))' \
+              "$PROJECT_MIRRORS_FILE" > "$PROJECT_MIRRORS_FILE.tmp"
+            mv -- "$PROJECT_MIRRORS_FILE.tmp" "$PROJECT_MIRRORS_FILE"
+          fi
+
+      - name: Restore Build Cache
+        id: cache-restore
+        if: ${{ !inputs.config_only }}
+        uses: actions/cache/restore@v4
         with:
-          key: ${{ env.CCACHE_KEY }}
-          restore-keys: |
-            ${{ env.CCACHE_RESTORE_PREFIX }}
-            ${{ env.CCACHE_SCOPE_PREFIX }}
-            ${{ env.CCACHE_FALLBACK_PREFIX }}
-          path: ${{ env.OPENWRT_PATH }}/.ccache
+          key: ${{env.WRT_CACHE_KEY}}
+          restore-keys: ${{env.WRT_CACHE_PREFIX}}-
+          path: |
+            ./wrt/.ccache
+            ./wrt/staging_dir/host*
+            ./wrt/staging_dir/tool*
 
-      - name: Cache Staging Directory(缓存工具链)
-        uses: actions/cache@v4
-        with:
-          key: ${{ env.STAGING_KEY }}
-          restore-keys: |
-            ${{ env.STAGING_RESTORE_PREFIX }}
-            ${{ env.STAGING_SCOPE_PREFIX }}
-            ${{ env.STAGING_FALLBACK_PREFIX }}
-          path: ${{ env.OPENWRT_PATH }}/staging_dir
+      - name: Prepare Restored Build Cache
+        if: ${{ !inputs.config_only && steps.cache-restore.outputs.cache-matched-key != '' }}
+        run: |
+          find "./wrt/staging_dir" -type d -name "stamp" -not -path "*target*" | while read -r DIR; do
+            find "$DIR" -type f -exec touch {} +
+          done
+          mkdir -p ./wrt/tmp
+          echo "1" > ./wrt/tmp/.build
+          echo "restored build cache: ${{steps.cache-restore.outputs.cache-matched-key}}"
 
-      - name: Update Feeds(更新feeds)
+      - name: Update Feeds
+        working-directory: wrt
         env:
           ZW_MESH_TOKEN: ${{ secrets.ZW_MESH_TOKEN }}
         run: |
-          cd "$OPENWRT_PATH"
-          # zwmesh 是私有仓库，匿名 clone 会要求输入用户名。用只读 token 克隆，
-          # 并只对这个仓库生效，不影响其他公开 feed。
-          if [ -z "${ZW_MESH_TOKEN:-}" ]; then
-            echo "Error: 缺少 ZW_MESH_TOKEN，无法克隆私有 feed zwmesh" >&2
-            echo "请在 KangWrt 仓库的 Settings -> Secrets and variables -> Actions 中添加 ZW_MESH_TOKEN（对 zwmesh 只读）" >&2
-            exit 1
-          fi
-          echo "::add-mask::$ZW_MESH_TOKEN"
-          git config --global \
-            url."https://x-access-token:${ZW_MESH_TOKEN}@github.com/1823774778/zwmesh.git".insteadOf \
-            "https://github.com/1823774778/zwmesh.git"
-          # 自定义 feed 必须在 update/install 之前写入，否则新 feed 的索引
-          # 不会生成，后面的 feeds install 会静默跳过，导致插件没进固件。
-          grep -q '^src-git zwmesh ' feeds.conf.default || \
+          if [[ -n "$ZW_MESH_TOKEN" ]]; then
             echo 'src-git zwmesh https://github.com/1823774778/zwmesh.git;main' >> feeds.conf.default
-          # 克隆 immortalwrt/packages 等大仓库时偶尔会遇到 GitHub SSL 超时，
-          # 失败时清掉未完成的目录再重试，避免后面的索引直接报错。
-          feed_retry() {
-            local attempt d
-            for attempt in 1 2 3; do
-              if "$@"; then
-                return 0
-              fi
-              if [ "$attempt" -eq 3 ]; then
-                echo "Error: $* 连续 3 次失败" >&2
-                return 1
-              fi
-              echo "::warning::$* 第 $attempt 次失败，清理未完成的 feed 后重试。"
-              for d in feeds/*/; do
-                [ -d "$d/.git" ] || rm -rf "$d"
-              done
-              sleep $((attempt * 15))
-            done
-          }
-          feed_retry ./scripts/feeds update -a
+            # 仅本次更新使用只读凭据，不写入全局 Git 配置。
+            auth=$(printf 'x-access-token:%s' "$ZW_MESH_TOKEN" | base64 -w0)
+            echo "::add-mask::$auth"
+            export GIT_CONFIG_COUNT=1
+            export GIT_CONFIG_KEY_0=http.https://github.com/1823774778/zwmesh.git.extraheader
+            export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+            echo 'WITH_ZWMESH=true' >> "$GITHUB_ENV"
+          else
+            echo "::warning::未配置 ZW_MESH_TOKEN，跳过私有漫游插件"
+          fi
+          ./scripts/feeds update -a || ./scripts/feeds update -a
+          unset ZW_MESH_TOKEN GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 auth
           ./scripts/feeds install -a
 
-      - name: Load Custom Configuration(套用 KangWrt 定制)
-        env:
-          CONFIG_FILE: ${{ inputs.config_file }}
+      - name: Custom Packages
+        working-directory: wrt
         run: |
-          chmod +x "$GITHUB_WORKSPACE/$DIY_SCRIPT"
-          cd "$OPENWRT_PATH"
-          "$GITHUB_WORKSPACE/$DIY_SCRIPT" \
-            "$GITHUB_WORKSPACE/$CONFIG_FILE" \
-            "$GITHUB_WORKSPACE/$GENERAL_CONFIG_FILE"
+          bash "$GITHUB_WORKSPACE/scripts/Packages.sh"
+          bash "$GITHUB_WORKSPACE/scripts/Handles.sh"
+          bash "$GITHUB_WORKSPACE/.github/scripts/prepare-i2c-tools.sh"
 
-      - name: Download DL Package(下载DL软件包)
-        env:
-          CONFIG_FILE: ${{ inputs.config_file }}
+      - name: Custom Settings
+        working-directory: wrt
         run: |
-          cat "$GITHUB_WORKSPACE/$GENERAL_CONFIG_FILE" "$GITHUB_WORKSPACE/$CONFIG_FILE" > "$OPENWRT_PATH/.config"
-          cd "$OPENWRT_PATH"
-          make defconfig
-          missing=""
-          for pkg in luci-app-wifiroam luci-app-lucky openssh-sftp-server; do
-            grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config || missing="$missing $pkg"
-          done
-          # dropbear 必须带 SFTP 子系统，否则客户端的文件通道会握手超时
-          grep -q '^CONFIG_DROPBEAR_SFTPSERVER=y$' .config || {
-            echo "Error: CONFIG_DROPBEAR_SFTPSERVER 未生效，dropbear 没有 SFTP 子系统" >&2
-            exit 1
-          }
-          if [ -n "$missing" ]; then
-            for pkg in $missing; do
-              echo "=== 诊断：$pkg 未进入 .config ==="
-              pkg_dir="$(find package -maxdepth 4 -type d -name "$pkg" | head -n 1)"
-              echo "路径：${pkg_dir:-未找到}"
-              [ -n "$pkg_dir" ] && sed -n '/^LUCI_DEPENDS/p;/^  DEPENDS:=/p' "$pkg_dir/Makefile" 2>/dev/null || true
-              if grep -q "^config PACKAGE_${pkg}$" tmp/.config-package.in; then
-                awk -v start="config PACKAGE_${pkg}" '
-                  $0 == start { print_flag = 1 }
-                  print_flag { print }
-                  print_flag && $0 == "" { exit }
-                ' tmp/.config-package.in
-              else
-                echo "Kconfig 中没有 PACKAGE_${pkg} 符号，说明该包未被扫描到"
-              fi
-            done
-            echo "Error: 以下软件包未进入最终 .config:$missing" >&2
-            exit 1
+          profile="$GITHUB_WORKSPACE/configs/$WRT_CONFIG.config"
+          cat "$profile" > .config
+          if [[ "$WRT_CONFIG" != IPQ50XX ]]; then
+            cat "$GITHUB_WORKSPACE/configs/General.config" >> .config
           fi
-          if [ -d staging_dir ]; then
-            # Refresh component stamps before aggregate stamps so restored host tools and toolchains remain valid.
-            tools_stamp="$(find staging_dir/host -maxdepth 2 -type f -name '.tools_compile*' -print -quit 2>/dev/null || true)"
-            if [ -n "$tools_stamp" ]; then
-              find staging_dir/host/stamp -maxdepth 1 -type f ! -name '.tools_compile*' -exec touch {} + 2>/dev/null || true
-              find staging_dir/host -maxdepth 2 -type f -name '.tools_compile*' -exec touch {} +
-            fi
-            for toolchain_dir in staging_dir/toolchain-*; do
-              [ -d "$toolchain_dir" ] || continue
-              toolchain_stamp="$(find "$toolchain_dir" -maxdepth 2 -type f -name '.toolchain_compile*' -print -quit)"
-              [ -n "$toolchain_stamp" ] || continue
-              if [ -d "$toolchain_dir/stamp" ]; then
-                find "$toolchain_dir/stamp" -maxdepth 1 -type f ! -name '.toolchain_compile*' -exec touch {} +
-              fi
-              find "$toolchain_dir" -maxdepth 2 -type f -name '.toolchain_compile*' -exec touch {} +
-            done
+          if [[ "$WITH_ZWMESH" == true ]]; then
+            printf '%s\n' CONFIG_PACKAGE_wifiroam=y CONFIG_PACKAGE_luci-app-wifiroam=y CONFIG_FEED_zwmesh=m >> .config
           fi
-          for attempt in 1 2 3; do
-            if make download -j"$(nproc)"; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Error: make download failed after $attempt attempts" >&2
-              exit 1
-            fi
-            echo "::warning::make download failed (attempt $attempt/3); removing incomplete files before retry."
-            find dl -type f -size -1024c -print -delete
-            sleep $((attempt * 5))
-          done
+          bash "$GITHUB_WORKSPACE/scripts/Settings.sh"
+          bash "$GITHUB_WORKSPACE/.github/scripts/prepare-build-host.sh"
+          make defconfig -j"$(nproc)"
+          bash "$GITHUB_WORKSPACE/scripts/check-config.sh" "$profile" .config
+          make clean -j"$(nproc)"
 
-      - name: Compile Firmware(开始编译固件)
+      - name: Download Packages
+        if: ${{ !inputs.config_only }}
         run: |
-          cd "$OPENWRT_PATH"
-          echo -e "$(nproc) thread compile"
-          make -j"$(nproc)" || make -j1 V=s
+          cd ./wrt/
 
-      - name: Check Space Usage(检查空间使用情况)
-        if: (!cancelled())
-        run: df -hT
+          make download -j"$(nproc)" || make download -j1 V=s
 
-      - name: Organize Files(整理文件)
-        id: organize
-        env:
-          ARTIFACT_PREFIX: ${{ inputs.artifact_prefix }}
-          PACKAGE_EXTENSION: ${{ inputs.package_extension }}
+      - name: Compile Firmware
+        if: ${{ !inputs.config_only }}
         run: |
-          cd "$OPENWRT_PATH"/bin/targets/*/*
-          cp "$OPENWRT_PATH/.config" "$ARTIFACT_PREFIX.config"
-          mv config.buildinfo "$ARTIFACT_PREFIX.config.buildinfo"
-          case "$PACKAGE_EXTENSION" in
-            apk | ipk) ;;
-            *)
-              echo "Error: unsupported package extension: $PACKAGE_EXTENSION (expected apk or ipk)" >&2
-              exit 1
-              ;;
-          esac
-          # 清单文件名由源码决定（LiBwrt 为 libwrt-*.manifest），按通配符查找
-          manifest_file="$(find . -maxdepth 1 -type f -name '*.manifest' | head -n 1)"
-          if [ -z "$manifest_file" ]; then
-            echo "Error: manifest file was not found in $PWD" >&2
-            exit 1
-          fi
-          mv "$manifest_file" "$ARTIFACT_PREFIX.manifest"
-          mkdir -p packages
-          package_count=0
-          while IFS= read -r -d '' package_file; do
-            mv -f "$package_file" packages/
-            package_count=$((package_count + 1))
-          done < <(find "$OPENWRT_PATH/bin/packages" -type f -name "*.$PACKAGE_EXTENSION" -print0)
-          if [ "$package_count" -eq 0 ]; then
-            echo "Error: no .$PACKAGE_EXTENSION package files found under $OPENWRT_PATH/bin/packages" >&2
-            exit 1
-          fi
-          tar -zcf "$ARTIFACT_PREFIX.Packages.tar.gz" packages
-          third_party_sources="$OPENWRT_PATH/third-party-sources.txt"
-          if [ ! -s "$third_party_sources" ]; then
-            echo "Error: third-party source revision file was not generated: $third_party_sources" >&2
-            exit 1
-          fi
-          cp "$third_party_sources" "$ARTIFACT_PREFIX.third-party-sources.txt"
-          rm -rf packages feeds.buildinfo version.buildinfo sha256sums profiles.json
-          echo "firmware_path=$PWD" >> "$GITHUB_OUTPUT"
+          cd ./wrt/
 
-      - name: Upload Firmware Artifact(上传固件产物)
+          mkdir -p "$GITHUB_WORKSPACE/build-reports"
+          make -j"$(nproc)" BUILD_TIME_LOG="$GITHUB_WORKSPACE/build-reports/parallel.tsv" || \
+            make -j1 V=s BUILD_TIME_LOG="$GITHUB_WORKSPACE/build-reports/serial.tsv"
+
+      - name: Collect Build Reports
+        if: ${{ !inputs.config_only && always() }}
+        continue-on-error: true
+        run: |
+          cd ./wrt/
+
+          bash "$GITHUB_WORKSPACE/.github/scripts/collect-build-reports.sh"
+
+      - name: Upload Build Reports
+        if: ${{ !inputs.config_only && always() }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.ARTIFACT_NAME }}
-          path: ${{ steps.organize.outputs.firmware_path }}/*
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
+          name: build-reports-${{env.WRT_CONFIG}}-${{env.WRT_INFO}}-${{github.run_attempt}}
+          path: ./build-reports/
           retention-days: 7
 
-  Release:
-    if: ${{ inputs.publish_release }}
-    runs-on: ubuntu-24.04
-    needs: Build
+      - name: Save Build Cache
+        if: ${{ !inputs.config_only && success() && steps.cache-restore.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          key: ${{env.WRT_CACHE_KEY}}
+          path: |
+            ./wrt/.ccache
+            ./wrt/staging_dir/host*
+            ./wrt/staging_dir/tool*
+
+      - name: Machine Information
+        run: |
+          cd ./wrt/
+
+          echo "======================="
+          lscpu | grep -E "name|Core|Thread"
+          echo "======================="
+          df -h
+          echo "======================="
+          du -h --max-depth=1
+          echo "======================="
+
+      - name: Package Firmware
+        working-directory: wrt
+        env:
+          CONFIG_ONLY: ${{ inputs.config_only }}
+          RELEASE_TAG: ${{ steps.initialize-values.outputs.tag }}
+        run: bash "$GITHUB_WORKSPACE/scripts/package-firmware.sh"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ inputs.platform }}
+          path: wrt/upload/
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: core
+    if: ${{ inputs.publish_release && !inputs.config_only }}
     permissions:
       contents: write
       actions: read
-    concurrency:
-      group: openwrt-release-${{ github.repository }}-${{ inputs.artifact_prefix }}
-      cancel-in-progress: false
-
-    steps:
-      - name: Download Firmware Artifact(下载固件产物)
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.Build.outputs.artifact_name }}
-          path: artifacts/firmware
-
-      - name: Prepare Release Assets(准备发布资产)
-        id: prepare
-        run: |
-          set -euo pipefail
-          STAMP="$(date '+%Y-%m-%d_%H:%M:%S')"
-          TAG_STAMP="${STAMP//:/-}"
-          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
-          echo "tag_stamp=$TAG_STAMP" >> "$GITHUB_OUTPUT"
-
-          rm -rf release
-          mkdir -p release
-          count=0
-          for f in artifacts/firmware/*-factory.bin \
-                   artifacts/firmware/*-factory.ubi \
-                   artifacts/firmware/*-factory.ubin \
-                   artifacts/firmware/*-sysupgrade.bin \
-                   artifacts/firmware/*-sysupgrade.itb \
-                   artifacts/firmware/*-bl31-uboot.fip \
-                   artifacts/firmware/*-preloader.bin \
-                   artifacts/firmware/*-gpt.bin; do
-            [ -f "$f" ] || continue
-            base="$(basename "$f")"
-            case "$base" in
-              libwrt-*) base="kangwrt-${base#libwrt-}" ;;
-              kangwrt-*) ;;
-              *) base="kangwrt-$base" ;;
-            esac
-            stem="${base%.*}"
-            ext="${base##*.}"
-            cp "$f" "release/${stem}-${STAMP}.${ext}"
-            count=$((count + 1))
-          done
-
-          if [ "$count" -eq 0 ]; then
-            echo "Error: no firmware images or U-Boot artifacts found" >&2
-            exit 1
-          fi
-
-          echo "Prepared $count release assets:"
-          ls -lh release
-
-      - name: Upload Firmware To Release(发布固件)
-        uses: ncipollo/release-action@v1
-        with:
-          name: ${{ inputs.firmware_tag }}_${{ steps.prepare.outputs.stamp }}
-          tag: ${{ inputs.firmware_tag }}-${{ steps.prepare.outputs.tag_stamp }}
-          artifactErrorsFailBuild: true
-          token: ${{ github.token }}
-          artifacts: release/*
-          body: |
-            **KangWrt 固件：${{ inputs.firmware_tag }}_${{ steps.prepare.outputs.stamp }}**
-            ### 📒 固件信息
-            - ${{ inputs.release_summary }}
-            - 📦 软件包格式：${{ inputs.package_extension }}
-            - 发布资产只包含本次构建的固件与引导产物
-            - 适用机型、默认管理地址、默认 Wi-Fi 和已知事项见仓库 README
-            ### 🧊 固件版本
-            - 固件内核版本：**${{ needs.Build.outputs.version_kernel }}**
-            - 固件源码：${{ inputs.repo_url }}（分支 ${{ inputs.repo_branch }}）
-            - 固件编译前最后一次➦[主源码](${{ inputs.repo_url }})更新记录
-            - ${{ needs.Build.outputs.version_info }}
-
-  Cleanup:
     runs-on: ubuntu-24.04
-    needs:
-      - Build
-      - Release
-    if: ${{ !cancelled() && needs.Build.result == 'success' && needs.Release.result != 'failure' }}
-    permissions:
-      contents: read
-      actions: write
-
     steps:
-      - name: Delete Old Cache(删除旧缓存)
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware-${{ inputs.platform }}
+          path: upload
+      - name: Verify and publish firmware
+        working-directory: upload
         env:
-          CCACHE_KEY: ${{ needs.Build.outputs.ccache_key }}
           GH_TOKEN: ${{ github.token }}
-          STAGING_KEY: ${{ needs.Build.outputs.staging_key }}
-        run: |
-          delete_old_cache_versions() {
-            local cache_id
-            local cache_key
-            local cache_list_file
-            local current_key="$1"
-            local current_created_at
-            local key_prefix="${current_key%-*}"
-            key_prefix="${key_prefix%-*}-"
-
-            cache_list_file="$(mktemp "$RUNNER_TEMP/openwrt-cache-list.XXXXXX.json")"
-            gh cache list --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF" --key "$key_prefix" --limit 10000 --sort created_at --order desc --json id,key,createdAt > "$cache_list_file"
-            current_created_at="$(jq -r --arg key "$current_key" '[.[] | select(.key == $key) | .createdAt] | first // empty' "$cache_list_file")"
-            if [ -z "$current_created_at" ]; then
-              echo "::warning::Current cache was not found; skip cleanup for $current_key."
-              rm -f "$cache_list_file"
-              return 0
-            fi
-
-            jq -r --arg key "$current_key" --arg created_at "$current_created_at" \
-              '.[] | select(.key != $key and .createdAt < $created_at) | [.id, .key] | @tsv' "$cache_list_file" |
-              while IFS=$'\t' read -r cache_id cache_key; do
-                [ -n "$cache_id" ] || continue
-                gh cache delete --repo "$GITHUB_REPOSITORY" "$cache_id" || echo "::warning::Unable to delete cache $cache_key ($cache_id)."
-              done
-            rm -f "$cache_list_file"
-          }
-
-          delete_old_cache_versions "$CCACHE_KEY"
-          delete_old_cache_versions "$STAGING_KEY"
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.core.outputs.tag }}
+        run: bash "$GITHUB_WORKSPACE/scripts/release.sh"

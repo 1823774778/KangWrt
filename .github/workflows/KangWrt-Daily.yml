@@ -1,46 +1,50 @@
-# 每天北京时间 04:00 自动构建全部机型
-# 高通（IPQ60xx / IPQ807x）和 MTK（Filogic 全系）分别走各自的构建工作流
 name: KangWrt-Daily
 
 on:
   schedule:
-    # GitHub Actions 使用 UTC；UTC 20:00 = 北京时间次日 04:00
-    - cron: '0 20 * * *'
+    - cron: '0 20 * * *'  # 北京时间 04:00
   workflow_dispatch:
+    inputs:
+      target:
+        description: 构建平台（all 不含手动测试平台 IPQ50XX）
+        type: choice
+        default: all
+        options:
+          - all
+          - X86
+          - ROCKCHIP
+          - MEDIATEK-WIFI-YES
+          - IPQ95XX
+          - IPQ807X-WIFI-YES
+          - IPQ60XX-WIFI-YES
+          - IPQ53XX
+          - AIROHA-AN7581
+          - AIROHA-AN7583
+          - IPQ50XX
+      publish_release:
+        description: 发布到 Releases（关闭时仅保留 7 天 Artifact）
+        type: boolean
+        default: true
+      config_only:
+        description: 仅生成并检查配置，不编译或发布
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
-  Qualcomm-IPQ60XX:
-    name: 高通 IPQ60xx
-    uses: ./.github/workflows/KangWrt-Qualcomm.yml
-    permissions:
-      contents: write
-      actions: write
-    secrets: inherit
+  firmware:
+    name: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON((!inputs.target || inputs.target == 'all') && '["X86","ROCKCHIP","MEDIATEK-WIFI-YES","IPQ95XX","IPQ807X-WIFI-YES","IPQ60XX-WIFI-YES","IPQ53XX","AIROHA-AN7581","AIROHA-AN7583"]' || format('["{0}"]', inputs.target)) }}
+    uses: ./.github/workflows/Build-OpenWrt.yml
+    secrets:
+      ZW_MESH_TOKEN: ${{ secrets.ZW_MESH_TOKEN }}
     with:
-      publish_release: true
-      target: ipq60xx
-
-  Qualcomm-IPQ807X:
-    name: 高通 IPQ807x
-    uses: ./.github/workflows/KangWrt-Qualcomm.yml
-    permissions:
-      contents: write
-      actions: write
-    secrets: inherit
-    with:
-      publish_release: true
-      target: ipq807x
-
-  MediaTek:
-    name: 联发科 Filogic
-    uses: ./.github/workflows/KangWrt-MediaTek.yml
-    permissions:
-      contents: write
-      actions: write
-    secrets: inherit
-    with:
-      publish_release: true
+      platform: ${{ matrix.platform }}
+      publish_release: ${{ github.event_name == 'schedule' || inputs.publish_release }}
+      config_only: ${{ inputs.config_only || false }}

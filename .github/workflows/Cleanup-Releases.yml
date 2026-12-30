@@ -23,7 +23,7 @@ defaults:
 jobs:
   Cleanup:
     name: 清理旧发布（每个平台保留最新）
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-24.04
     steps:
       - name: Wait 2 Hours(等待构建完成两小时)
@@ -32,54 +32,18 @@ jobs:
           echo "KangWrt-Daily 已成功完成，等待 2 小时后清理旧发布..."
           sleep 7200
 
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Delete Old Releases(删除旧发布)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          TAG_PREFIX="KangWrt"
-
-          releases="$(
-            gh release list --repo "$GH_REPO" --limit 100 \
-              --json tagName,publishedAt \
-              --jq '.[] | [.tagName, (.publishedAt // "")] | @tsv' |
-              grep -Ei "^${TAG_PREFIX}" || true
-          )"
-          if [ -z "$releases" ]; then
-            echo "没有找到 ${TAG_PREFIX} 发布，跳过。"
-            exit 0
-          fi
-
-          # 标签形如 KangWrt-Qualcomm-2026-12-13_17-40-34。
-          # 不能按 Release 的 createdAt 判断新旧：不同发布可能指向同一个提交，
-          # createdAt 会全部相同，导致排序并列后误删较新的发布。
-          # 这里提取标签末尾的构建时间，按前缀分组、组内按构建时间倒序，
-          # 每组的第一条就是当前最新固件。
-          printf '%s\n' "$releases" |
-            while IFS=$'\t' read -r tag published; do
-              [ -n "$tag" ] || continue
-              if [[ "$tag" =~ ^(.*)-([0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2})$ ]]; then
-                prefix="${BASH_REMATCH[1]}"
-                build_time="${BASH_REMATCH[2]}"
-              else
-                # 兼容没有时间戳的旧标签
-                prefix="$tag"
-                build_time="${published:-1970-01-01T00:00:00Z}"
-              fi
-              printf '%s\t%s\t%s\n' "$prefix" "$build_time" "$tag"
-            done |
-            sort -t$'\t' -k1,1 -k2,2r -k3,3r > /tmp/releases.sorted
-
-          declare -A newest=()
-          while IFS=$'\t' read -r prefix build_time tag; do
-            [ -n "$tag" ] || continue
-            if [ -z "${newest[$prefix]:-}" ]; then
-              newest["$prefix"]="$tag"
-              echo "保留 $tag（${prefix} 最新，构建时间 $build_time）"
-              continue
-            fi
-            echo "删除发布 $tag（构建时间 $build_time；${prefix} 已有更新的 ${newest[$prefix]}）"
-            gh release delete "$tag" --repo "$GH_REPO" --yes --cleanup-tag ||
-              echo "::warning::删除发布 $tag 失败"
-          done < /tmp/releases.sorted
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' |
+            bash scripts/old-releases.sh > "$RUNNER_TEMP/old-releases"
+          while IFS= read -r tag; do
+            gh release delete "$tag" --repo "$GH_REPO" --yes --cleanup-tag
+          done < "$RUNNER_TEMP/old-releases"

@@ -1,83 +1,42 @@
-# KangWrt Qualcomm 固件构建入口
-# 机型：高通 IPQ60xx（京东云亚瑟 RE-SS-01、雅典娜 RE-CS-02 等 18 款）
-#       高通 IPQ807x（16 款）
 name: KangWrt-Qualcomm
 
 on:
   workflow_dispatch:
     inputs:
-      publish_release:
-        description: "编译成功后是否发布到 Releases（关闭后仅在 Artifact 中保留 7 天）"
-        type: boolean
-        default: true
       target:
-        description: "构建目标"
+        description: 构建平台
         type: choice
+        default: all
         options:
           - all
-          - ipq60xx
+          - ipq95xx
           - ipq807x
-        default: all
-  workflow_call:
-    inputs:
+          - ipq60xx
+          - ipq53xx
       publish_release:
-        description: "编译成功后是否发布到 Releases"
+        description: 发布到 Releases（关闭时仅保留 7 天 Artifact）
         type: boolean
         default: true
-      target:
-        description: "构建目标：all / ipq60xx / ipq807x"
-        type: string
-        default: all
-    secrets:
-      ZW_MESH_TOKEN:
-        required: false
+      config_only:
+        description: 仅生成并检查配置，不编译或发布
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
-  IPQ60XX:
-    name: 高通 IPQ60xx（亚瑟 / 雅典娜 等）
-    if: ${{ inputs.target == 'all' || inputs.target == 'ipq60xx' }}
+  firmware:
+    name: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(inputs.target == 'all' && '["IPQ95XX","IPQ807X-WIFI-YES","IPQ60XX-WIFI-YES","IPQ53XX"]' || inputs.target == 'ipq60xx' && '["IPQ60XX-WIFI-YES"]' || inputs.target == 'ipq807x' && '["IPQ807X-WIFI-YES"]' || inputs.target == 'ipq53xx' && '["IPQ53XX"]' || '["IPQ95XX"]') }}
     uses: ./.github/workflows/Build-OpenWrt.yml
-    permissions:
-      contents: write
-      actions: write
-    secrets: inherit
+    secrets:
+      ZW_MESH_TOKEN: ${{ secrets.ZW_MESH_TOKEN }}
     with:
-      # LiBwrt 25.12-nss：内核 6.12，带 NSS 无线卸载（含 WDS 与 mesh 卸载补丁）
-      repo_url: https://github.com/LiBwrt/LibWrt.git
-      repo_branch: 25.12-nss
-      config_file: configs/Qualcomm-IPQ60XX.config
-      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-IPQ60xx-<年月日时分秒>
-      firmware_tag: KangWrt-Qualcomm-IPQ60xx
-      kernel_file: kernel-6.12
-      artifact_prefix: KangWrt-Qualcomm-IPQ60xx
-      release_summary: >-
-        基于 LiBwrt 25.12-nss 的 KangWrt 高通 IPQ60xx 固件：含京东云亚瑟 RE-SS-01、雅典娜 RE-CS-02
-        等 18 款机型；开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），内置中继 AP 模式
-        （luci-app-router-tool）、maofan 主题、Lucky、Wi-Fi 漫游组网和 eMMC 健康检测。
+      platform: ${{ matrix.platform }}
       publish_release: ${{ inputs.publish_release }}
-
-  IPQ807X:
-    name: 高通 IPQ807x
-    if: ${{ inputs.target == 'all' || inputs.target == 'ipq807x' }}
-    uses: ./.github/workflows/Build-OpenWrt.yml
-    permissions:
-      contents: write
-      actions: write
-    secrets: inherit
-    with:
-      repo_url: https://github.com/LiBwrt/LibWrt.git
-      repo_branch: 25.12-nss
-      config_file: configs/Qualcomm-IPQ807X.config
-      # Release 标签前缀，实际标签为 KangWrt-Qualcomm-IPQ807x-<年月日时分秒>
-      firmware_tag: KangWrt-Qualcomm-IPQ807x
-      kernel_file: kernel-6.12
-      artifact_prefix: KangWrt-Qualcomm-IPQ807x
-      release_summary: >-
-        基于 LiBwrt 25.12-nss 的 KangWrt 高通 IPQ807x 固件：16 款 IPQ807x 机型；
-        开启 NSS 无线卸载与 mesh 卸载（NSS 固件 11.4），内置中继 AP 模式、
-        maofan 主题、Lucky、Wi-Fi 漫游组网和 eMMC 健康检测。
-      publish_release: ${{ inputs.publish_release }}
+      config_only: ${{ inputs.config_only }}

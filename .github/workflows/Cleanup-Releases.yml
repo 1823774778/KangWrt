@@ -27,15 +27,11 @@ jobs:
        github.event.workflow_run.run_attempt == 1 &&
        github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 30
     permissions:
       contents: write
       actions: write
     steps:
-      - name: 全部平台发布完成后再等待三小时
-        if: github.event_name == 'workflow_run'
-        run: sleep 10800
-
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

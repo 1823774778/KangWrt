@@ -267,4 +267,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ needs.core.outputs.tag }}
+          CLEAN_BEFORE_PUBLISH: ${{ github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
         run: bash "$GITHUB_WORKSPACE/scripts/release.sh"

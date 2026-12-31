@@ -89,11 +89,19 @@ CONFIG_ONLY=true bash "$root/scripts/package-firmware.sh"
 [[ -f "upload/Config-$RELEASE_TAG.txt" ]]
 cd "$tmp/X86/upload"
 export GITHUB_REPOSITORY=test/local GITHUB_SHA=123
+RELEASE_TAG="X86-VIKINGYFY-owrt-$WRT_DATE"
+export CLEAN_BEFORE_PUBLISH=false
 # 模拟草稿创建、上传和 SHA256 确认。
 gh() {
   case "$*" in
     'api --paginate '*'/assets?'*) if [[ -f ../assets ]]; then cat ../assets; fi ;;
+    'api --paginate '*'.tag_name')
+      [[ -s ../assets && ! -e ../published ]] || exit 1
+      cat ../../tags ;;
     'api --paginate '*) echo '[]' ;;
+    'release delete '*)
+      echo "$3" >> ../deleted
+      [[ "$3" != *'.52' ]] ;;
     'api -X PATCH '*) touch ../published ;;
     'api repos/test/local/releases/1 '*) printf '%s\ttrue\n' "$RELEASE_TAG" ;;
     'api repos/test/local/releases '*) echo 1 ;;
@@ -109,5 +117,14 @@ gh() {
 jq() { cat >/dev/null; }
 export -f gh jq
 bash "$root/scripts/release.sh"
-[[ -f ../published ]]
+[[ -f ../published && ! -e ../deleted ]]
+rm ../published
+echo notes > release-notes.txt
+RELEASE_TAG=X86-VIKINGYFY-owrt-26.12.31-00.00.00
+echo "$RELEASE_TAG" >> "$tmp/tags"
+echo X86-VIKINGYFY-owrt-26.12.31-00.00.01 >> "$tmp/tags"
+CLEAN_BEFORE_PUBLISH=true bash "$root/scripts/release.sh"
+[[ -f ../published && $(wc -l < ../deleted) == 2 ]]
+grep -Fxq X86-VIKINGYFY-owrt-26.12.30-04.45.52 ../deleted
+grep -Fxq X86-VIKINGYFY-owrt-26.12.30-04.45.01 ../deleted
 echo 'OK release and retention'

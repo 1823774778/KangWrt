@@ -12,6 +12,23 @@ for file in *; do
 done
 
 releases="repos/$GITHUB_REPOSITORY/releases"
+clean_before_publish=${CLEAN_BEFORE_PUBLISH:-false}
+cleanup_platform() {
+  local old_tags old_tag
+  old_tags=$(gh api --paginate "$releases?per_page=100" \
+    --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' |
+    bash "$(dirname "${BASH_SOURCE[0]}")/old-releases.sh" "$RELEASE_TAG") || {
+      echo "::warning::无法获取旧固件列表，继续发布 $RELEASE_TAG"
+      return 0
+    }
+  while IFS= read -r old_tag; do
+    [[ -n "$old_tag" ]] || continue
+    echo "清理旧固件 $old_tag"
+    gh release delete "$old_tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag ||
+      echo "::warning::清理失败 $old_tag，继续发布 $RELEASE_TAG"
+  done <<< "$old_tags"
+}
+
 id=
 max_attempts=4
 # 上传可能已完成但响应丢失，最后一轮只核对附件，不再上传。
@@ -47,6 +64,10 @@ for (( attempt=0; attempt<=max_attempts; attempt++ )); do
   if (( ${#missing[@]} + ${#replace[@]} == 0 )); then
     echo "已验证 ${#expected[@]} 个发布文件的 SHA256"
     [[ "$draft" == false ]] && exit 0
+    if [[ "$draft" == true && "$clean_before_publish" == true ]]; then
+      cleanup_platform
+      clean_before_publish=false
+    fi
     gh api -X PATCH "$releases/$id" -F draft=false --jq '.html_url' && exit 0
     continue
   fi

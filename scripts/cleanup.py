@@ -56,7 +56,7 @@ def active(runs):
     return any(r["path"] in BUILDS and r["status"] != "completed" for r in runs)
 
 
-def clean(repo, protected, apply):
+def clean(repo, protected, apply, *, runs_only=False):
     def snapshot():
         return [r for page in pages(repo, "actions/runs") for r in page["workflow_runs"]]
 
@@ -65,8 +65,10 @@ def clean(repo, protected, apply):
         print("::notice::仍有构建等待或运行中，本轮不清理。")
         return
     ids = old_runs(runs, protected)
-    releases = [r for page in pages(repo, "releases") for r in page]
-    tags = old_tags(releases)
+    tags = []
+    if not runs_only:
+        releases = [r for page in pages(repo, "releases") for r in page]
+        tags = old_tags(releases)
     print("旧发布", tags, "\n旧运行记录", ids, flush=True)
     if not apply:
         print("仅预览，未删除任何内容。")
@@ -89,4 +91,5 @@ if __name__ == "__main__":
     protected = {int(os.environ["GITHUB_RUN_ID"])}
     if os.getenv("BUILD_RUN_ID"):
         protected.add(int(os.environ["BUILD_RUN_ID"]))
-    clean(os.environ["GITHUB_REPOSITORY"], protected, os.getenv("APPLY") == "true")
+    clean(os.environ["GITHUB_REPOSITORY"], protected, os.getenv("APPLY") == "true",
+          runs_only=bool(os.getenv("BUILD_RUN_ID")))

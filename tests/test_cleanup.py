@@ -40,6 +40,13 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(cleanup.old_tags(rows), [prefix + "10"])
 
     @patch.object(cleanup, "gh")
+    def test_scheduled_history_cleanup_skips_releases(self, gh):
+        runs = json.dumps([{"workflow_runs": [run(1)]}])
+        gh.side_effect = [runs, runs]
+        cleanup.clean("test/local", {1}, True, runs_only=True)
+        self.assertTrue(all("actions/runs?" in c.args[-1] for c in gh.call_args_list))
+
+    @patch.object(cleanup, "gh")
     def test_pagination_and_retry(self, gh):
         pages = json.dumps([{"workflow_runs": [run(2), run(1)]}, {"workflow_runs": [run(3)]}])
         gh.side_effect = [pages, "[[]]", pages, json.dumps(run(1, status="in_progress")),
